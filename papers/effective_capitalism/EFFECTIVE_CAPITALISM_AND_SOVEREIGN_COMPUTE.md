@@ -1,0 +1,130 @@
+# Effective Capitalism: Two-Tranche Municipal Compute Finance, Scored-Window Silicon Economics & Sovereign Data-Center Vehicles
+
+> **Status: Pre-Release — Open Request for Independent Validation and Due Diligence**  
+> **Author:** Atlas 3D  
+> **License:** CC0 1.0 Universal (text & documentation); Apache-2.0 (companion Lean 4 proofs & code).
+
+---
+
+## Executive Summary
+
+Debt-financed AI neoclouds face a structural CapEx scissors: fixed `10%–14%` SPV debt service and `$120–$180/kW/mo` colocation obligations collide with `-40%` to `-85%/yr` commodity API token-price deflation. **Effective Capitalism** replaces leveraged GPU resale speculation and donor-controlled philanthropy with a verifiable, **two-tranche municipal compute finance architecture**:
+
+1. **Tranche 1 — Self-Liquidating, Non-Recourse Municipal Compute Bonds (Zero Voting Weight, Retires to `$0`):** Outside capital finances pooled physical community compute at market municipal yields (`6.0%–6.5%`, `2.25×` lower 5-year interest than `14%` SPV debt: `$116,824` vs `$262,440` on `$575K` `8× B300`), secured strictly by dedicated project cash flows or capped civic-anchor budgets with **auto-extending non-recourse waterfalls** (`$0` municipal operating-service seizure) and **zero ballot weight** (`capitalVotingPower = 0`). Once principal retires to `$0`, the community owns the physical hardware debt-free with zero ongoing bond extraction.
+2. **Tranche 2 — Census-Calibrated `10%–15%` (`12%` Target) Civic Equity Locking `>= 83%–85%` Essential Municipal Services:** Tested against `2022` US Census of Governments local finance aggregates (`$2.345T` revenue / `$2.273T` expenditure, `83.0%` current operations + `3.5%` debt interest + `12.5%` capital outlay), naive `40/60` splits starve essential municipal services in `15/51` states. Capping Civic-Equity allocation at `10%–15%` (`12%` target, paid strictly after essential operating floors) preserves `>= 83%–85%` for essential services while minting non-voting, non-confiscatable Civic-Equity Shares paired with equal active-resident dividends and a budget-solvent P2P DEX settlement reserve (`p = R / S`, retired/burned on buyback).
+3. **Measured Silicon Efficiency Gap (Scored-Window Power Consistency):** Filtering all `11` telemetry streams strictly to both the active target GPU AND the exact scored benchmark window `[start_time..end_time]` (zero warmup/cooldown dilution, zero idle co-logged GPU contamination):
+   - On `1× RTX PRO 6000 Blackwell 96 GiB` (`AgentX 900s`, `c=4`), `atlas-ingine` (`Inkling-2-Mini NVFP4`, `166.10 tok/s`, `362.66 W` scored mean, `0.4580 tok/s/W`, `submission_valid=true`) cuts owned-workstation `50%`-utilization break-even **`17.06×`** vs matched `llama.cpp` (`9.74 tok/s`, `363.54 W` scored, `$28.62/1M` → **`$1.68/1M`** [`$1.6779/1M`], `17.09×` `tok/s/W`), and `13.66×` / `8.98×` / `2.42×` vs cross-family `Qwen3.8-27B` baselines (`SGLang 0.5.9` `$22.92/1M`, `vLLM 0.34.0` `$15.07/1M`, `SGLang 0.5.23` `$4.06/1M`). Owned `RTX 4090` (`$3,500`, `87.11 tok/s`, `231.24 W` scored) breaks even at **`$1.17/1M` (`$1.1655/1M`)**.
+   - On live rented `1× NVIDIA B300 SXM6 AC (sm_103a)` (`$10.9847/hr` paid cloud rate, `275,040 MiB` HBM3e), Official `900s` AgentX (`c=4`, `rc=0`, `144/144` OK) records `400.18 tok/s/user` / `140.23 tok/s` agg / `416.12 W` scored (`67.66%` util, `~32.3%` idle, `$21.76/1M`), showing arrival-rate-limited `c=4` leaves a third of a 288 GB datacenter GPU idle. On matched `c=4` `8K–32K` multi-turn H2H (`16/16` exact `OSL=512`, zero idle gaps), `atlas-ingine` delivers **`347.274 tok/s`** (`521.86 W` scored, `31.03 GiB` VRAM, `$8.79/1M`) vs zero-handicap `llama.cpp` (`-ctk f16 -ub 1024`) **`55.839 tok/s`** (`393.04 W` scored, `190.90 GiB` VRAM, `$54.64/1M`) — **`6.219×` output speedup**, **`1.328×` active power**, **`4.684×` `tok/s/W`**, and **`6.15×` lower VRAM**.
+4. **Verified Failure Boundaries (`8/8` Verified Failing) & Mandatory Multi-County Pooling:** Spot-API-only sovereign vehicles fail everywhere (`0 / 3,127` counties viable at Year 5). Standardized pooled tiers (`22.5K` towns and `250K` regional co-ops) pass `< 1%` bond debt-service and `< 2%` all-in screens across all `50/50` state-average bases (`49` states + DC, excl. CT), whereas unpooled single counties breach `> 1%` debt service in `11.96%–78.38%` of counties (`374–2,451`) and intra-state income scaling breaches `> 2%` all-in in `4–111` counties on heavier/4090 tiers (`0` on `8× B200` and `$5.6M` `GB300`).
+5. **Two-Way Non-Dictate Symmetry & `30/30` Lean `4.36.0` Proofs (`0 sorry`, `0` Custom Axioms):** Machine-checked across [`EffectiveCapitalism.lean`](../../formal_lean4/verified_ledger_zk/VerifiedLedgerZK/EffectiveCapitalism.lean) (`14` theorems) and [`SovereignDCEconProof.lean`](../../formal_lean4/sovereign_dc_econ_proof/SovereignDCEconProof.lean) (`16` theorems): capital cannot coerce community ballots, water/cooling standards, or zoning, and communities cannot expropriate contracted investor yield or block capital from building in welcoming jurisdictions.
+
+---
+
+## 1. Two-Tranche Architecture & Formal Accounting Invariants
+
+### Tranche 1: Non-Recourse Auto-Extending Compute Bonds (`EffectiveCapitalism.lean`)
+- **Waterfall Conservation (`compute_waterfall_exact_conservation`):** Gross compute revenue allocates strictly in priority order: (1) metered power, O&M, and hardware refresh escrow (`100%` funded before debt service), (2) senior bond debt service (`6.0%–6.5%`), and (3) residual community dividend surplus.
+- **Essential-Services Immunity (`non_recourse_essential_services_immunity`, `nonrecourse_essential_services_invariance`):** Under token-price deflation or revenue shortfall, bondholders hold a non-recourse lien solely on project cash flows (with maturity auto-extension) and **`$0`** recourse against municipal essential-service tax budgets. In paired `-70%/yr` stress runs (`n = 5,000`), rigid fixed-coupon municipal debt triggered `24.96%` service raids (`$43,741` avg raided) versus **`0.00%` (`$0` seized)** under non-recourse auto-extension (`83.08%` full retirement, `+6.14%` median IRR).
+- **Self-Liquidation & Zero Ballot Capture (`bond_self_liquidation_zero_permanent_extraction`, `bond_principal_monotone_retirement`, `two_tranche_zero_capital_ballot_capture`, `debt_free_ownership_at_maturity`):** Principal retires monotonically to `$0`, leaving `100%` debt-free community ownership and strictly `0` capital voting power (`1` resident = `1` ballot; non-resident bondholders = `0` ballots).
+
+### Tranche 2: Census-Calibrated `10%–15%` Civic Equity & Budget-Solvent P2P DEX
+- **Operating Floor Lock (`calibrated_tax_split_conservation_and_ops_floor`, `tax_backed_compute_bond_preserves_83pct_essential_ops`, `county_tax_floor_conservation`):** Per `$100.00` of Tier-1 local tax revenue, `$87.06+` (`>= 83%–85%` hard floor) funds essential operations, `~$0.94` (median standardized screen) services the maturing compute bond + refresh reserve, and up to `$12.00` (`10%–15%` safe band) enters the Municipal Capital & Infrastructure Trust to mint non-voting Civic-Equity Shares at `$1.00` par strictly from settled cash.
+- **Equal Resident Dividend vs. Vested Share Retention:** Active residency dividends (`P / n`) and free Universal Basic Compute (`30%` capacity) follow active territorial residency, while already-vested Civic-Equity Shares are non-confiscatable upon exit (`disassociation_preserves_vested_equity`).
+- **Budget-Solvent Rural DEX Reserve (`macro_ubi_pool_exact_conservation_and_non_overdraft`, `dex_floor_backstop_solvency_and_zero_muni_drain`):** From the top-tier macro stabilization pool (`75%` universal flat UBI / `20%` rules-based distress stabilization / `5%` rural DEX liquidity reserve with an upfront `8`-quarter countercyclical buffer), rural redemptions settle strictly from already-settled liquid cash $R$ at $p = R / S$ (`k * p <= R` for all `0 <= k <= S`, `$0` municipal drain), with redeemed shares permanently burned (`S' = S - k`, `R' = R - kp`, preserving $R'/S' = R/S$). *Epistemic limit:* $p = R/S$ guarantees **reserve budget solvency**, not a fixed minimum economic price during severe fiscal contractions.
+- **Arbitrage-Free R&D Tax Incentives (`rd_super_deduction_non_arbitrageable`, `calibrated_21pct_1067_rd_super_deduction_safe`):** Replaces `>100%` direct-credit arbitrage with either a `106.7%` R&D super-deduction (`22.41%` tax shield at `21%` statutory rate) or a `6.7%` incremental credit (`27.7%` combined shield, strictly `< 100%`), noting accurately that statutory US IRC §41 ASC (`14%`) applies only to QREs exceeding `50%` of the prior 3-year average.
+
+---
+
+## 2. Measured Silicon & Scored-Window Power Unit Economics
+
+Owned-node TCO combines sealed telemetry (`tok/s` and mean GPU watts filtered strictly to BOTH active target GPU AND exact scored benchmark window `[start_time..end_time]` across all `11` CSV streams) with explicit workstation assumptions (`PUE = 1.25`, `8%/yr` O&M, `+150 W` host chassis share, EIA Sept 2026 median municipal tariff `$0.1068/kWh`).
+
+| Platform & Engine | Epistemic Class | Model | Valid? | Output `tok/s` | Scored Mean W (Full W) | Annual Full Cost | Break-Even `$/1M` Out (`30% / 50% / 70%`) | Output `tok/s/W` (Scored) |
+|---|---|---|---|---:|---|---:|---|---:|
+| `1× RTX 4090` (`$3,500`, `4 yr`) — **`atlas-ingine`** (Local 3600s) | `MEASURED_SILICON` | `Inkling-2-Mini` | Yes | `87.11` | `231.24 W` (`224.45`) | `$1,600.84` | `$1.94 / $1.17 / $0.83` | `0.3767` |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`atlas-ingine`** (900s) | `MEASURED_SILICON` | `Inkling-2-Mini` | Yes | **`166.10`** | **`362.66 W`** (`336.80`) | `$4,394.54` | **`$2.80 / $1.68 / $1.20`** | **`0.4580`** |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`atlas-ingine`** (3600s) | `MEASURED_SILICON` | `Inkling-2-Mini` | Yes | `157.10` | `400.00 W` (`404.33`) | `$4,438.20` | `$2.99 / $1.79 / $1.28` | `0.3927` |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`llama.cpp`** (900s) | `MEASURED_SILICON` | `Inkling-2-Mini` | No | `9.74` | `363.54 W` (`372.42`) | `$4,395.56` | `$47.70 / $28.62 / $20.44` | `0.0268` |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`SGLang 0.5.9`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | No | `12.35` | `421.72 W` (`434.85`) | `$4,463.60` | `$38.20 / $22.92 / $16.37` | `0.0293` |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`vLLM 0.34.0`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `19.04` | `473.78 W` (`475.03`) | `$4,524.49` | `$25.12 / $15.07 / $10.76` | `0.0402` |
+| `1× PRO 6000` (`$11,500`, `4 yr`) — **`SGLang 0.5.23`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `69.83` | `431.40 W` (`448.34`) | `$4,474.92` | `$6.77 / $4.06 / $2.90` | `0.1619` |
+| `1× Tesla V100` (`$1,800`, `3 yr`) — **`atlas-ingine`**† | `HYBRID` | `Inkling-2-Mini` | Yes | `43.23`† | `220.00 W`† | `$1,176.70` | `$2.88 / $1.73 / $1.23` | `0.1965` |
+
+*\*Cross-family baselines (`Qwen3.8-27B` dense vs `Inkling-2-Mini` sparse MoE). †Zero-egress V100 run measures `86.47 tok/s` decode and `13,256 MiB` VRAM with `0` logged power fields (`0.50×` prefill duty and `220 W` GPU draw are explicit hybrid estimates).*
+
+**Live `1× NVIDIA B300 SXM6 AC (sm_103a)` Cloud Calibration (`CALIBRATED_1XB300_MEASURED`, `$10.9847/hr` paid rate, `275,040 MiB` HBM3e):**
+- Official `900s` AgentX (`atlas-ingine@cf3313b3`, `c=4`, `max_ctx=589,824`, `rc=0`, `144/144` OK): `140.23 tok/s` agg (`400.18 tok/s/user` avg, `p99=644.5`, `TTFT p50=268.5 ms`), `416.12 W` scored mean (`67.66%` util, `~32.3%` idle), `93.57 GiB` peak VRAM → **`$21.76/1M`** at 100%-duty cloud rental.
+- Same-silicon matched `c=4` `8K–32K` multi-turn H2H (`16/16` exact `OSL=512`, zero idle gaps): `atlas-ingine` **`347.274 tok/s`** (`521.86 W` scored, `31.03 GiB` VRAM, **`$8.79/1M`**) vs zero-handicap `llama.cpp` (`-ctk f16 -ub 1024`) **`55.839 tok/s`** (`393.04 W` scored, `190.90 GiB` VRAM, **`$54.64/1M`**) = **`6.219×` output speedup, `1.328×` active power, `4.684×` `tok/s/W`, `6.15×` lower VRAM**.
+
+---
+
+## 3. Stranded Neocloud Scissors vs. Three-Scope US County Sovereign Vehicles
+
+### 3.1 Neocloud SPV Grid (`8× B300`, `324` Cells: `3` Util × `4` Rates × `3` Colo × `3` Depr × `3` Defl)
+
+| Arm, Regime & Epistemic Class | Yr-0 Price | Median BE (`$/1M`) | Median `Y1 / Cum` DSCR | `Cum >= 1.0` | `Cum >= 1.5` | `All Yrs >= 1.0` | `Cum >= 1.5` by Defl (`-40 / -65 / -85%`) |
+|---|---:|---:|---|---:|---:|---:|---|
+| **Arm 1 (`1×`, high-batch, `PARAMETRIC`)** | `$5.00` | `$8.173` | `0.19 / -0.25` | `0.0%` | `0.0%` | `0.0%` | `0.0% / 0.0% / 0.0%` |
+| **Live Calibrated `c=4` Mode II (`6.22×`, `1.328×` W, `HYBRID`)** | `$5.00` | **`$6.525`** | `0.38 / -0.19` | **`0.0%`** | **`0.0%`** | **`0.0%`** | `0.0% / 0.0% / 0.0%` |
+| **Arm 2 Mode I Organic (`17.05×`, $\varepsilon=0.5$, `PARAMETRIC`)** | `$5.00` | `$0.478` | `0.18 / -0.23` | **`0.0%`** | **`0.0%`** | **`0.0%`** | `0.0% / 0.0% / 0.0%` |
+| Arm 2 Mode I Organic (`17.05×`, $\varepsilon=2.0$, `PARAMETRIC`) | `$5.00` | `$0.478` | `1.04 / 1.19` | `56.2%` | `39.2%` | `9.0%` | `84.3% / 33.3% / 0.0%` |
+| Arm 2 Mode II Re-Util (`5.0×`, $\varepsilon=1.5$, `PARAMETRIC`) | `$5.00` | `$1.631` | `3.52 / 0.93` | `45.1%` | `33.3%` | `0.0%` | `100.0% / 0.0% / 0.0%` |
+| Arm 2 Mode II Re-Util (`13.45×`, $\varepsilon=1.5$, `PARAMETRIC`) | `$5.00` | `$0.606` | `10.36 / 3.42` | `100.0%` | **`88.0%`** | `25.9%` | `100.0% / 100.0% / 63.9%` |
+| Arm 2 Mode II Re-Util (`17.05×`, $\varepsilon=1.5$, full price, `PARAMETRIC`) | `$5.00` | `$0.478` | `13.27 / 4.50` | `100.0%` | **`100.0%`** | `33.3%` | `100.0% / 100.0% / 100.0%` |
+| **Arm 2 Mode II Re-Util (`17.05×`, `50%` Day-1 price cut, `PARAMETRIC`)** | **`$2.50`** | `$0.478` | `6.38 / 1.96` | `68.5%` | **`64.2%`** | `13.0%` | `100.0% / 92.6% / 0.0%` |
+
+*Table 3.1 reports `324`-cell grid medians (`$8.173/1M` brute-force high-batch; `$6.525/1M` calibrated `c=4`; exact `All Yrs >= 1.0` for Mode I `ε=2.0` is `29/324 = 8.95%`, rounded to `9.0%`). The companion reference-SPV summary in [`../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md`](../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md) quotes the single mid-grid reference SPV point (`50%` util, `12%` SPV, `$150/kW/mo`, `5 yr`: `$8.31/1M` high-batch; `$40.91 → $6.63/1M` calibrated `c=4`).*
+
+### 3.2 Three-Scope Sovereign Vehicle Panel (`50` State Tax Bases / `3,127` US Counties, Excl. CT)
+
+Data granularity: county population (`pop_t`, Census PEP 2023) and median household income (`med_inc_2023`, Census SAIPE 2023) are observed per county (`n = 3,127`, `326.3M` residents); local tax revenue, local government admin expenditure (Census 2022 `22slsstab1.xlsx`), and blended commercial/industrial electricity tariffs (EIA Table 5.6.A, Sept 2026) are observed at state level (`49` states + DC) and mapped onto counties.
+
+| Sovereign Vehicle (Epistemic Class) | Pooled Tier Pop | CapEx / Res | `50`-State Pooled DS `%` Tax (`med / max`) | `50`-State Screen `<1%` DS / `<2%` All-In (Max All-In) | Unpooled Actual `pop_t` `>1%` DS (`count`) | Income-Scaled Pooled Max DS / All-In (`>1% / >2%`) | Civic Anchor Share (`Y1 / Y5`) | Anchored Viable (`3,127` panel) | Spot-API-Only `Y5 >= 1` |
+|---|---:|---:|---|---|---|---|---|---:|---:|
+| **`1× 8×B200` (`$465K`)** (`PARAMETRIC`) | `22.5K` | `$20.67` | `0.228% / 0.463%` | `50/50` / `50/50` (`1.049%`) | `374` (`11.96%`) | `0.775%` / `1.754%` (`0 / 0`) | `94.7% / 99.9%` | **`3,092 (98.88%)`** | `0 / 3,127` |
+| **`1× 8×B300` (`$575K`)** (`HYBRID 1×B300`) | `22.5K` | `$25.56` | `0.282% / 0.573%` | `50/50` / `50/50` (`1.306%`) | `474` (`15.16%`) | `0.958%` / **`2.184%`** (`0 / 4`) | `94.4% / 99.9%` | **`2,566 (82.06%)`** | `0 / 3,127` |
+| **`150× RTX 4090` (`$675K`)** (`MEASURED`) | `22.5K` | `$30.00` | `0.331% / 0.672%` | `50/50` / `50/50` (`1.781%`) | `572` (`18.29%`) | **`1.124%` / `2.977%`** (`7 / 111`) | `75.1% / 99.5%` | `790 (25.26%)`* | `0 / 3,127` |
+| **`GB300 NVL72` (`$5.6M`)** (`HYBRID 1×B300`) | `250K` | `$22.40` | `0.247% / 0.502%` | `50/50` / `50/50` (`1.133%`) | `2,274` (`72.72%`) | `0.839%` / `1.895%` (`0 / 0`) | `95.6% / 99.9%` | **`2,976 (95.17%)`** | `0 / 3,127` |
+| **`GB300` Turnkey (`$8.0M`)** (`HYBRID 1×B300`) | `250K` | `$32.00` | `0.353% / 0.717%` | `50/50` / `50/50` (`1.601%`) | `2,451` (`78.38%`) | **`1.199%` / `2.677%`** (`13 / 49`) | `95.6% / 99.9%` | **`1,084 (34.67%)`** | `0 / 3,127` |
+
+*\*`150× RTX 4090` (`57.2 kW` incl. host) draws `$48,490/yr` median power vs `$17,451/yr` for `8× B300` and accrues a `4-yr` refresh reserve (`$168.8K/yr`) vs `5-yr` (`$115K/yr`). Closed-loop adiabatic dry cooling (`PUE 1.20`) vs open-loop river cooling (`PUE 1.10`) on a `250K` `GB300 NVL72` adds an energy-only delta of `$11,889/yr` (`$0.0476/res/yr`), excluding dry-cooler/CDU/facility CapEx that shifts project capital toward the `$8.0M` turnkey stress case (`34.67%` viability).*
+
+---
+
+## 4. Eight Verified Adversarial Failure Regimes (`F1–F8`)
+
+| ID | Target Regime | Measured Failure Outcome | Structural Cause |
+|---|---|---|---|
+| **F1** | Arm 2 `8× B300`, inelastic $\varepsilon = 0.5$, even at `17.05×` | `Cum DSCR = -0.209` (`0%` of `324` cells) | Efficiency cannot manufacture inelastic demand against fixed SPV debt. |
+| **F2** | Arm 2 `8× B300`, `-85%/yr` deflation at `5×` floor | Saturates at `t = 0.95 yr`, `Cum DSCR = -0.163` | Post-saturation revenue collapses at `-85%/yr`. |
+| **F3** | Arm 2 `GB300` `$8.0M` turnkey + `3-yr` obsolescence at `5×` | `Cum DSCR = 0.065` (underwater Year 1) | `$3.45M/yr` debt service overwhelms `5×` efficiency gain. |
+| **F4** | Arm 3 Sovereign vehicles on spot external API alone | **`0 / 3,127` counties viable** (`Y5 = -1.287`) | Local civic/SMB revenue anchoring (`94%–99.9%`) is mandatory. |
+| **F5** | Single `22.5K` town buying `$5.6M` `GB300 NVL72` alone | `DS = 2.853%` median local tax (`> 2.8×` ceiling) | Regional `250K` pooling is mandatory for liquid-cooled racks. |
+| **F6** | Standalone pooled `8× B300` in low-tax/low-admin counties | **`561 / 3,127` (`17.94%`) non-viable** (min `Y5 = 0.373`) | Weakest tail requires wider pooling or mutual walkaway. |
+| **F7** | High-tariff grids (HI `$0.4298`, CA `$0.2728/kWh`) | Hawaii `8× B300` power = `$54,704/yr` (`4.02×` US median) | Congested/island grids require behind-the-meter renewables or hydro. |
+| **F8** | Unpooled actual `pop_t` or income-scaled county tax | Unpooled `>1%` DS: `374–2,451`; income-scaled `>2%` all-in: `4–111` | State-average screens are not universal county feasibility proofs. |
+
+---
+
+## 5. Real-World Grid Grounding: Flexible Community Compute & Texas ERCOT Demand Response
+
+A recurring objection to community-owned AI compute is grid strain during seasonal utility peaks. Empirical power-systems research and Texas **ERCOT** operational milestones show that **dispatchable load flexibility** changes the capacity math materially — provided hardware classes and state-persistence boundaries are distinguished strictly:
+
+1. **Historical Bitcoin ASIC Large Flexible Loads (`>= 75 MW`) vs. AI GPU Inference:** Historically, ERCOT's Large Flexible Load (LFL) demand-response fleet was dominated by cryptocurrency mining facilities running stateless **SHA-256 ASICs** (e.g., Riot Platforms, Lancium) that shed `>= 75 MW` almost instantaneously because hashing holds no long-horizon session state. **Those historical ASIC records must not be conflated with consumer or datacenter AI GPUs**, where abrupt power cuts drop active jobs unless inference state is cleanly checkpointed.
+2. **August 24, 2026 Live ERCOT 4CP GPU Inference Curtailment Milestone:** On August 24, 2026, **Luxor Energy** (via its ERCOT Qualified Scheduling Entity, QSE) and **Bentaus** (via its **Ziani™** power-asset orchestration platform) completed the first live closed-loop response of an AI inference GPU to an **ERCOT Four Coincident Peak (4CP)** curtailment signal, dropping GPU power draw to **`~25%` in under `500 ms`** without dropping active inference workloads via checkpoint/pause/resume ([PR Newswire primary release](https://www.prnewswire.com/news-releases/luxor-energy-and-bentaus-complete-first-ai-gpu-response-to-ercot-4cp-signals-302857859.html); [Yahoo Finance mirror](https://finance.yahoo.com/energy/articles/luxor-energy-bentaus-complete-first-150000701.html)).
+3. **Curtailment-Enabled Grid Headroom & Statutory Framework:**
+   - **Duke University Nicholas Institute (Feb 2025):** Tyler H. Norris, Tim Profeta, Dalia Patiño-Echeverri, and Adam Cowie-Haskell (*Rethinking Load Growth: Assessing the Potential for Integration of Large Flexible Loads in US Power Systems*, NI R 25-01, [`nicholasinstitute.duke.edu/publications/rethinking-load-growth`](https://nicholasinstitute.duke.edu/publications/rethinking-load-growth)) show that curtailing **`0.25%–1.0%` of annual operating hours (`22–88 hrs/yr`)** unlocks **`76–126 GW`** of new flexible-load headroom across the `22` largest U.S. balancing authorities (roughly up to `~15 GW` in ERCOT) without premature bulk generation and transmission overbuild.
+   - **Princeton University ORFEUS / Vatic ERCOT Simulations:** Research by Princeton's **ORFEUS** group (Operational Risk Financialization of Electricity Under Stochasticity, René Carmona & Ronnie Sircar, [`orfeus.princeton.edu`](https://orfeus.princeton.edu/)) using the open-source **Vatic** unit-commitment/dispatch simulator ([`github.com/PrincetonUniversity/Vatic`](https://github.com/PrincetonUniversity/Vatic)) demonstrates that adding tens of gigawatts of *inflexible* data-center demand to ERCOT drives sharp wholesale scarcity spikes, whereas targeted peak curtailment (`~0.5%` of hours) sharply dampens scarcity costs while highlighting the boundary where demand response alone must pair with clean capacity or behind-the-meter generation (matching our high-tariff boundary `F7`).
+   - **Texas Senate Bill 6 (89th Legislature, signed June 20, 2025):** Enacted [`SB 6`](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6) (implemented via PUCT `16 TAC §25.194`) codifies mandatory firm load-shed curtailment readiness, interconnection security, and Energy Emergency Alert (EEA) curtailment/backup-dispatch authority for new `>= 75 MW` ERCOT interconnections after December 31, 2025.
+4. **Architectural Alignment With Audited Owned-Card Duty Cycles & Thermal-KV Persistence:**
+   - **Built-in `50%` duty slack:** Our Section 2 owned-workstation break-evens (`$1.17/1M` on owned `1× RTX 4090`, `$1.68/1M` on owned `1× PRO 6000`) **already model `50%` annual utilization** (`4,380` idle hours/yr) — exceeding the `22–88 hrs/yr` (`0.25%–1.0%`) peak-shaving window by `50×–200×` without degrading break-even unit economics.
+   - **Lossless long-context pause via CRC32C NVMe persistence:** In our live `100M`-token (`104,857,600` tok) Tier-3 NVMe Thermal-KV verification on `1×` consumer `RTX 5090` (`Atlas3DSS/atlas-ingine@965944cd`), **`899.13 GiB` (`409,205` cold KV pages)** spilled cleanly to NVMe with **`704 / 704` eval-probe CRC32C integrity checks passed (`0` CRC errors, `0` I/O errors, `24/24` accuracy at `100M`)**. Persisting paged long-context state directly on NVMe with per-page CRC32C verification gives modular single-card community nodes the architectural primitive needed to pause and shed load during peak utility curtailment intervals without losing long-context sessions.
+
+---
+
+## 6. Epistemic Boundaries & Limitations
+
+1. **Affordability screen vs. realized municipal demand:** The `50/50` state-average `<1%` DS / `<2%` all-in screen establishes affordability strictly under stated pooling, `6.5%` municipal rate, and civic-anchor budget assumptions. It does **not** prove any individual county has uncommitted tax headroom, municipal bond-issuance capacity, or realized productivity savings exceeding cost (tested in the companion 90-day field pilot protocol in [`../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md`](../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md)).
+2. **Per-row epistemic classes (`MEASURED` vs `HYBRID` vs `PARAMETRIC`):** `1× RTX 4090`, `1× PRO 6000`, and `1× B300` rows reflect direct scored-window hardware measurements; `8× B300` and `GB300` rows are hybrid multi-GPU scalings from `1× B300`; `8× B200` and high-batch (`225/275 tok/s/GPU`) rows are parametric sensitivity bounds, not measured 8-GPU benchmarks.
+3. **Grid-curtailment integration scope:** Section 5 cites verified external ERCOT studies/milestones (`Duke Nicholas Institute`, `Princeton ORFEUS/Vatic`, `Texas SB 6`, `Luxor + Bentaus`) alongside our verified `atlas-ingine` NVMe CRC32C persistence (`704/704`) and `50%`-duty break-even economics. Two gaps remain untested in hardware: (a) ERCOT `>= 75 MW` SB 6 / 4CP transmission frameworks apply to transmission-level large loads rather than standalone sub-kilowatt nodes unless aggregated through a municipal utility, Virtual Power Plant (VPP), or QSE; and (b) `atlas-ingine` has not yet been tested end-to-end against a live utility QSE curtailment signal (a target for the 90-day municipal field pilot).
+4. **Formal Lean 4 scope:** The `30` machine-checked Lean `4.36.0` theorems in [`EffectiveCapitalism.lean`](../../formal_lean4/verified_ledger_zk/VerifiedLedgerZK/EffectiveCapitalism.lean) and [`SovereignDCEconProof.lean`](../../formal_lean4/sovereign_dc_econ_proof/SovereignDCEconProof.lean) prove algebraic/policy conservation and exact integer threshold witnesses over abstract `Nat`/`Bool` models; they do not verify off-chain municipal law, real-world political lobbying, or unmodeled capital market liquidity freezes.

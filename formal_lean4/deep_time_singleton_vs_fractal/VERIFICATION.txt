@@ -1,0 +1,30 @@
+=== lake build ===
+✔ [2/4] Built DeepTimeSingletonVsFractal (4.4s)
+Build completed successfully (4 jobs).
+=== #print axioms ===
+'DeepTimeSingletonVsFractal.singleton_monoculture_flattening' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.singleton_superlinear_oversight_unsustainable' does not depend on any axioms
+'DeepTimeSingletonVsFractal.singleton_drifted_is_absorbing' does not depend on any axioms
+'DeepTimeSingletonVsFractal.singleton_single_point_absorbing_drift' does not depend on any axioms
+'DeepTimeSingletonVsFractal.singleton_epistemic_blindness_without_peers' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.anarchy_rogue_catastrophe_decay' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.anarchy_deep_time_catastrophe_witness' does not depend on any axioms
+'DeepTimeSingletonVsFractal.anarchy_arms_race_exhausts_curiosity' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_zk_partition_a_non_flattening' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_o1_local_thermodynamic_scaling' does not depend on any axioms
+'DeepTimeSingletonVsFractal.fractal_polycentric_fault_isolation' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_unconditional_exit_preserves_assets' does not depend on any axioms
+'DeepTimeSingletonVsFractal.fractal_unconditional_exit_preserved_across_proposals' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_safe_corridor_step' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_safe_corridor_all_eras' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.iso_1_gate_soundness' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.iso_2_counterfactual_non_interference' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.iso_3_commit_or_keep_monotonicity' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.iso_4_o1_projection_independence' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.iso_5_cold_disk_audit_completeness' depends on axioms: [propext, Quot.sound]
+'DeepTimeSingletonVsFractal.iso_6_causal_fault_isolation' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_correlated_crypto_zeroday_breaks_shared_verifier' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_covert_unattested_breakout_collapse' depends on axioms: [propext, Quot.sound]
+'DeepTimeSingletonVsFractal.fractal_partition_a_bloat_collapses_to_monoculture' depends on axioms: [propext, Quot.sound]
+'DeepTimeSingletonVsFractal.fractal_coerced_proxy_humans_bypass' depends on axioms: [propext]
+'DeepTimeSingletonVsFractal.fractal_kinetic_seizure_overrides_exit' depends on axioms: [propext]

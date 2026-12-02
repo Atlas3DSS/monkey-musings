@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "deep_time_singleton_vs_fractal",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

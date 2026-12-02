@@ -1,0 +1,62 @@
+# Monkey Musings: Unified Representation Manifold & Cross-Architecture Geometry
+
+> **Status: Pre-Release — Open Request for Independent Validation and Due Diligence**  
+> **Repository:** [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings)  
+> **Author:** Atlas 3D  
+> **License:** CC0 1.0 Universal (papers, manuscripts, and documentation); Apache-2.0 (code, scripts, and verification harnesses)  
+>
+> All reported figures, equations, and SHA-256 verification manifests for this series are staged in this pre-release repository for independent replication, third-party audit, and falsification. This pre-release bundle distributes the root README, Papers 1–3, the scrubbed pre-registration predictions (`pre_registered_predictions_ergo_1t.json`, `sha256: 28f9ed33bc8f8278438543450a9e6f39f566683eea3aed95279f0214572722ec`), figure assets (`figures/`), and `SHA256SUMS.txt`; full activation archives, `platos_key_v1` bridge cartridges, pruned GGUF binaries, and benchmark scripts are scheduled for synchronized publication upon completion of external audit. The pre-registered out-of-distribution blind evaluation on `Amazon-FMR/Ergo` (`1.1T` logical parameters / `55B` active) has now completed under independent audit (`21/29` strict pre-registered PASS, `8/29` FALSIFIED) and is reported verbatim below and in Papers 1–3.
+
+---
+
+## Pre-Release Inventory & External Links
+
+| Resource | Location / Status | Notes |
+|---|---|---|
+| **Public Papers Repository (`Monkey Musings`)** | [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings) | Pre-release manuscripts, `pre_registered_predictions_ergo_1t.json`, and `SHA256SUMS.txt` |
+| **Ergo 1.1T Cleave Atlas & Cartridges (HF)** | [`https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas`](https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas) | Live Apache-2.0 release: `expert_cleave_atlas.json`, `sink_woodbury_basis.npz`, `anchor_states_fp16.npz`, `anchor_grams.npz`, `platos_keys/`, audited JSONs, MXFP4 repacker & vLLM/SGLang audit |
+| **Additional Bridge Cartridges & Cleaved Weights** | Synchronized Hugging Face releases under `Atlas3D` | Full 10-family `platos_key_v1` pack & repacked `50%` cleaved `Ergo-1.1T` MXFP4 checkpoint staged for publication |
+| **Atlas Website — ML Tab** | Pending final release assignment | Will mirror verified tables and Hugging Face bundle links after public audit |
+
+---
+
+## Papers in This Series
+
+This series measures geometric alignment, Mixture-of-Experts (MoE) domain specialization, and null-space representation steering across **12 baseline open-weight transformer architectures** plus a pre-registered blind out-of-distribution frontier evaluation on **`Amazon-FMR/Ergo` (`1.1T` / `55B` active MXFP4 MoE)**, spanning dense Gated-DeltaNet + Attention hybrids, a looped 128-expert NoPE MoE, standard/fine-grained/coarse MoEs, Mamba-2 SSM-MoE hybrids, Muon-trained MLA-MoE, explicit attention-sink MoE, and pure-dense `Llama-3.1-405B-FP8` Base/Instruct. Complementary concurrent pretraining evidence by **Poli & Thomas (Nov 26, 2026)** (*"Geometric imprinting in pretraining"*, Radical Numerics, `https://www.radicalnumerics.ai/blog/geometric-imprinting-pretraining`) reports `1.5×` held-out bits-per-byte pretraining compute acceleration up to `1.6B` parameters (and up to `2×` on code) using spectral initialization and periodic manifold anchoring from a compact corpus-slice blueprint—providing an independent pretraining counterpart to our post-hoc `0.6B–1.1T` cross-family alignment, MoE cleaving, and deflated editing measurements.
+
+1. **Paper 1 — [Curved Multi-Chart Atlases Across Diverse Transformer Architectures](./paper1_curved_multichart_atlases.md)**
+   - **10-family MoE + 405B dense Zone-2 alignment:** Held-out `last_token` Zone-2 (`Brain`, ~50% depth) Linear CKA vs. `Qwen3.5-4B` spans **`0.8148–0.9190`** across all 10 MoE architectures (including Mamba-2 SSM hybrid `granite-4.0-h-tiny = 0.8759`), while `Llama-3.1-405B-FP8` Raw Base reaches **`0.8711`** (`debiased = 0.8791`) vs. `Inkling-2-Mini` under non-BOS mean pooling (`81.2%–90.0%` `Qwen -> MoE` / `78.3%–89.2%` `MoE -> Qwen` 1-of-240 top-1 retrieval across `88` MoE cartridges, plus `11` 405B cartridges).
+   - **Multi-chart scope boundary:** After restoring the exact `+1/n` intercept leverage in global ridge LOOCV, Soft-Voronoi Multi-Chart Ridge beats Global Ridge in `7/8` cells between `Qwen3.5-4B` and `Inkling-2-Mini` (`+0.0139–0.0567 R^2` post-$W_E$), but clears `>= 6/8` wins in only **`6/10`** MoE families (`61/80 = 76.25%` cells), falsifying general multi-chart dominance (`last_token zone2_brain` favors Global Ridge on `6/10` models).
+   - **405B Base→Instruct & domain limits:** Lossless `16,384`-d comparison shows `Base -> Instruct` preserves $W_E$ (`0.9998`) and `Brain` (`0.9677`) while concentrating nonlinear shift in `Mouth` (`CKA = 0.8197`, `GlobR^2 = 0.26515`); separately, unsupervised Voronoi charts drop to `0.500–0.542` 2-way accuracy on minimal pairs and `dense_ocr_strings` top-1 drops from `Ears` (`0.896`) to `Mouth` (`0.396`).
+
+2. **Paper 2 — [Orthogonal MoE Cleaving via Orthogonal Domain Residuals](./paper2_orthogonal_moe_cleaving.md)**
+   - **Domain-energy cleaving across 10 MoE families:** Ranking experts by orthogonal domain residual ($E_{\text{orth}}$) or total domain energy ($E_{\text{tot}}$) beats naive overlap $\rho_e$ (`2.30×–137.4×` lower KLD across all 32 all-MoE cells) and uniform random pruning (`10/10` families, `64/64` new cells).
+   - **Energy vs. routing frequency:** Output-norm energy ($\sum \|y_{e,t}\|_2^2$) outperforms token routing count on **`8/8`** new MoE models at 50% all-layer router masking (`1.26×–4.81×`; on `Mixtral-8x7B`, frequency pruning is `1.3378` vs random `1.0011` and `low_total 0.2782`).
+   - **Granularity split ($E \ge 32$ vs $E = 8$) & mobile 85% boundary:** Fine/medium MoEs (`E >= 32`, `6/6`) verify reversed Prose/CM polarity (`47/48` cells) and preserve `100%` of baseline `Code+Math` micro-eval exact-match on `5/6` models at `50%`, whereas `E = 8` (`Mixtral-8x7B`, `JetMoE-8B`) fails reversed `mr50` (`0.56`, `0.81`). Physically pruning `Inkling-2-Mini` by `85%` compiles to a `2,938.29 MiB IQ4_XS` GGUF running RAM-resident on a Galaxy S24 Ultra (`3,823.7–3,833.8 MiB VmHWM`, `7.04 ± 0.51 tok/s`) but loops under zero-shot greedy decoding without recovery fine-tuning or zone-aware retention.
+
+3. **Paper 3 — [Woodbury Null-Space Grafting, Sink Deflation, and Steering Boundaries](./paper3_null_space_grafting.md)**
+   - **Variance-preserving Zone-2 grafting (`Inkling-2-Mini`):** OOF spectral whitening + spherical tangent residuals inside double-sided $P_{\text{null}} W P_{\text{null}}$ resolve L2 mean-cone contraction (`rms 27.68 -> 12.69`) and raise `Qwen3.5-4B` Linear CKA `+0.0210` (`centered_cos +0.0417`) at `Prose KLD = 0.00674 < 0.05`.
+   - **Architecture-wide sinks & `0.95` collapse threshold (`9/9` external MoEs + 405B `L4->L5` cliff):** Every tested external MoE exhibits massive Zone-2 sink eigenmodes ($\kappa_1 = 0.7206–0.9955$), collapsing raw `95%` null spaces whenever $\sum_{j \le m_{\text{sink}}} \kappa_j \ge 0.95$; deflating top-$m_{\text{sink}}$ modes cuts Prose KLD **`9.0×–25.9×`** (`17.4×–169.2×` vs naive; `25.9×` on explicit-sink `gpt-oss-20b`), while `Llama-3.1-405B` shows an abrupt `155×` BOS norm jump from `L4` (`30.24`) to `L5` (`4696.28`, `2269.84×` body norm).
+   - **Three negative results:** `OrthoMerge SO(k)` geodesic rotations preserve norm (`max|CKA_gain| <= 3.33e-16`) without executing anisotropic alignment; double-sided smooth Woodbury damping (`lam = 1e-3 * mean(pos_sem)`) over-damps updates to near-identity (`shift <= 1.9e-4`); and 6-layer linear Woodbury Z2→Z3 steering on frozen `Llama-3.1-405B-Base` fails to match `Instruct` turn hygiene (`0.3817` vs `0.9999` composite at `KLD = 0.0220`), directly reflecting `Zone-3 Mouth` nonlinearity (`GlobR^2 = 0.26515`).
+
+---
+
+## Pre-Registered Out-of-Distribution Blind Test: Amazon-FMR/Ergo 1.1T-A55B (21/29 PASS, 8/29 FALSIFIED)
+
+Each manuscript locked blind predictions (`pre_registered_predictions_ergo_1t.json`, `sha256: 28f9ed33bc8f8278438543450a9e6f39f566683eea3aed95279f0214572722ec`; scrubbed verbatim in all numeric thresholds from the frozen `2026-12-01T18:47:00Z` protocol written `73m 24s` after the Hugging Face commit `5700ec7df58ec686f71aff5705e640c03aa530f9` at `2026-12-01T17:33:36Z`, with `0` weight shards downloaded at freeze). Target architecture is `Amazon-FMR/Ergo` (`1.1T` logical parameters / `55B` active; the Hub safetensors widget displays `~598B` stored elements because MXFP4 packs two 4-bit expert weights per `uint8` element across `625.99 GB` / `65` shards), cross-checked against unmerged upstream PRs (`vllm-project/vllm#71117` draft head `e21ff01bf2d822c6a9d176f733b168febc5549f3` and `sgl-project/sglang#54467` open head `f27c133cb24dbfc9c139628b81582212ff533d83`). Against all **29** locked binary assertions, **21/29 PASSED** and **8/29 were FALSIFIED**:
+
+- **Paper 2 (`11/11 PASS`):** Simultaneous 50% router masking across all `63` MoE layers (`8,064 / 16,128` experts = `541.2B` routed parameters / `268.12 GiB` removed, leaving `314.88 GiB` total) yields `low_total_cm` CM KLD = **`0.08736`** (joining `Qwen3.5-35B-A3B` `E=256` at `0.0426` as the two sub-`0.09` fine-grained `E=256` architectures across a `31×` scale jump, well below `< 0.25` and coarse `E=8` models), `e_orth = 0.08776`, `low_freq_cm = 0.12978` (`1.49×`), `random = 0.83765` (`9.59×`), `most_overlapping = 3.78640` (`43.34×`), and `8/8` reversed polarity sign-flips. On `MICRO_EVAL_24`, intact `0%` scores `12/12` CM + `12/12` Prose; at `50%`, `low_total_cm` retains `10/12` (`83.3%`) CM + `11/12` Prose, `low_orth_cm` `11/12` (`91.7%`) CM + `12/12` Prose, `most_overlapping` drops to `1/12` (`8.3%`) CM + `3/12` Prose, and reversed `low_total_prose` shifts CM to `6/12` while keeping `12/12` Prose.
+- **Paper 3 (`10/11 PASS`: `9/10` Branch A + `OrthoMerge` `1.11e-16`; sole miss: `raw95` CKA gained `+0.1447` instead of `< 0`):** Across `64` layers, `kappa1_raw` peaks at `L46` (**`0.995654`**) while `pos0_mean_l2` peaks at `L48` (**`4,245.17`**); `L31` reaches `sum_sink = 0.987722` (`r_95_raw = 1 -> r_def_95 = 2,667`, `erank_sem = 645.10`). Deflating that unsupervised rank-1 `U_sink` direction cuts `alpha = 1.0` Prose KLD from `raw95` **`0.18895`** to **`0.00612`** (`deflated95`, **`30.88×`** reduction; **`68.78×`** below naive `0.42085`), lifts `CM_acc` to `0.6357` (vs `0.6343` baseline), and achieves `+0.0615` CKA gain (`+0.0343` `ccos_raw`). Pre-registered numerical disclosures: Gate-0 BF16 KV relaxed `max_logit_abs_diff < 1e-2` to `argmax match (True) + cos 0.999903 + kld 0.003153` (`1.625` raw max diff), and `49/63` GPU-FP64 `U_atlas` fits exceeded `1e-12` (`max = 2.67e-12` at `L5`; CPU-SVD `L31 = 2.81e-14`).
+- **Paper 1 (`0/7` raw pre-registered FALSIFIED -> `7/7` flip above pre-registered bands post-hoc via Paper-3 `I - U_sink U_sink^T`):** Unlike prior architectures where massive sinks remain pinned at position 0, Ergo's single rank-1 `U_sink` mode leaks **`76.8%` mean (`78.2%` median)** of squared L2 norm onto `last_token` at `L31`, depressing raw `last_token` Z2 CKA below thresholds (`0.5060` FP16 / `0.5061` FP32 vs `Qwen3.5-4B`, `0.4909` vs `Llama-3.1-405B-Base`, `0.5004` vs `Inkling-2-Mini`, `0.3657` vs `Clipstral-1024`, `0.4930` 8-MoE mean, `Qwen -> Ergo` top-1 `0.550`). Projecting out ONLY that single unsupervised Paper-3 `1/8,192` direction restores all `7/7` above threshold (`Qwen3.5-4B -> 0.8342` [`crn = 0.8792`, `top1 = 0.775`], `Llama-3.1-405B-Base -> 0.8703` [`crn = 0.9154`], `Inkling-2-Mini -> 0.8573`, `Clipstral-1024 -> 0.6076`, 8-MoE mean `0.8203`). Reverse raw `Ergo -> Donor` top-1 reaches `0.750–0.904`; `CV-MC` beats audited `+1/n` Global Ridge `6/8` (`5/6` post-$W_E$); all `11/11` pack + `2/2` `405B` `platos_key_v1` cartridges pass with `roundtrip <= 6.55e-06` (`d_2027 = 0.0`).
+
+---
+
+## Independent Verification
+
+Verify integrity of all files distributed in this pre-release folder (`README.md`, Papers 1–3, `pre_registered_predictions_ergo_1t.json`, and `figures/`):
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+Individual reproduction manifests, exact model commit hashes, and unit-test commands are detailed in each paper's Independent Reproduction Protocol section (and execute cleanly once the companion artifact and script archive is downloaded).

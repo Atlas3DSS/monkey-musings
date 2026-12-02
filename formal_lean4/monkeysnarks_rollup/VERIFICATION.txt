@@ -1,0 +1,33 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/15] Built MonkeysnarksRollup.Model (2.4s)
+✔ [4/15] Built MonkeysnarksRollup.Model:c.o (2.7s)
+✔ [5/15] Built MonkeysnarksRollup.Invariants (2.9s)
+✔ [7/15] Built MonkeysnarksRollup.Invariants:c.o (221ms)
+✔ [8/15] Built MonkeysnarksRollup (1.0s)
+✔ [11/15] Built MonkeysnarksRollup:c.o (68ms)
+✔ [12/15] Built TraceReplay (1.1s)
+✔ [14/15] Built TraceReplay:c.o (651ms)
+✔ [15/15] Built «rollup-replay»:exe (4.3s)
+Build completed successfully (15 jobs).
+--- AXIOM AUDIT (19 theorems) ---
+'MonkeysnarksRollup.gate_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.commit_or_keep_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.commit_or_keep_monotonicity_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.fork_preserves_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.verify_preserves_head_and_siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.rollup_preserves_other_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.projection_depends_only_on_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.projection_invariant_across_begin_fork_verify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MonkeysnarksRollup.projection_invariant_across_failed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.cold_store_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.cold_store_monotone_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.audit_completeness_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.audit_completeness_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.audit_completeness_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.rollup_evicts_evaluated_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.step_decreases_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.trace_length_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.bounded_dag_termination_from_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonkeysnarksRollup.beginStep_requires_committed_deps' depends on axioms: [propext, Classical.choice, Quot.sound]

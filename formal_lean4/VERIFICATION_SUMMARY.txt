@@ -1,0 +1,18 @@
+# Lean 4.36.0 Formal Verification Summary
+Author: Atlas 3D | License: Apache-2.0
+Toolchain: leanprover/lean4:v4.36.0
+
+- **verified_ledger_zk**: 53 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **ledger_constitution**: 15 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **sovereign_dc_econ_proof**: 16 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **off_manifold_compact**: 13 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **fractal_transition**: 16 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **monkeysnarks_rollup**: 19 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **verified_ledger_security**: 19 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **omni_wallet_formal**: 64 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **thucydides_trap**: 21 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **human_ecology_floor**: 22 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **deep_time_singleton_vs_fractal**: 26 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+
+Total suites verified: 11 / 11
+Total theorems audited: 284 (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)

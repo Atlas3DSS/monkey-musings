@@ -1,0 +1,34 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+info: human_ecology_floor: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/4] Built HumanEcologyFloor (976ms)
+Build completed successfully (4 jobs).
+--- AXIOM AUDIT (22 theorems) ---
+'HumanEcologyFloor.neg1_uncoupled_dreamtime_drift_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HumanEcologyFloor.neg2_sybil_botfarm_dilutes_unverified_ecology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HumanEcologyFloor.neg3_pacing_only_without_zk_fails_slow_botfarm' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg4_immortal_zombie_oligarchy_starves_living' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg5_token_deflation_collapses_unanchored_ubi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HumanEcologyFloor.neg6_naive_volume_reward_drives_attention_capture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HumanEcologyFloor.neg7_proxy_human_coercion_breaks_zk_majority' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg8_synthetic_deepfake_breaks_weak_liveness' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg9_regulatory_gpu_ban_breaks_local_silicon_floor' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg10_privacy_vs_liveness_two_sided_vise' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.neg11_correlated_zk_csca_compromise_breaks_binding_and_auth' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.pos1_human_physiological_ceiling_bound' does not depend on any axioms
+'HumanEcologyFloor.pos2_dunbar150_rtx4090_sufficiency' does not depend on any axioms
+'HumanEcologyFloor.pos3_rtx_pro6000_dual_dunbar_sufficiency' does not depend on any axioms
+'HumanEcologyFloor.pos4_annual_human_memory_fits_100m_nvme_card' does not depend on any axioms
+'HumanEcologyFloor.pos5_zk_1_to_k_persona_binding_bounds_agent_population' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.pos6_zk_binding_blocks_unauthenticated_spoofing' depends on axioms: [propext]
+'HumanEcologyFloor.pos7_zero_agent_suffrage_human_bijection' depends on axioms: [propext]
+'HumanEcologyFloor.pos8_ratio_bounded_dreamtime_preserves_legibility_all_n' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.pos9_postmortem_cold_archive_restores_100pct_living_quota' depends on axioms: [propext]
+'HumanEcologyFloor.pos10_bounded_attention_band_preserves_autonomy_all_n' depends on axioms: [propext, Quot.sound]
+'HumanEcologyFloor.pos11_coupled_human_ecology_safe_corridor_all_n' depends on axioms: [propext, Quot.sound]

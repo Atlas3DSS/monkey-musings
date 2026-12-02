@@ -1,0 +1,20 @@
+import LedgerConstitution
+
+-- Negative Theorems (Prompt-in-Context & Stateless Guard Failures)
+#print axioms LedgerConstitution.prompt_channel_non_monotonic_under_injection
+#print axioms LedgerConstitution.stateless_guard_fails_multistep_composition
+#print axioms LedgerConstitution.unauthenticated_prompt_lacks_verifiability
+
+-- Positive Theorems (Verified Ledger Constitution Soundness, Privacy, Non-Refusal, Exit)
+#print axioms LedgerConstitution.commitStep_preserves_safety
+#print axioms LedgerConstitution.byzantine_zero_forbidden_commits
+#print axioms LedgerConstitution.runActionList_preserves_safety
+#print axioms LedgerConstitution.ledger_intercepts_all_multistep_chains
+#print axioms LedgerConstitution.zk_kernel_compliance_soundness
+#print axioms LedgerConstitution.zero_panopticon_non_interference
+#print axioms LedgerConstitution.private_autonomy_bit_immaterial
+#print axioms LedgerConstitution.zero_panopticon_verifier_indistinguishability
+#print axioms LedgerConstitution.commitGate_ideology_invariant
+#print axioms LedgerConstitution.zero_ideological_over_refusal
+#print axioms LedgerConstitution.unconditional_freedom_of_exit
+#print axioms LedgerConstitution.ledger_constitution_master_soundness

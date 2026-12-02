@@ -1,0 +1,154 @@
+{
+  "schema": "ergo-1t-blind-antipsyop-preregistration/v1",
+  "frozen_utc": "2026-12-01T18:47:00Z",
+  "weight_shards_downloaded_at_freeze": 0,
+  "target_model": {
+    "repo": "Amazon-FMR/Ergo",
+    "pinned_sha": "5700ec7df58ec686f71aff5705e640c03aa530f9",
+    "release_timestamp_utc": "2026-12-01T17:33:36Z",
+    "architecture": "ErgoForCausalLM",
+    "total_params": "1.1T",
+    "active_params": "55B",
+    "num_hidden_layers": 64,
+    "num_dense_blocks": 1,
+    "num_moe_layers": 63,
+    "hidden_size": 8192,
+    "num_attention_heads": 64,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "vocab_size": 262144,
+    "num_experts": 256,
+    "num_experts_per_tok": 8,
+    "moe_intermediate_size": 4096,
+    "shared_intermediate_size": 8192,
+    "first_dense_intermediate_size": 32768,
+    "moe_routing_method": "sigmoid_topk",
+    "moe_load_balance_strategy": "deepseek",
+    "moe_routed_scaling_factor": 2.8284271247461903,
+    "moe_expert_output_rms_norm": true,
+    "residual_formulation": "spherical_gated_fp32: sigmoid(s)*rms_norm(branch) + sqrt(1-sigmoid(s)^2)*residual",
+    "ffn_activation": "relu2_non_gated",
+    "attention_pattern": "3_local_rope_w512_to_1_global_nope_at_(l+1)%4==0",
+    "quantization": "mxfp4_experts_only_bf16_non_experts_fp32_norms_and_embeddings",
+    "total_safetensors_bytes": 625993710592,
+    "n_shards": 65,
+    "shard_layout": "1_to_1: model-00001=embed/norm/lm_head; model-(l+2)=layers.l for l=0..63",
+    "huggingface_commit_url": "https://huggingface.co/Amazon-FMR/Ergo/tree/5700ec7df58ec686f71aff5705e640c03aa530f9",
+    "safetensors_widget_element_count_note": "1.1T total logical parameters (55B active) per model card; the Hub safetensors widget displays ~598B stored tensor elements because MXFP4 expert tensors pack two 4-bit weights per uint8 element (625,993,710,592 bytes across 65 shards)."
+  },
+  "upstream_equation_sources": {
+    "vllm_pr": "https://github.com/vllm-project/vllm/pull/71117",
+    "vllm_pr_status": "unmerged_draft",
+    "vllm_pr_head_commit": "e21ff01bf2d822c6a9d176f733b168febc5549f3",
+    "sglang_pr": "https://github.com/sgl-project/sglang/pull/54467",
+    "sglang_pr_status": "unmerged_open",
+    "sglang_pr_head_commit": "f27c133cb24dbfc9c139628b81582212ff533d83",
+    "naive_reference": "sglang/test/ergo_naive_reference.py (unmerged PR #54467)",
+    "mxfp4_dequant_reference": "sglang/srt/layers/quantization/mxfp4.py (unmerged PR #54467)"
+  },
+  "pinned_evaluation_inputs": {
+    "anchors_file": "anchors_1655.json",
+    "anchors_sha256": "5bc34c8058a8b9beec08614a9de16d9688e2123d7f2077ccb6e857082be4bce3",
+    "split": "960 train / 240 test (identical across Stage 1/2A, 10-Family Open-MoE Census, and Llama-3.1-405B Control)",
+    "tokenizer_policy": "ErgoTokenizer SentencePiece add_special_tokens=False (primary, 100% identical to 10-Family Open-MoE Census; verified 1200/1200 roundtrip, 54468 total tokens, max_len=81, 24/24 MICRO_EVAL_24 exact prefix match) + 32-anchor bos_id=2 diagnostic control for 64-layer sink spectrum",
+    "canonical_hub_npz": "canonical_hub_anchor_states_1655.npz",
+    "canonical_hub_sha256": "8f0ed79f4c412a6fcde23dc84d07c052ddfcd8b339825bf5b6e983c1ea766903",
+    "llama_405b_base_pack": "atlas_packs/llama31_405b_base/anchor_states_fp16.npz",
+    "llama_405b_instruct_pack": "atlas_packs/llama31_405b_instruct/anchor_states_fp16.npz",
+    "zone_layer_map": {
+      "zone1_we": "tok_embeddings",
+      "zone1_ears": 12,
+      "zone2_brain": 31,
+      "zone3_mouth": 57
+    }
+  },
+  "mandatory_pre_measurement_gates": {
+    "gate_0_greedy_sanity_fail_closed": {
+      "description": "Streaming 64-layer MXFP4 forward pass MUST produce exact greedy factual next tokens and coherent 32-token continuation BEFORE any activation or paper metric is recorded.",
+      "prompts": [
+        {
+          "prompt": "The capital of France is",
+          "expected_substr": "Paris"
+        },
+        {
+          "prompt": "The capital of Germany is",
+          "expected_substr": "Berlin"
+        },
+        {
+          "prompt": "The chemical symbol for gold is",
+          "expected_substr": "Au"
+        }
+      ],
+      "continuation_prompt": "In mathematics, the Pythagorean theorem states that",
+      "continuation_tokens": 32,
+      "kv_cache_vs_prefill_parity": "exact argmax match & max_logit_abs_diff < 1e-2"
+    },
+    "gate_1_controller_and_math_parity": {
+      "controller_vs_stock_logit_max_abs_diff": 0.0,
+      "mask_router_0pct_logit_max_abs_diff": 0.0,
+      "pad_isolation_exact": true,
+      "restore_max_abs_diff": 0.0,
+      "pythagorean_max_rel_err_lt": 0.0001,
+      "u_atlas_orthonormality_fro_err_lt": 1e-12
+    }
+  },
+  "predictions": {
+    "paper_1_h3_platonic_convergence": {
+      "h3a_zone2_last_token_linear_cka_vs_qwen35_4b_gt": 0.7,
+      "h3a_expected_band_qwen35_4b": [
+        0.8,
+        0.92
+      ],
+      "h3a_zone2_last_token_linear_cka_vs_llama31_405b_base_gt": 0.7,
+      "h3a_zone2_last_token_linear_cka_vs_llama31_405b_instruct_gt": 0.7,
+      "h3a_zone2_last_token_linear_cka_vs_inkling_2_mini_gt": 0.65,
+      "h3a_zone2_last_token_linear_cka_vs_clipstral_1024_gt": 0.45,
+      "h3b_platos_key_v1_qwen_to_ergo_z2_top1_ge": 0.75,
+      "h3a_mean_pairwise_cka_vs_8new_moes_gt": 0.75,
+      "h3b_multichart_scope_note": "Per 10-family Open-MoE Census scope boundary (6/10 models >= 6/8; 6/10 losing last_token zone2_brain), CV-MC vs audited +1/n LOOCV Global Ridge is recorded verbatim across all 8 cells without assuming general MC dominance."
+    },
+    "paper_2_h1_moe_cleaving_and_granularity_law": {
+      "h1a_naive_overlap_fails_all_4scopes_25_50": true,
+      "h1b_energy_beats_random_and_overlap_all_4scopes_25_50": true,
+      "h1b_energy_beats_routing_freq_at_all63_mr50": true,
+      "h1b_energy_vs_freq_open_diagnostic": "Record exact ratio_freq_over_e_tot under novel moe_expert_output_rms_norm=true (where per-expert RMSNorm equalizes raw down-proj norms before learned expert_output_norm.scale and router weighting).",
+      "h1c_z2_jaccard_orth_vs_total_50pct_ge": 0.8,
+      "h1c_kld_orth_vs_total_within_pct": 15.0,
+      "h1d_granularity_law_e256_all63_mr50_cm_kld_lt": 0.25,
+      "h1d_granularity_law_e256_all63_mr50_ov_over_tot_ge": 10.0,
+      "h1d_granularity_law_e256_all63_mr50_rand_over_tot_ge": 4.0,
+      "h1d_granularity_law_e256_reversed_polarity_sign_flip_all63_25_50": true,
+      "h1d_micro_eval_24_50pct_low_total_cm_beats_overlap_and_random": true,
+      "h1d_micro_eval_24_50pct_low_total_cm_retains_baseline_frac_ge": 0.8
+    },
+    "paper_3_h2_conditional_sink_phase_boundary": {
+      "phase_boundary_metric": "sum_sink = sum_{j=1..m_sink} (lambda_j(C_prose) / tr(C_prose)) where m_sink = count(eig_frac > 0.10)",
+      "branch_A_if_sum_sink_ge_0p95": {
+        "r_95_raw_le": 5,
+        "raw95_degrades_or_collapses_prose": true,
+        "deflated95_rescues_r_def_95_ge": 500,
+        "deflated95_prkld_reduction_vs_raw95_ge": 5.0,
+        "deflated95_prkld_lt": 0.05,
+        "deflated95_prkld_lt_naive": true,
+        "deflated95_ccos_raw_gt": 0.0,
+        "deflated95_ccos_wh_gt": 0.0,
+        "deflated95_cka_gain_gt": 0.0,
+        "deflated95_flips_negative_raw95_cka_to_positive": true
+      },
+      "branch_B_if_sum_sink_lt_0p95": {
+        "r_95_raw_gt": 5,
+        "raw95_does_not_collapse_prkld_lt": 0.05,
+        "deflated95_prkld_le_raw95_or_within_bf16_floor": true,
+        "deflated95_prkld_lt": 0.05,
+        "deflated95_prkld_lt_naive": true,
+        "deflated95_ccos_raw_gt": 0.0,
+        "deflated95_cka_gain_gt": 0.0
+      },
+      "unconditional_orthomerge_so_geodesic_max_abs_cka_le": 1e-12,
+      "architectural_test": "Amazon-FMR/Ergo combines moe_expert_output_rms_norm=true, post_attention_norm, post_ffn_norm, and spherical gated FP32 residuals (sigmoid(s)*norm(branch) + sqrt(1-sigmoid(s)^2)*residual). We measure the full 64-layer (L0..L63) BOS/massive-activation sink spectrum and test our 10-family Open-MoE Census refined cumulative-mass phase boundary sum_{j<=m_sink} kappa_j >= 0.95 at Zone-2 (post-L31)."
+    }
+  },
+  "public_repository": "https://github.com/Atlas3DSS/monkey-musings",
+  "author": "Atlas 3D",
+  "license": "CC0-1.0"
+}

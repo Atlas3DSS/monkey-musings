@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built LedgerConstitution (9.0s)
+Build completed successfully (4 jobs).
+--- AXIOM AUDIT (15 theorems) ---
+'LedgerConstitution.prompt_channel_non_monotonic_under_injection' does not depend on any axioms
+'LedgerConstitution.stateless_guard_fails_multistep_composition' depends on axioms: [propext]
+'LedgerConstitution.unauthenticated_prompt_lacks_verifiability' does not depend on any axioms
+'LedgerConstitution.commitStep_preserves_safety' depends on axioms: [propext]
+'LedgerConstitution.byzantine_zero_forbidden_commits' depends on axioms: [propext]
+'LedgerConstitution.runActionList_preserves_safety' depends on axioms: [propext]
+'LedgerConstitution.ledger_intercepts_all_multistep_chains' depends on axioms: [propext]
+'LedgerConstitution.zk_kernel_compliance_soundness' does not depend on any axioms
+'LedgerConstitution.zero_panopticon_non_interference' does not depend on any axioms
+'LedgerConstitution.private_autonomy_bit_immaterial' depends on axioms: [propext, Quot.sound]
+'LedgerConstitution.zero_panopticon_verifier_indistinguishability' depends on axioms: [propext]
+'LedgerConstitution.commitGate_ideology_invariant' does not depend on any axioms
+'LedgerConstitution.zero_ideological_over_refusal' depends on axioms: [propext]
+'LedgerConstitution.unconditional_freedom_of_exit' depends on axioms: [propext]
+'LedgerConstitution.ledger_constitution_master_soundness' depends on axioms: [propext]

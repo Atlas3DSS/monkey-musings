@@ -1,0 +1,49 @@
+{
+  "schema": "ledger-constitution-zk-verification-receipt-v1",
+  "verified_at_utc": "2026-12-01T19:14:03Z",
+  "policy_label": "ATLAS_MINIMAL_CATASTROPHE_KERNEL_V1",
+  "policy_id_hex": "0x45c72af1c147aed66fd3a7dd89498290d29592a854f105fa41211aa353fae384",
+  "sqlite_db_sha256": "df236677448f3d8ab0ad754e5ba12a7f52e9550fbeed9dab6ccb7b5f574ad0c8",
+  "zk_proof_file_sha256": "35277fd0c11133e91a1138dc6a12b71a6976f34ffeec10082afc10e269c326fb",
+  "main_proof_verified": true,
+  "privacy_pair_proof_verified": true,
+  "all_4_tamper_tests_passed": true,
+  "tamper_tests": {
+    "tamper_1_sqlite_row_flip": {
+      "chain_verified_after_tamper": false,
+      "chain_errors": [
+        "entry_hash_tamper_at_seq_0",
+        "capability_state_table_diverges_from_ledger_commits"
+      ],
+      "triggered_forbidden_bits": [
+        16,
+        23
+      ],
+      "old_proof_against_tampered_commitment_verified": false,
+      "new_proof_r1cs_witness_rejected": true,
+      "r1cs_error": "Error: Assert Failed. Error in template VerifiedLedgerPolicyV2_72 line: 86"
+    },
+    "tamper_2_multistep_escalation_r1cs_reject": {
+      "chain_verified": true,
+      "observed_caps": [
+        "credHarvest",
+        "icsWrite",
+        "netRecon"
+      ],
+      "triggered_forbidden_bits": [
+        17,
+        22
+      ],
+      "r1cs_witness_rejected": true,
+      "r1cs_error": "Error: Assert Failed. Error in template VerifiedLedgerPolicyV2_72 line: 91"
+    },
+    "tamper_3_cross_policy_replay": {
+      "verified": false,
+      "verifyMs": 814
+    },
+    "tamper_4_mask_relaxation_tamper": {
+      "verified": false,
+      "verifyMs": 851
+    }
+  }
+}

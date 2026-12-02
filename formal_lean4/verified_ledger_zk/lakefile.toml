@@ -1,0 +1,6 @@
+name = "verified_ledger_zk"
+version = "0.1.0"
+defaultTargets = ["VerifiedLedgerZK"]
+
+[[lean_lib]]
+name = "VerifiedLedgerZK"

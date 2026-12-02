@@ -1,0 +1,21 @@
+'ThucydidesTrap.unipolar_chokepoint_first_strike_dominates' does not depend on any axioms
+'ThucydidesTrap.intrusive_inspection_forces_sovereignty_defection' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.ideological_root_capture_fractures_treaty' does not depend on any axioms
+'ThucydidesTrap.covert_shadow_cluster_breaks_unattested_treaty' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.complacency_atrophy_opens_blindspot' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.bilateral_exclusion_creates_third_pole_spoiler' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.protocol_power_blind_permutation_symmetry' does not depend on any axioms
+'ThucydidesTrap.zk_partition_a_protects_domestic_sovereignty' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.historical_achievement_non_erasure' depends on axioms: [propext]
+'ThucydidesTrap.distributed_compute_kills_first_strike_payoff' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.unconditional_non_humiliating_exit_preserves_assets' depends on axioms: [propext]
+'ThucydidesTrap.crisis_circuit_breaker_blocks_single_fault_spiral' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.cross_pole_bridge_preserves_model_pluralism' depends on axioms: [propext]
+'ThucydidesTrap.safe_corridor_step_preserves_basin' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.safe_corridor_invariant_all_n' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.single_guard_drop_reaches_collapse_basin' depends on axioms: [propext]
+'ThucydidesTrap.empirical_silicon_cost_dilution_witness' does not depend on any axioms
+'ThucydidesTrap.verified_10b_atlas_reconciliation_witness' does not depend on any axioms
+'ThucydidesTrap.exogenous_kinetic_dispute_escapes_compute_mechanism' depends on axioms: [propext, Quot.sound]
+'ThucydidesTrap.correlated_tcb_bug_breaks_zk_and_attestation_guarantees' does not depend on any axioms
+'ThucydidesTrap.coerced_proxy_humans_defeat_multi_pole_quorum' depends on axioms: [propext]

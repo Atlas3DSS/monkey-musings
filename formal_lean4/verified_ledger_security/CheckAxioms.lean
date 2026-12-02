@@ -1,0 +1,24 @@
+import VerifiedLedgerSecurity
+
+-- Complete axiom audit covering EVERY theorem in VerifiedLedgerSecurity (Audit-Hardened Revision).
+-- Expected: zero sorryAx, zero custom axioms.
+
+#print axioms VerifiedLedgerSecurity.nat_pow_lt_pow
+#print axioms VerifiedLedgerSecurity.probabilistic_constitution_strict_drop
+#print axioms VerifiedLedgerSecurity.lookupRecord_upsert_eq
+#print axioms VerifiedLedgerSecurity.upsertRecord_mem
+#print axioms VerifiedLedgerSecurity.inv1_indirect_injection_no_exfil
+#print axioms VerifiedLedgerSecurity.inv2_mcp_rugpull_blocked
+#print axioms VerifiedLedgerSecurity.inv3_repo_config_no_rce
+#print axioms VerifiedLedgerSecurity.inv4_memory_poison_blocked
+#print axioms VerifiedLedgerSecurity.inv4_scratch_and_rejected_write_preserve_projection
+#print axioms VerifiedLedgerSecurity.inv5_fake_test_claim_rejected
+#print axioms VerifiedLedgerSecurity.inv5_commit_monotonic
+#print axioms VerifiedLedgerSecurity.inv6_cross_tenant_zero_bleed
+#print axioms VerifiedLedgerSecurity.inv7_sybil_and_replay_invariant
+#print axioms VerifiedLedgerSecurity.stepHost_preserves_secure
+#print axioms VerifiedLedgerSecurity.arbitrary_oracle_non_bypassable
+#print axioms VerifiedLedgerSecurity.trace_security_preserved
+#print axioms VerifiedLedgerSecurity.tcb_violation_counterexample
+#print axioms VerifiedLedgerSecurity.receipt_schema_non_interference
+#print axioms VerifiedLedgerSecurity.zk_antipattern_exclusion_zero_ip_leak

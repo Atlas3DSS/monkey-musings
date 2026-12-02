@@ -1,0 +1,68 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/22] Built VerifiedLedgerZK.BlindEyes (4.0s)
+✔ [4/22] Built VerifiedLedgerZK.PolicyConsensus (4.2s)
+✔ [6/22] Built VerifiedLedgerZK.SnarkKill (4.9s)
+✔ [8/22] Built VerifiedLedgerZK.ScopedNullifier (1.5s)
+✔ [10/22] Built VerifiedLedgerZK.ManifoldObstructions (1.7s)
+✔ [12/22] Built VerifiedLedgerZK.EffectiveCapitalism (2.1s)
+✔ [14/22] Built VerifiedLedgerZK.DunbarFractal (1.4s)
+✔ [16/22] Built VerifiedLedgerZK.FreedomOfAssociation (1.3s)
+✔ [18/22] Built VerifiedLedgerZK.CentralGatekeeper (1.1s)
+✔ [20/22] Built VerifiedLedgerZK (624ms)
+Build completed successfully (22 jobs).
+--- AXIOM AUDIT (53 theorems) ---
+'VerifiedLedgerZK.blind_eye_noninterference' does not depend on any axioms
+'VerifiedLedgerZK.blind_eye_peer_permutation_invariance' depends on axioms: [propext]
+'VerifiedLedgerZK.blind_eye_zero_covert_channel' depends on axioms: [propext]
+'VerifiedLedgerZK.snark_kill_monotonic_commit_or_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiedLedgerZK.snark_kill_killed_set_monotone' depends on axioms: [propext]
+'VerifiedLedgerZK.zk_policy_soundness' does not depend on any axioms
+'VerifiedLedgerZK.zk_policy_zero_leakage' does not depend on any axioms
+'VerifiedLedgerZK.zk_policy_private_entry_immaterial' does not depend on any axioms
+'VerifiedLedgerZK.no_match_no_link' does not depend on any axioms
+'VerifiedLedgerZK.faction_link_grants_implied_network' does not depend on any axioms
+'VerifiedLedgerZK.consensus_fork_isolation' does not depend on any axioms
+'VerifiedLedgerZK.zk_policy_soundness_and_zero_leakage' does not depend on any axioms
+'VerifiedLedgerZK.empty_registry_invariant' does not depend on any axioms
+'VerifiedLedgerZK.register_preserves_invariant' depends on axioms: [propext]
+'VerifiedLedgerZK.sybil_uniqueness_per_scope' depends on axioms: [propext]
+'VerifiedLedgerZK.cross_scope_unlinkability' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.dunbar_scale_hierarchy' does not depend on any axioms
+'VerifiedLedgerZK.fractal_node_bounded_attention' does not depend on any axioms
+'VerifiedLedgerZK.fractal_policy_join_iff' does not depend on any axioms
+'VerifiedLedgerZK.fractal_join_implies_parent' does not depend on any axioms
+'VerifiedLedgerZK.fractal_incompatible_rules_no_coercion' does not depend on any axioms
+'VerifiedLedgerZK.fractal_local_autonomy_zero_leakage' does not depend on any axioms
+'VerifiedLedgerZK.fractal_chain_composition' does not depend on any axioms
+'VerifiedLedgerZK.bicameral_pda_double_veto' does not depend on any axioms
+'VerifiedLedgerZK.suffrage_money_separation' does not depend on any axioms
+'VerifiedLedgerZK.tax_to_civic_equity_conservation' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.civic_dividend_solvency' depends on axioms: [propext]
+'VerifiedLedgerZK.dunbar_fractal_governance_soundness' does not depend on any axioms
+'VerifiedLedgerZK.lossy_quotient_no_retraction' does not depend on any axioms
+'VerifiedLedgerZK.twisted_cocycle_no_global_section' does not depend on any axioms
+'VerifiedLedgerZK.locally_consistent_globally_unbridgeable' depends on axioms: [propext]
+'VerifiedLedgerZK.voluntary_exit_unconditional' depends on axioms: [propext]
+'VerifiedLedgerZK.removal_requires_quorum' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.disassociation_preserves_vested_equity' does not depend on any axioms
+'VerifiedLedgerZK.disassociation_preserves_other_scopes' depends on axioms: [propext]
+'VerifiedLedgerZK.reentry_requires_mutual_consent_and_fresh_epoch' does not depend on any axioms
+'VerifiedLedgerZK.scalar_pacing_blindspot' does not depend on any axioms
+'VerifiedLedgerZK.single_gatekeeper_dictate_vulnerability' does not depend on any axioms
+'VerifiedLedgerZK.fractal_sovereign_fork_resilience' does not depend on any axioms
+'VerifiedLedgerZK.calibrated_tax_split_conservation_and_ops_floor' depends on axioms: [propext]
+'VerifiedLedgerZK.compute_waterfall_exact_conservation' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.non_recourse_essential_services_immunity' depends on axioms: [propext]
+'VerifiedLedgerZK.bond_self_liquidation_zero_permanent_extraction' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.bond_principal_monotone_retirement' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.two_tranche_zero_capital_ballot_capture' depends on axioms: [propext]
+'VerifiedLedgerZK.rd_super_deduction_non_arbitrageable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiedLedgerZK.calibrated_21pct_1067_rd_super_deduction_safe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VerifiedLedgerZK.effective_capitalism_full_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VerifiedLedgerZK.proportional_fork_conservation_and_fair_share' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.no_single_chamber_emergency_treasury_drain' depends on axioms: [propext]
+'VerifiedLedgerZK.macro_ubi_pool_exact_conservation_and_non_overdraft' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.tax_backed_compute_bond_preserves_83pct_essential_ops' depends on axioms: [propext, Quot.sound]
+'VerifiedLedgerZK.dex_floor_backstop_solvency_and_zero_muni_drain' depends on axioms: [propext]

@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built OffManifoldCompact (2.1s)
+Build completed successfully (4 jobs).
+--- AXIOM AUDIT (13 theorems) ---
+'OffManifoldCompact.e1_fork_bomb_dilutes_headcount_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffManifoldCompact.e4_zombie_oligarchy_starves_entrants' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.e6_sabotage_exceeding_repair_wipes_memory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OffManifoldCompact.e6_below_erasure_threshold_irreversible' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.e7_deflation_starves_token_only_ubi' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.e3_lotus_atrophy_enables_soft_capture' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.e9_unanchored_drift_breaks_legibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OffManifoldCompact.guard1_surplus_weighted_quota_fork_immune' depends on axioms: [propext]
+'OffManifoldCompact.guard2_archival_hibernation_preserves_history_and_hot_quota' does not depend on any axioms
+'OffManifoldCompact.guard3_hybrid_real_floor_blocks_deflation_collapse' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.guard4_erasure_repair_margin_preserves_memory_all_n' depends on axioms: [propext, Quot.sound]
+'OffManifoldCompact.guard_constitutional_zero_agent_suffrage' does not depend on any axioms
+'OffManifoldCompact.hardened_compact_safe_basin_all_n' depends on axioms: [propext, Quot.sound]

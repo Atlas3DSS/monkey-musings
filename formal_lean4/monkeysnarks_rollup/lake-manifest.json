@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "monkeysnarks_rollup",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

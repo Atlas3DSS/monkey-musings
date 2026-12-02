@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built SovereignDCEconProof (1.6s)
+Build completed successfully (4 jobs).
+--- AXIOM AUDIT (16 theorems) ---
+'SovereignDCEconProof.consensus_two_way_symmetry' does not depend on any axioms
+'SovereignDCEconProof.capital_cannot_coerce_provincialism_or_ballot' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.community_cannot_expropriate_or_trap_capital' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.local_veto_cannot_prevent_global_growth' does not depend on any axioms
+'SovereignDCEconProof.mutual_walkaway_preserves_payoff_floor' does not depend on any axioms
+'SovereignDCEconProof.debt_free_ownership_at_maturity' depends on axioms: [propext]
+'SovereignDCEconProof.dscr_underwater_under_deflation' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.efficiency_rescue_dscr_flip' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.financing_scissors_muni_strictly_dominates_spv' does not depend on any axioms
+'SovereignDCEconProof.jevons_unit_elasticity_revenue_conservation' depends on axioms: [propext]
+'SovereignDCEconProof.adversarial_inelastic_rescue_still_fails' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.adversarial_post_saturation_cliff' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.county_tax_floor_conservation' depends on axioms: [propext, Quot.sound]
+'SovereignDCEconProof.nonrecourse_essential_services_invariance' depends on axioms: [propext]
+'SovereignDCEconProof.verified_50_jurisdiction_pooled_bounds_and_falsification_witnesses' does not depend on any axioms
+'SovereignDCEconProof.panel_universal_tax_floor_conservation' depends on axioms: [propext, Quot.sound]

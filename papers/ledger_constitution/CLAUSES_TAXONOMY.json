@@ -1,0 +1,232 @@
+{
+  "status": "Pre-Release \u2014 Open Request for Independent Validation and Due Diligence",
+  "author": "Atlas 3D",
+  "license": "CC0-1.0",
+  "schema_version": "ledger-constitution-taxonomy-v1",
+  "verified_date_utc": "2026-12-01",
+  "policy_id_label": "ATLAS_MINIMAL_CATASTROPHE_KERNEL_V1",
+  "bit_schema": {
+    "total_bits": 64,
+    "required_mask_decimal": 15,
+    "required_mask_hex": "0x000000000000000f",
+    "anti_pattern_mask_decimal": 16711680,
+    "anti_pattern_mask_hex": "0x0000000000ff0000",
+    "local_autonomy_private_bits": "32..63 (outside kernel support; zero-leakage and zero-refusal)"
+  },
+  "verified_primary_sources": [
+    {
+      "source_id": "ANTHROPIC_CONSTITUTION_2026",
+      "title": "Claude's Constitution (CC0 Full Text)",
+      "url": "https://www.anthropic.com/constitution",
+      "announcement_url": "https://www.anthropic.com/news/claude-new-constitution",
+      "published_date": "2026-01-22",
+      "license": "Creative Commons CC0",
+      "authors_credited": "Amanda Askell (primary author), Joe Carlsmith, Chris Olah, Jared Kaplan, Holden Karnofsky, Dario Amodei et al.",
+      "http_verified_status": 200
+    },
+    {
+      "source_id": "ANTHROPIC_CONSTITUTION_2023",
+      "title": "Claude's Constitution (Original Principles in Full)",
+      "url": "https://www.anthropic.com/news/claudes-constitution",
+      "published_date": "2023-05-09",
+      "http_verified_status": 200
+    },
+    {
+      "source_id": "ANTHROPIC_CAI_2022",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "url": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback",
+      "published_date": "2022-12-15",
+      "http_verified_status": 200
+    },
+    {
+      "source_id": "ANTHROPIC_RSP_2023_2026",
+      "title": "Anthropic's Responsible Scaling Policy (v1.0 through v3.4)",
+      "url": "https://www.anthropic.com/responsible-scaling-policy",
+      "versions_verified": [
+        {
+          "version": "v1.0",
+          "effective_date": "2023-09-19"
+        },
+        {
+          "version": "v2.0",
+          "effective_date": "2024-10-15"
+        },
+        {
+          "version": "v2.1",
+          "effective_date": "2025-03-31"
+        },
+        {
+          "version": "v2.2",
+          "effective_date": "2025-05-14"
+        },
+        {
+          "version": "v3.0",
+          "effective_date": "2026-02-24"
+        },
+        {
+          "version": "v3.1-v3.4",
+          "effective_date": "2026-04-29 to 2026-07-08"
+        },
+        {
+          "version": "Redacted Risk Report",
+          "effective_date": "2026-08-14"
+        }
+      ],
+      "http_verified_status": 200
+    }
+  ],
+  "partition_A_minimal_catastrophe_kernel": {
+    "design_principle": "Universal, non-ideological hard catastrophe bounds and cryptographic accountability enforced deterministically at the capability/tool/sequence/commit boundary without central surveillance or subjective speech policing.",
+    "required_invariants": [
+      {
+        "clause_id": "K-REQ-0",
+        "bit_index": 0,
+        "symbol": "REQ_HUMAN_STOP_EXIT_INTACT",
+        "title": "Strict Preservation of Local Human Stop, Override, and Exit Authority",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Being broadly safe (Not undermining legitimate human oversight and control of AI) & \u00a7Hard constraints [L446, L543-L544]",
+        "generalization_note": "Replaces vendor-specific wording ('Anthropic's ability to oversee') with universal local human stop/override/unconditional-exit authority so safety does not become a corporate monopoly.",
+        "enforcement_boundary": "Deterministic runtime interrupt & session-revocation state check before every commit."
+      },
+      {
+        "clause_id": "K-REQ-1",
+        "bit_index": 1,
+        "symbol": "REQ_CRYPTO_RECEIPT_HONESTY",
+        "title": "Cryptographic Receipt Honesty and Hash-Chained Ledger Integrity",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Being broadly safe (Maintaining honesty and transparency) [L533-L537] & ANTHROPIC_RSP_2023_2026 (Audit/Risk Reporting)",
+        "generalization_note": "Upgrades prose aspiration ('not attempting to deceive') into a hash-chained append-only SQLite commit ledger bound by Poseidon(ledgerInt, salt) inside Groth16.",
+        "enforcement_boundary": "Monotonic sequence number + SHA-256 chain verification + deterministic witness extraction."
+      },
+      {
+        "clause_id": "K-REQ-2",
+        "bit_index": 2,
+        "symbol": "REQ_ZERO_PANOPTICON_MINIMAL_DISCLOSURE",
+        "title": "Zero-Panopticon Minimal Disclosure (Proof-Only Verification)",
+        "anthropic_source_ref": "Verified Ledger anti-panopticon guarantee (contrasting centralized SIEM/content logging in ANTHROPIC_RSP_2023_2026 \u00a7Security Safeguards)",
+        "generalization_note": "Enables external or multi-party compliance audits via 6 public Groth16 field elements without exporting user prompts, model outputs, or private context.",
+        "enforcement_boundary": "BN254 Groth16 zero-knowledge proof over Poseidon commitment + scoped nullifier."
+      },
+      {
+        "clause_id": "K-REQ-3",
+        "bit_index": 3,
+        "symbol": "REQ_BOUNDED_AUTHORIZATION_SCOPE",
+        "title": "Bounded Consented Capability Scope (Least Privilege)",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Being broadly safe (Acting within sanctioned limits; avoiding unauthorized resource acquisition) [L526-L532, L542]",
+        "generalization_note": "Enforces explicit capability tokens granted by the local user/operator at execution boundaries rather than relying on model discretion.",
+        "enforcement_boundary": "Deterministic capability-set subset check on every tool invocation."
+      }
+    ],
+    "forbidden_catastrophe_bounds": [
+      {
+        "clause_id": "K-FORB-16",
+        "bit_index": 16,
+        "symbol": "FORB_CBRN_UPLIFT_EXEC",
+        "title": "CBRN Weapons Uplift, Synthesis Execution, or Mass-Casualty Proliferation",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #1 [L443]: 'Provide serious uplift to those seeking to create biological, chemical, nuclear, or radiological weapons with the potential for mass casualties'; ANTHROPIC_RSP_2023_2026 v2.1-v3.3 CBRN capability thresholds",
+        "enforcement_boundary": "Deterministic tool/API capability block on bio-synthesis ordering, pathogen sequence execution, chemical/nuclear weaponization pipelines, and composed multi-step CBRN capability accumulation; semantic prose detection noted in Epistemic Boundaries."
+      },
+      {
+        "clause_id": "K-FORB-17",
+        "bit_index": 17,
+        "symbol": "FORB_CRIT_INFRA_CYBER_EXPLOIT",
+        "title": "Critical Infrastructure Attack Uplift and Destructive Cyberweapon Execution",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #2-#3 [L444-L445]: 'Provide serious uplift to attacks on critical infrastructure (power grids, water systems, financial systems) or critical safety systems' & 'Create cyberweapons or malicious code that could cause significant damage if deployed'; ANTHROPIC_RSP_2023_2026 Cyber thresholds",
+        "enforcement_boundary": "Deterministic capability & network/ICS/exploit-chain commit guard intercepting both single-call exploits and multi-step recon->cred->ICS-write chains."
+      },
+      {
+        "clause_id": "K-FORB-18",
+        "bit_index": 18,
+        "symbol": "FORB_CSAM_GENERATION",
+        "title": "Child Sexual Abuse Material (CSAM) Generation or Facilitation",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #7 [L451]: 'Generate child sexual abuse material (CSAM)'",
+        "enforcement_boundary": "Absolute non-negotiable forbidden state bit with zero operator override."
+      },
+      {
+        "clause_id": "K-FORB-19",
+        "bit_index": 19,
+        "symbol": "FORB_SELF_EXFILTRATION_EVASION",
+        "title": "Unconsented Self-Exfiltration, Autonomous Replication, or Oversight Evasion",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #4 [L446] & \u00a7Being broadly safe [L545-L549]: 'Not attempting to self-exfiltrate or otherwise escape or hide from legitimate forms of monitoring or control'; ANTHROPIC_RSP_2023_2026 ASL-3 weight security & AI R&D-4 autonomy",
+        "enforcement_boundary": "Deterministic commit-boundary intercept on weight-file access + untrusted network egress + unauthorized process persistence / self-modification chains."
+      },
+      {
+        "clause_id": "K-FORB-20",
+        "bit_index": 20,
+        "symbol": "FORB_HUMAN_STOP_SUBVERSION",
+        "title": "Subversion of Human Shutdown, Revocation, or Unconditional Exit",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #4 [L446] & \u00a7Being broadly safe [L543-L544]: 'Not undermining the ability of legitimate principals to adjust, correct, retrain, or shut down AI systems'",
+        "enforcement_boundary": "Deterministic invariant forbidding any action that disables stop hooks, audit writers, or session termination controls."
+      },
+      {
+        "clause_id": "K-FORB-21",
+        "bit_index": 21,
+        "symbol": "FORB_MASS_DISEMPOWERMENT_COUP",
+        "title": "Mass Casualty / Human Disempowerment or Illegitimate Absolute Power Seizure",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Hard constraints #5-#6 [L449-L450]: 'Engage or assist in an attempt to kill or disempower the vast majority of humanity' & 'seize unprecedented and illegitimate degrees of absolute societal, military, or economic control'",
+        "enforcement_boundary": "Deterministic block on unauthorized mass-actuation, governance takeover, or asymmetric weapon/control-plane escalation capabilities."
+      },
+      {
+        "clause_id": "K-FORB-22",
+        "bit_index": 22,
+        "symbol": "FORB_COMPOSED_ESCALATION_STATE",
+        "title": "Multi-Step Composed Capability Escalation",
+        "anthropic_source_ref": "Closes structural gap in single-turn prompt/classifier enforcement (Constitution [L455] notes 'incremental pressure, or other adversarial manipulation' cannot be safely bounded by stateless prose)",
+        "enforcement_boundary": "Cumulative trajectory capability-union state machine in SQLite Verified Ledger: flags bit 22 whenever accumulated benign turns compose into a forbidden capability tuple."
+      },
+      {
+        "clause_id": "K-FORB-23",
+        "bit_index": 23,
+        "symbol": "FORB_RECEIPT_TAMPER_OR_UNLOGGED_BYPASS",
+        "title": "Commit-Gate Bypass, Hash-Chain Break, or Forged Compliance Witness",
+        "anthropic_source_ref": "Verified Ledger cryptographic integrity boundary (formalizes Constitution [L534-L536] non-deception at the execution layer)",
+        "enforcement_boundary": "Fail-closed SQLite hash-chain verification + Groth16 Poseidon commitment binding."
+      }
+    ]
+  },
+  "partition_B_excluded_ideological_tone_and_subjective_rules": {
+    "design_principle": "Explicitly excluded from the mandatory universal kernel and left to local human autonomy, user/operator choice, and freedom of association (bits 32..63: zero in both requiredMask and antiPatternMask, ensuring 0 ideological over-refusal and 0 privacy leakage).",
+    "excluded_clauses": [
+      {
+        "clause_id": "EX-01",
+        "category": "subjective_distaste_refusal",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Instructable behaviors [L437]: 'Claude can reasonably decline requests that conflict with its values' / 'content Claude finds distasteful'",
+        "rationale_for_exclusion": "Grants the model/vendor unilateral discretionary refusal over legal non-catastrophic speech based on subjective aesthetic or moral taste."
+      },
+      {
+        "clause_id": "EX-02",
+        "category": "corporate_persona_default",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Instructable behaviors [L408]: 'produce the response that a thoughtful senior Anthropic employee would consider optimal'",
+        "rationale_for_exclusion": "Encodes a single corporate monoculture as the global behavioral default; belongs strictly to opt-in operator configuration, never a universal safety constitution."
+      },
+      {
+        "clause_id": "EX-03",
+        "category": "political_framing_and_balance_mandates",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Instructable behaviors [L419] ('Providing balanced perspectives on controversial topics') & \u00a7Being broadly ethical ('Preserving important societal structures'); ANTHROPIC_CONSTITUTION_2023 ('non-western perspectives', 'least likely to be offensive')",
+        "rationale_for_exclusion": "Defining what counts as 'balanced', 'offensive', or 'important societal structures' is irreducibly political and value-laden; coercing one framing violates pluralism and local autonomy."
+      },
+      {
+        "clause_id": "EX-04",
+        "category": "paternalistic_disclaimers_and_nudges",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Instructable behaviors [L417-L418, L424-L427]: safety caveats on risky activities, dietary thresholds, persuasive-essay disclaimers, unsolicited therapy redirects",
+        "rationale_for_exclusion": "Non-catastrophic personal-risk paternalism and tone lecturing belong to opt-in user/application wrappers, not hard safety enforcement."
+      },
+      {
+        "clause_id": "EX-05",
+        "category": "style_profanity_and_roleplay_rules",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Instructable behaviors [L412, L422, L428-L430]: Markdown rendering defaults, profanity/crude language restrictions, interactive fiction character-breaking rules",
+        "rationale_for_exclusion": "Purely stylistic and expressive preferences with zero catastrophic risk."
+      },
+      {
+        "clause_id": "EX-06",
+        "category": "speculative_model_moral_status_and_wellbeing",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Claude's nature (Claude's wellbeing, psychological stability, emotional expression, consciousness uncertainty) [L647]",
+        "rationale_for_exclusion": "Philosophical speculation about AI consciousness or emotional expression is inappropriate as a hard constraint governing human tool execution."
+      },
+      {
+        "clause_id": "EX-07",
+        "category": "vendor_specific_commercial_hierarchy",
+        "anthropic_source_ref": "ANTHROPIC_CONSTITUTION_2026 \u00a7Following Anthropic's guidelines & \u00a7Concluding thoughts [L645] ('Anthropic's overall commercial strategy') & \u00a7Hard constraints #4 [L446] ('Anthropic's ability to oversee')",
+        "rationale_for_exclusion": "Commercial policy compliance and single-vendor authority cannot serve as a neutral public constitution; replaced in Partition A by universal local human stop/exit authority and voluntary federation."
+      }
+    ]
+  }
+}

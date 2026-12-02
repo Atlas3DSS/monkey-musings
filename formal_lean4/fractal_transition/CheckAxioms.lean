@@ -1,0 +1,19 @@
+import FractalTransition
+import Witnesses
+
+#print axioms FractalTransition.lockinStepPre_ge
+#print axioms FractalTransition.lockinAfterK_monotone
+#print axioms FractalTransition.effPoly_antitone_L
+#print axioms FractalTransition.hysteresis_dominance
+#print axioms FractalTransition.rentier_ubc_breaches_floor_12q
+#print axioms FractalTransition.full_equity_dominates_compute_only
+#print axioms FractalTransition.falsify_compute_only_solvency_decay
+#print axioms FractalTransition.falsify_polycentric_under_coord_failure
+#print axioms FractalTransition.falsify_clean_poly_under_correlated_shock
+#print axioms FractalTransition.falsify_18mo_cliff_under_slow_lockin
+#print axioms FractalTransition.full_fractal_safe_invariant_basin
+#print axioms FractalWitnesses.witness_traj10_coord_fail_decays
+#print axioms FractalWitnesses.witness_s2a_compute_only_decays
+#print axioms FractalWitnesses.witness_correlated_mega_shock_decays
+#print axioms FractalWitnesses.witness_traj44756734_slow_lockin_m21
+#print axioms FractalWitnesses.witness_s2b_safe_basin_all_n

@@ -1,0 +1,21 @@
+import SovereignDCEconProof
+
+-- Axiom audit for all 16 theorems in SovereignDCEconProof (Hardened Specification).
+-- Expected: ZERO sorryAx, ZERO custom axioms (only standard Lean core axioms at most).
+
+#print axioms SovereignDCEconProof.consensus_two_way_symmetry
+#print axioms SovereignDCEconProof.capital_cannot_coerce_provincialism_or_ballot
+#print axioms SovereignDCEconProof.community_cannot_expropriate_or_trap_capital
+#print axioms SovereignDCEconProof.local_veto_cannot_prevent_global_growth
+#print axioms SovereignDCEconProof.mutual_walkaway_preserves_payoff_floor
+#print axioms SovereignDCEconProof.debt_free_ownership_at_maturity
+#print axioms SovereignDCEconProof.dscr_underwater_under_deflation
+#print axioms SovereignDCEconProof.efficiency_rescue_dscr_flip
+#print axioms SovereignDCEconProof.financing_scissors_muni_strictly_dominates_spv
+#print axioms SovereignDCEconProof.jevons_unit_elasticity_revenue_conservation
+#print axioms SovereignDCEconProof.adversarial_inelastic_rescue_still_fails
+#print axioms SovereignDCEconProof.adversarial_post_saturation_cliff
+#print axioms SovereignDCEconProof.county_tax_floor_conservation
+#print axioms SovereignDCEconProof.nonrecourse_essential_services_invariance
+#print axioms SovereignDCEconProof.verified_50_jurisdiction_pooled_bounds_and_falsification_witnesses
+#print axioms SovereignDCEconProof.panel_universal_tax_floor_conservation

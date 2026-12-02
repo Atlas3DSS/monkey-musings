@@ -1,0 +1,6 @@
+name = "verified_ledger_security"
+version = "0.1.0"
+defaultTargets = ["VerifiedLedgerSecurity"]
+
+[[lean_lib]]
+name = "VerifiedLedgerSecurity"

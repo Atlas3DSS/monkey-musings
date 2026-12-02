@@ -1,0 +1,26 @@
+import ThucydidesTrap
+
+-- Axiom audit for all 21 theorems in ThucydidesTrap.
+-- Expected: ZERO sorryAx, ZERO Classical.choice, ZERO custom axioms.
+
+#print axioms ThucydidesTrap.unipolar_chokepoint_first_strike_dominates
+#print axioms ThucydidesTrap.intrusive_inspection_forces_sovereignty_defection
+#print axioms ThucydidesTrap.ideological_root_capture_fractures_treaty
+#print axioms ThucydidesTrap.covert_shadow_cluster_breaks_unattested_treaty
+#print axioms ThucydidesTrap.complacency_atrophy_opens_blindspot
+#print axioms ThucydidesTrap.bilateral_exclusion_creates_third_pole_spoiler
+#print axioms ThucydidesTrap.protocol_power_blind_permutation_symmetry
+#print axioms ThucydidesTrap.zk_partition_a_protects_domestic_sovereignty
+#print axioms ThucydidesTrap.historical_achievement_non_erasure
+#print axioms ThucydidesTrap.distributed_compute_kills_first_strike_payoff
+#print axioms ThucydidesTrap.unconditional_non_humiliating_exit_preserves_assets
+#print axioms ThucydidesTrap.crisis_circuit_breaker_blocks_single_fault_spiral
+#print axioms ThucydidesTrap.cross_pole_bridge_preserves_model_pluralism
+#print axioms ThucydidesTrap.safe_corridor_step_preserves_basin
+#print axioms ThucydidesTrap.safe_corridor_invariant_all_n
+#print axioms ThucydidesTrap.single_guard_drop_reaches_collapse_basin
+#print axioms ThucydidesTrap.empirical_silicon_cost_dilution_witness
+#print axioms ThucydidesTrap.verified_10b_atlas_reconciliation_witness
+#print axioms ThucydidesTrap.exogenous_kinetic_dispute_escapes_compute_mechanism
+#print axioms ThucydidesTrap.correlated_tcb_bug_breaks_zk_and_attestation_guarantees
+#print axioms ThucydidesTrap.coerced_proxy_humans_defeat_multi_pole_quorum
