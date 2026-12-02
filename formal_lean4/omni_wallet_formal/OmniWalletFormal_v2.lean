@@ -2,7 +2,7 @@
   Atlas Omni Wallet, formal model v2 . Lean 4 core only, no Mathlib, no `sorry`, no added axioms.
 
   v2 supersedes OmniWalletFormal.lean (sha256 4832458d...), which is left unchanged beside this file. It folds
-  in the three findings of the audit addendum (audit_craig_work/AuditAddendum.lean).
+  in the three findings of the audit addendum (AuditAddendum.lean).
 
   Every theorem below is a statement about the transition systems and functions defined in this file. None of
   them is a statement about the wallet implementation, a hardware module, a hash function or a signature scheme.
@@ -434,7 +434,7 @@ theorem batch_zero_reuse_and_bounded_burn {B : Nat} (hB : 0 < B) {w : BatchWorld
 
 /-! ============================================================================
     PART 2b: batch reservation plus a restore of the live lease (audit finding A)
-    Model and proof from audit_craig_work/AuditAddendum.lean, section A.
+    Model and proof from AuditAddendum.lean, section A.
     ============================================================================ -/
 
 inductive BatchStepLive (B : Nat) (hB : 0 < B) : BatchWorld B → BatchWorld B → Prop
@@ -539,7 +539,7 @@ theorem batch_observed_restore_zero_reuse {B : Nat} (hB : 0 < B) {w : BatchWorld
 /-! ============================================================================
     PART 3: a software-only hash chain does not see a rollback (audit finding B)
     Replaces v1's `software_hash_chain_does_not_prevent_rollback_reuse`, whose statement did not tie the
-    released list to the chains. Model and proofs from audit_craig_work/AuditAddendum.lean, section B.
+    released list to the chains. Model and proofs from AuditAddendum.lean, section B.
     ============================================================================ -/
 
 structure ChainEntry where

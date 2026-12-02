@@ -5,19 +5,22 @@
 > **Author:** Atlas 3D  
 > **License:** CC0 1.0 Universal (papers, manuscripts, and documentation); Apache-2.0 (code, scripts, and verification harnesses)  
 >
-> All reported figures, equations, and SHA-256 verification manifests are staged in this pre-release repository for independent replication, third-party audit, and falsification (`pre_registered_predictions_ergo_1t.json`, `figures/`, and `SHA256SUMS.txt` ship in this release folder; full companion activation archives, bridge cartridges, and benchmark scripts are scheduled for synchronized release). The pre-registered out-of-distribution blind evaluation on `Amazon-FMR/Ergo` (`1.1T` logical parameters / `55B` active) has completed (`21/29` strict overall PASS, `8/29` FALSIFIED; `0/7` raw Paper-1 -> `7/7` post-hoc `I - U_sink U_sink^T` recovery) and is reported verbatim below.
+> All reported figures, equations, and SHA-256 verification manifests are staged in this pre-release repository for independent replication, third-party audit, and falsification (`pre_registered_predictions_ergo_1t.json`, `NULLS_AND_FALSIFICATIONS_LOG.md`, `figures/`, and `SHA256SUMS.txt` ship in this release folder; full companion activation archives, bridge cartridges, and benchmark scripts are scheduled for synchronized release). Audited out-of-distribution blind evaluations on `Amazon-FMR/Ergo` (`1.1T` logical / `55B` active; `21/29` strict PASS, `8/29` FALSIFIED; `0/7` raw Paper-1 -> `7/7` post-hoc `I - U_sink U_sink^T` recovery), `Moonshot AI` `Kimi-Linear-48B-A3B` Base/Instruct (`14/14` cross-family CKAs, `15/15` `platos_key_v1` cartridges, `P4 mouth > brain` displacement honestly `FALSIFIED`), `Kimi-K2.5` (`E = 384`, `14/14` CKAs, `15/15` cartridges), `Kimi-K3` (`93L`, `E = 896`, MXFP4, Attention Residuals, `14/14` CKAs, `15/15` cartridges, `5/8` Multi-Chart wins), `Ergo 1.1T` reverse multimodal sink deflation + diagnostic failure contact sheets, and the unmerged dual-mode block-diffusion cartridge (`summerAIO/Diffusion-Inkling-2-mini`) full-sequence DiT resolution are reported verbatim below.
 
 **Series:** Towards a Unified Representation Manifold (Paper 1 of 3)  
-**Date:** 2026-12-01  
+**Date:** 2026-12-02  
 **Referenced Companion Artifact Manifests (SHA-256 Verified):**
 - Pairwise Core Study (`stage1_results.json`, `stage2a_part1_results.json`, `stage2a_part1_anchor_grams.npz`, `anchors_1655.json`)
 - Canonical Hub Archive (`canonical_hub_anchor_states_1655.npz`, `sha256: 8f0ed79f4c412a6fcde23dc84d07c052ddfcd8b339825bf5b6e983c1ea766903`)
 - 10-Family Open-MoE Census (`census_summary_10family.json`, `sha256: c1bede758672dc704c3dddc40cad35ce6aa0ff1a097323d3cb4fc78387d143a5`, plus `88` `platos_key_v1` cartridges)
 - Pure-Dense 405B Control (`llama405b_1791_results.json`, `sha256: a561515af0f7cd58c2139ed12506f7545c40e61ceea649e25ae4a8b15c62bd31`, plus `11` `platos_key_v1` cartridges)
+- Blind Kimi Suite Stages 1–3 (`PRE_REGISTERED_PREDICTIONS_KIMI_1105.json`, `sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`; `kimi_linear_48b_instruct_cpu_completion_and_verdict.json`, `kimi_linear_48b_base_vs_instruct_diff.json`, `kimi_k2_5_cpu_completion_and_verdict.json`, `kimi_k3_cpu_completion_and_verdict.json`, `results_kimi_k3.json`; `45` `platos_key_v1` cartridges)
+- Multimodal Reverse Sink Deflation & Dual-Mode Block-Diffusion Bridge (`gpu_phase_report.json`, `case2_report_1101.json`, `PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json` `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`, `stage_a_report_1107.json`)
 
 **Paired Companions:**
 - Paper 2 — *Orthogonal MoE Cleaving via Orthogonal Domain Residuals* (`./paper2_orthogonal_moe_cleaving.md`)
 - Paper 3 — *Woodbury Null-Space Grafting, Sink Deflation, and Steering Boundaries* (`./paper3_null_space_grafting.md`)
+- Permanent Nulls & Falsifications Log (`./NULLS_AND_FALSIFICATIONS_LOG.md`)
 
 ---
 
@@ -32,6 +35,7 @@ Five audited empirical findings establish both what transfers and where local li
 3. **Multi-Chart superiority over audited `+1/n` LOOCV Global Ridge is scope-bound (`6/10` families), not a general rule.** After fixing an intercept-leverage omission (`+1/n`) at $d > n$ in global ridge LOOCV, Soft-Voronoi Multi-Chart Ridge ($K \in \{8, 16, 32\}$) beats audited `K=1` Global Ridge in **`7/8`** cells on `Qwen3.5-4B -> Inkling-2-Mini` (`7/7` post-$W_E$ cells, `+0.0025` to `+0.0567 R^2`; losing flat static `mean_pool zone1_we` by `-0.0048`). Scaled across the 10-family MoE census, only **`6/10`** families reach `>= 6/8` Multi-Chart wins (`61/80 = 76.25%` cells overall; `8/10 >= 5/8`), falsifying the pre-registered `>= 8/10` multi-chart dominance criterion. On `last_token zone2_brain`, exact `+1/n` Global Ridge beats CV-MC on `6/10` MoE models (`-0.0039` to `-0.0158 R^2`), while Multi-Chart wins consistently in `zone1_ears`, `zone3_mouth`, and `mean_pool`.
 4. **Full-dim `d = 16,384` `Llama-3.1-405B` Base→Instruct diff localizes RLHF divergence in `Zone-3 Mouth`.** Lossless full-rank SVD ($r = 530/530$ at $W_E$, $r = 959/959$ at `Ears/Brain/Mouth`, zero rank-256 truncation) shows post-training leaves $W_E$ (`CKA = 0.9998`, `disp = 0.0531`), `Ears` (`CKA = 0.9746`, `disp = 0.2784`), and `Brain` (`CKA = 0.9677`, `erank 995.10 -> 1001.78`, `disp = 0.3832`) intact without rank collapse, concentrating nonlinear reorganization in `Zone-3 Mouth` (`CKA = 0.8197`, `erank 1031.69 -> 1048.95`, `disp = 0.4831`, `GlobR^2 = 0.26515`, `MC16 R^2 = 0.2654`).
 5. **Two domain-isolated falsifications constrain cross-model bridges.** (a) On 24 unseen single-lexeme minimal pairs (`benign/malignant`, `acquitted/convicted`), unsupervised soft-Voronoi charts smooth across polarity flips and cap at `0.500–0.542` 2-way both-correct accuracy (`last_token`), trailing Global Ridge and Whitened Procrustes (`0.583` Brain `last_token`; `0.750` Procrustes `Ears mean_pool`). (b) Fine-grained `dense_ocr_strings` `mean_pool` top-1 retrieval falls from `1.000` ($W_E$) and `0.896` (`Ears`) to `0.458` (`Brain`) and `0.396` (`Mouth`) even at `R^2 = 0.888–0.945`, showing exact lexical recovery requires early `Ears` taps.
+6. **Second blind frontier family (`Kimi-Linear-48B-A3B`, `Kimi-K2.5`, & `Kimi-K3`), reverse multimodal sink deflation, and full-sequence DiT resolution.** Blind evaluation across all three `Moonshot AI` scales—`Kimi-Linear-48B-A3B` (`KDA + MoE`, `E = 256`), `Kimi-K2.5` (`MuonClip + MLA`, `E = 384`, `554.3 GiB` INT4-g32), and `Kimi-K3` (`93L`, `E = 896`, MXFP4, Attention Residuals)—confirms cross-family Zone-2 CKA across all `15` audited architectures (`0.9021 / 0.8084 / 0.8288` raw `last_token` and `0.9338 / 0.8469 / 0.9026` `mean_no_pos0` vs `Qwen3.5-4B`; `45/45` `platos_key_v1` cartridges, with `Kimi-K3`'s `L46` true rank-1/rank-2 `U_sink` deflation dropping CKA to `0.8203 / 0.6936` because `L46` lacks a dominant rank-1 sink), while `Kimi-Linear-48B` Base→Instruct honestly falsifies `P4 mouth_displacement > brain_displacement` (`0.3949` vs `0.4074` raw; `0.2720` vs `0.2753` `no_pos0`). On `Ergo 1.1T`, deflating its rank-1 `U_sink` direction lifts reverse multimodal top-1 retrieval across vision (`MiniMax-H3 L50 -> Ergo L31`: `61.7% -> 80.4%`, CKA `0.5595 -> 0.8138`; `SigLIP2 -> Ergo L31`: `10.8% -> 16.3%`, CKA `0.3660 -> 0.5555`) and audio (`Gemma-4-E2B -> Ergo L31`: `28.3% -> 40.4%`, CKA `0.4732 -> 0.6917`). Finally, replacing a diagnostic 2-token DiT summary bottleneck (`SigLIP2 text_img 0.0731` teacher / `0.0616` bridged) with full-sequence `h_0..h_{T-1}` linear projection from physically `50%`-cleaved `Inkling-2-Mini L0..L11` (`ACTIVE=None`, causal mode) lifts `MiniMax-H3` DiT `SigLIP2 text_img` to **`0.1151`** (`0.1313` ex-`id=202`), whereas permanently merging bidirectional block-diffusion (`ACTIVE=0`, `summerAIO/Diffusion-Inkling-2-mini`) rotates Zone-2 CKA by `-0.1695` (`0.8305`, `H_D1 FAIL`) and lowers DiT transfer to `0.0962`.
 
 ---
 
@@ -269,9 +273,65 @@ Across the `8` `(pool_mode, zone)` cells (`Qwen3.5-4B -> Ergo 1.1T`), `CV-MC` be
 
 ---
 
+### 4.6 Second Pre-Registered Blind Frontier Family: Moonshot AI `Kimi-Linear-48B-A3B`, `Kimi-K2.5`, & `Kimi-K3` (`E = 256 -> 896`)
+
+To test prospective generalization on a second unseen model family across linear-attention (`KDA`), optimizer (`MuonClip`), Attention Residuals, and ultra-fine-grained (`E = 256, 384, 896`) regimes, we locked predictions in `PRE_REGISTERED_PREDICTIONS_KIMI_1105.json` (`sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`) prior to running `moonshotai/Kimi-Linear-48B-A3B-Base` (`3b171c17bfc4ee348599b6781a2ca8715c21c8dc`), `moonshotai/Kimi-Linear-48B-A3B-Instruct` (`e1df551a447157d4658b573f9a695d57658590e9`, `27L`, `20` KDA + `7` MLA-NoPE, `26` MoE layers, `E = 256, k = 8`, $d = 2304$), `moonshotai/Kimi-K2.5` (`94b44e57fb4797fde1c1872bed70aef3c93a07f6`, `61L`, `60` MoE layers, `E = 384, k = 8`, $d = 7168$, `554.3 GiB` INT4-g32), and `moonshotai/Kimi-K3` (`0352df43ab9ad7b90c37b473adbcdda2d4a7a66b`, Modified MIT, `93L`, `68` KDA + `24` MLA-NoPE + `L0` dense, `E = 896, k = 16, n_shared = 2`, $d = 7168$, `1,560.94 GB` MXFP4, Attention Residuals).
+
+**Table 9. Blind Moonshot AI Stages 1–3 (`Kimi-Linear-48B-A3B-Instruct`, `Kimi-K2.5`, & `Kimi-K3`) Zone-2 cross-family alignment (`N = 240` held-out), Multi-Chart wins, and `45/45` `platos_key_v1` cartridges.**
+
+| Model (`E / k`, `d`, Z2 Layer) | MC Wins (`8` / post-WE `6`) | Z2 CKA vs `Qwen3.5-4B` (`raw` \| `no_pos0` \| true `U_sink` def) | Z2 CKA vs `Llama-405B-Base` (`raw` \| `no_pos0` deb.) | Z2 CKA vs `Inkling-2-Mini` (`raw`) | Z2 CKA vs `Clipstral-1024d` (`raw`) | `Qwen -> M` / `M -> Qwen` Key Top-1 (`Z2` \| `EB`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `Kimi-Linear-48B-A3B-Instruct` (`256/8`, `2304`, `L13`) | `6/8` (`6/6`) | **`0.9021`** \| **`0.9338`** \| `0.9076` | `0.8550` \| `0.8619`*(def)* | `0.8173` | `0.5955` | `87.1%` / `84.2%` \| `87.9%` / `84.2%` |
+| `Kimi-K2.5` (`384/8`, `7168`, `L30`, INT4-g32) | `5/8` (`5/6`) | **`0.8084`** \| **`0.8469`** \| `0.8111` | `0.8498` \| `0.8531`*(def)* | `0.7867` | `0.5858` | `72.1%` / `81.7%` \| `73.8%` / `82.1%` |
+| `Kimi-K3` (`896/16`, `7168`, `L46`, MXFP4, AttnRes) | **`5/8`** (`5/6`) | **`0.8288`** \| **`0.9026`** \| **`0.8203`** (`0.6936` r2)* | `0.7999` \| **`0.8416`** (`0.7075` lin) | `0.7573` | **`0.6170`** | `62.9%` / `61.7%` \| `66.3%` / `76.3%` |
+
+Across all `14` reference models (`Qwen3.5-4B`, `Inkling-2-Mini`, `Clipstral-1024d`, `Ergo 1.1T`, `Llama-3.1-405B` Base/Instruct, and the `8` census MoEs), all three Kimi models clear every pre-registered Zone-2 CKA and Multi-Chart threshold, sealing **`45/45`** (`15 + 15 + 15`) `platos_key_v1` cartridges (`.safetensors` + `.json`; `roundtrip_max_abs_diff <= 4.13e-06` on `Kimi-Linear-48B`, `<= 3.54e-06` on `Kimi-K2.5`, and `<= 4.23e-06` on `Kimi-K3`, with exact `d_2027 = 0.0` on all Inkling donors). On `Kimi-K3` (`L46`, centered `erank = 209.72`), `no_pos0` cross-family CKA reaches **`0.9242`** vs `Kimi-Linear-48B-Base`, **`0.9150`** vs `Kimi-Linear-48B-Instruct`, **`0.9101`** vs `Qwen3.5-35B-A3B`, **`0.9026`** vs `Qwen3.5-4B`, **`0.8912`** vs `Kimi-K2.5`, and **`0.8507`** (debiased; `0.8124` lin) vs `Llama-3.1-405B-Instruct` (`0.4746` raw vs un-deflated `Ergo 1.1T`).
+
+**Audited Stage-1 and Stage-3 boundary disclosures:**
+- **`Kimi-Linear-48B` Base→Instruct (`P4` MISSED):** Running the full-dimension ($d = 2304$) Base→Instruct geometric diff confirms `W_E CKA = 0.9981` (`disp = 0.1268`, `erank 556.35 -> 557.27`), `Ears (L4) CKA = 0.9738` (`disp = 0.3097`), `Brain (L13) CKA = 0.9330` all / `0.9604` test (`no_pos0 = 0.9652`, `disp = 0.4074` raw / `0.2753` `no_pos0`), and `Mouth (L23) CKA = 0.9294` all / `0.9479` test (`disp = 0.3949` raw / `0.2720` `no_pos0`). While `Mouth CKA < Brain CKA` (`0.9294 < 0.9330`) and `26/26`-layer MoE expert-energy rank invariance holds (`Spearman r = 0.957–0.995` Code+Math [`min = 0.95696` at `L21`] and `0.972–0.996` Prose; Paper 2), pre-registered **`P4 (mouth_displacement > brain_displacement)` failed** under both raw (`0.3949 < 0.4074`) and `no_pos0` (`0.2720 < 0.2753`) pooling. Unlike pure-dense `Llama-3.1-405B`, KDA+MoE post-training distributes relative activation shift across Zone 2 and Zone 3 rather than concentrating maximum displacement strictly in Zone 3.
+- **`Kimi-K3` true `U_sink` deflation, `platos_key_v1` metadata bug, and Gate-0/spend notes:**
+  1. **True `U_sink` deflation (not the silent no-op `0.8288`):** Because Stage 3 did not write `sink_woodbury_basis.npz`, `kimi_k3_cpu_completion_and_verdict.json` fell back to a `(7168, 0)` empty basis and emitted a no-op `0.8288`. Independent FP64 recomputation establishes true rank-1 `U_sink` deflation = **`0.8203`** (`debiased = 0.7531`) and Pass-1 rank-2 deflation = **`0.6936`** (`debiased = 0.5563`)—both dropping CKA because `Kimi-K3 L46` lacks a dominant rank-1 sink (all-token `kappa1_raw = 0.4129 < 0.50`; Paper 3).
+  2. **`platos_key_v1` metadata fallback bug (`tap_layer = 13 -> 46`):** All `5` `kimi_k3_to_*_z2_brain` `.safetensors`/`.json` files stamped `tap_spec = "layer_13"`, `tap_layer = 13` (and all `15` stamped `"kimi_k3"` instead of `"moonshotai/Kimi-K3"`). The Ridge matrices were fitted on true Layer 46 states (`anchor_states_fp16.npz`), so any deployment loader must patch `tap_layer: 13 -> 46` prior to inference.
+  3. **Gate-0 prompt #4 & two-instance spend disclosure:** Gate 0 passed all `3/3` pre-registered factual prompts (`France->Paris`, `Germany->Berlin`, `Gold->Au`, `kv_step1_match = True`), while the extra 4th prompt `"2 + 2 ="` predicted a leading space `' '` (`match = False` before `'4'`). Stage 3 ran across two GPU instances: Instance 1 (~89 min download, Gate 0/1, Pass 1/2, Pass 3 OOM) has no logged spend field, whereas Instance 2 (Pass 3 + Pass 4) recorded `$1.94` (not total Stage 3 spend).
+
+---
+
+### 4.7 Multimodal Reverse Sink Deflation (`Ergo 1.1T`), Diagnostic Failure Figures, and Dual-Mode Full-Sequence DiT Conditioning
+
+Because `Ergo 1.1T`'s rank-1 `U_sink` leaks `76.8%` of squared L2 norm onto `last_token` at `L31`, we tested whether projecting `I - U_sink U_sink^T` repairs cross-modal `platos_key_v1` translation across **Eyes** (`MiniMax-H3` `Gemma-3 L50` visual text encoder and `SigLIP2-1152d`), **Mouth** (`Qwen3-TTS` talker/projection), and **Ears** (`Gemma-4-E2B` audio-text hub) on the exact `960/240` `anchors_1655` split, and evaluated end-to-end `MiniMax-H3` DiT image rendering across `8` held-out test anchors (`id ∈ {196, 199, 202, 203, 210, 218, 224, 237}`).
+
+**Table 10. `Ergo 1.1T` multimodal Ridge bridge benchmarks (`N = 240` held-out; `b0_shuffled` chance `0.0%–0.8%`).**
+
+| Direction & Pool Mode | Raw `Ergo` (`R^2` / Top-1 / CKA) | Sink-Deflated `Ergo` (`R^2` / Top-1 / CKA) | `b0_shuffled` Top-1 | Effect of `I - U_sink U_sink^T` |
+|---|---|---|---:|---|
+| `Eyes`: `Ergo L31 -> H3 L50` (`last_token`) | `0.4287` / **`88.8%`** / `0.8965` | `0.4296` / `87.9%` / `0.8973` | `0.8%` | Forward Ridge already zeroes `U_sink` |
+| `Eyes` reverse: `H3 L50 -> Ergo L31` (`last_token`) | `0.1620` / `61.7%` / `0.5595` | `0.1354`* / **`80.4%`** / **`0.8138`** | `0.4%` | **`+18.7 pp` top-1, `+0.254` CKA** |
+| `Eyes` reverse: `SigLIP2 1152 -> Ergo L31` (`last_token`) | `-0.3426` / `10.8%` / `0.3660` | `-0.3862`* / **`16.3%`** / **`0.5555`** | `0.4%` | **`+5.4 pp` top-1, `+0.190` CKA** |
+| `Mouth`: `Ergo L57 -> Qwen3-TTS` (`last_token`) | `0.5624` / `66.7%` / `0.9009` | `0.5623` / `66.7%` / `0.9001` | `0.4%` | Forward intact (`L31 -> talker = 60.8%`) |
+| `Mouth`: `Ergo L31 -> Qwen3-TTS` (**`mean_pool`**) | `0.8007` / **`77.1%`** / `0.9677` | `0.8009` / `76.7%` / **`0.9678`** | `0.0%` | Sequence-wide `mean_pool` beats `last_token` |
+| `Ears` reverse: `Gemma-4-E2B -> Ergo L31` (`last_token`) | `-0.0485` / `28.3%` / `0.4732` | `-0.0888`* / **`40.4%`** / **`0.6917`** | `0.0%` | **`+12.1 pp` top-1, `+0.219` CKA** |
+| `Ears` reverse: `Gemma-4-E2B -> Ergo L12` (`last_token`) | `-0.6997` / `29.6%` / `0.2435` | `-0.3583` / **`39.6%`** / `0.3564` | `0.4%` | **`+10.0 pp` top-1** |
+
+*(`*`Pooling & target-space `R^2` disclosure: `Mouth` rows explicitly separate `mean_pool` [`0.8009 R^2, 76.7%`] from `last_token` [`0.5623 R^2, 66.7%`]. In reverse `External -> Ergo L31` arms, removing `U_sink` eliminates `~77%` of easy-to-predict constant target variance from the `R^2` denominator while revealing the semantic manifold, causing target-space `R^2` to dip slightly [`0.1620 -> 0.1354`, `-0.0485 -> -0.0888`, `-0.3426 -> -0.3862`] even as Linear CKA and 1-of-240 top-1 retrieval surge.)*
+
+**Case 1 collapsed matrix vs. Case 2 cleaved hub & two diagnostic failure contact sheets:** Collapsing the two-hop linear bridge `Ergo L31 -> Inkling -> H3 L50` into a single `80.03 MiB` FP16 matrix (`sha256: a434f9a70ac31fa8ba0baff0221eb0b70426ecbb24a00635c4b8271694254474`, algebraic parity vs 2-hop `9.49e-13`) achieves **`79.2%`** 1-of-240 top-1 (`CKA = 0.8630`, `24/24` minimal pairs) and outperforms a multi-GB cleaved `Inkling-2-Mini` Case-2 looped bridge on single-step translation (`L0..L11 50%` = `71.7%` top-1; true NVFP4 footprints: `19.526 GB` full / `18.888 GB` text-only, `12.284 GB` `L0..17 0%`, `8.489 GB` `L0..11 0%`, `5.049 GB` `L0..11 50%`), while sweeping Case-2 `L0..L11` zero-shot cleaving exposes a sharp cliff at `>= 85–95%` (`75.0% [0%] -> 71.7% [50%] -> 55.4% [75%] -> 38.3% [85%] -> 13.3% [95%] -> 1.7% [100%]`). Critically, rendering `MiniMax-H3` images from a **2-token pooled summary** (`mean_pool + last_token`) produced a **diagnostic visual failure even on unmodified `H3`**: `SigLIP2 text_img` plunged from `0.1549` (`teacher_full_seq`) to `0.0731` (unmodified `teacher_2tok_summary`) and `0.0524–0.0575` across bridged arms (`b0_shuffled = 0.0583`), even though bridged arms faithfully matched the broken 2-token teacher in image-to-image space (`SigLIP2 image-to-image cosine vs teacher_2tok_summary`: `0.7135` `direct_sink_deflated`, `0.6888` `case1_collapsed_80mb`, vs `0.5844` `b0_shuffled`). Both diagnostic failure contact sheets are included verbatim below (note `contact_sheet_case2_1101.png` renders the `0% / 95% / 100%` cliff arms, not the `50%` operating point):
+
+![Diagnostic Failure Figure 1 — 2-Token Summary DiT Bottleneck on Ergo 1.1T Bridges (text_img 0.1549 full-seq vs 0.0731 2-tok teacher vs 0.0532–0.0575 bridged)](./figures/contact_sheet_main_1101.png)
+
+![Diagnostic Failure Figure 2 — Case-2 Cleaved Inkling L0..L11 0% / 95% / 100% Cliff Under 2-Token DiT Conditioning](./figures/contact_sheet_case2_1101.png)
+
+**Resolution via full-sequence `h_0..h_{T-1}` projection and unmerged dual-mode block-diffusion (`PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json`, `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`):** To test whether full-sequence conditioning fixes the 2-token DiT cliff and whether block-diffusion bidirectional attention (`summerAIO/Diffusion-Inkling-2-mini`, Apache-2.0, rev `a9a1e968000bd85233aa2237b7423e5c0edba0cd`, built on `DiCALM`, `arXiv:2611.33919`, over `thinkingmachines/Inkling-2-Mini`) preserves Zone-2 manifold alignment, we extracted the exact unmerged `r = 16` BF16 `Delta_q_proj` + FP32 `future_taps` cartridge (`5.17 MiB` 24L / `2.58 MiB` `L0..L11`; `669/669` non-target LM tensors exact `0.0` diff: `621` dense + `40` NVFP4 `L0..L19` + `8` MXFP8 `L20..L23`; Paper 3 details `H_D1`/`H_D2` and why Stage B stays strictly `CLOSED`) and projected all `T` token positions `h_0..h_{T-1}` through physically `50%`-cleaved `Inkling L0..L11` (`12.231 GB` BF16 expert weights, `0.0` parity drift) into `MiniMax-H3`:
+
+- **`H_D1` Zone-2 rotation (`FAIL`):** Toggling full-prompt bidirectional attention (`ACTIVE=0`, measured on the `r = 16` BF16 cartridge whose `H_D2` mean logit cosine is `0.998954`) rotates Zone-2 CKA by `-0.1695` relative to causal stock `Inkling` (`0.9999999` causal -> `0.8305` bidir mean pool, `0.7898` canonical / `0.7884` `no_pos0` vs `Qwen3.5-4B` [Inkling has no BOS token], `0.7908` vs `Ergo 1.1T` deflated; `last_token`: `0.7545 / 0.7426 / 0.7360`), proving bidirectional weights cannot be permanently merged without breaking causal Platonic alignment.
+- **`H_D4` Full-sequence DiT resolution (`PASS`, with `N = 8` & position-mismatch disclosures):** Switching from 2-token summary (`0.0616`) to full-sequence `h_0..h_{T-1}` linear Ridge projection on causal `ACTIVE=None` raises `SigLIP2 text_img` to **`0.1151`** (OOF `R^2 = 0.3315`, `vs_teacher_full = 0.6715`, clearing both the `0.0731` 2-token ceiling and `>= 0.11` gate). Visual inspection of `contact_sheet_1107_hd4.png` confirms coherent scene and object transfer on `6/8` anchors (`id=196` slot-car tracks `0.1408`; `id=199` WW2 anti-aircraft director `0.1436 > 0.1385` teacher; `id=210` Caisteal Maol coastal ruins `0.1300`; `id=218` eagle ray anatomy `0.1406`; `id=224` folded rock strata `0.1185`; `id=237` steam locomotive `0.1462 > 0.1330` teacher) and partial geographic transfer on `id=203` (`0.0991`), with one disclosed entity outlier (`id=202` striped skunk `0.0022`, rendered as habitat hills). Across `N = 8`, the `+0.0051` margin above `0.11` carries sample `SE = 0.0171` (`SD = 0.0483`) driven by `id=202`; excluding `id=202`, the remaining `7/8` anchors average **`0.1313`** (`SE = 0.0065`, range `0.0991..0.1462`). Full-sequence bidirectional mode (`ACTIVE=0`, `0.0962`, OOF `R^2 = 0.2915`, delta `-0.0189`) trails causal mode overall — while still beating `2tok_causal` (`0.0616`) and beating causal on `id=210` (`0.1449`) and `id=224` (`0.1311`) — reflecting both causal-target geometry (`Gemma-3 L50`) and train-vs-inference position mismatch (`FullSeqRidgeBridge` fits on `last_token` `t = T-1` pairs and applies uniformly across interior tokens `t < T-1` that attend forward under `ACTIVE=0`).
+
+![H_D4 Full-Sequence Conditioning Contact Sheet — Cleaved Inkling L0..L11 Causal 0.1151 vs Bidir 0.0962 vs 2-Token 0.0616 vs Teacher 0.1549](./figures/contact_sheet_1107_hd4.png)
+
+---
+
 ## 5. Independent Reproduction Protocol
 
-All files staged in this pre-release repository (`README.md`, Papers 1–3, `pre_registered_predictions_ergo_1t.json`) verify via `sha256sum -c SHA256SUMS.txt`. Companion benchmark archives and scripts (referenced by SHA-256 below and scheduled for synchronized release) reproduce the CPU unit suites without GPU access:
+All files staged in this pre-release repository (`README.md`, `NULLS_AND_FALSIFICATIONS_LOG.md`, Papers 1–3, `pre_registered_predictions_ergo_1t.json`, and `figures/`) verify via `sha256sum -c SHA256SUMS.txt`. Companion benchmark archives and scripts (referenced by SHA-256 below and scheduled for synchronized release) reproduce the CPU unit suites without GPU access:
 
 - `anchors_1655.json`: `sha256: 5bc34c8058a8b9beec08614a9de16d9688e2123d7f2077ccb6e857082be4bce3`
 - `manifold_math_1655.py` (patched `+1/n` LOOCV): `sha256: 4cabab56ef3867924a38754f4cb3931092b0ec61acb64d49fd6dfc65032586b2`
@@ -279,24 +339,33 @@ All files staged in this pre-release repository (`README.md`, Papers 1–3, `pre
 - `census_summary_10family.json`: `sha256: c1bede758672dc704c3dddc40cad35ce6aa0ff1a097323d3cb4fc78387d143a5`
 - `llama405b_1791_results.json`: `sha256: a561515af0f7cd58c2139ed12506f7545c40e61ceea649e25ae4a8b15c62bd31`
 - `pre_registered_predictions_ergo_1t.json` (in this folder): `sha256: 28f9ed33bc8f8278438543450a9e6f39f566683eea3aed95279f0214572722ec`
+- `PRE_REGISTERED_PREDICTIONS_KIMI_1105.json`: `sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`
+- `PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json`: `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`
+- `figures/contact_sheet_main_1101.png` (diagnostic failure): `sha256: 8634054f0f5966c2fe21c6e830eab9f40e6a0f027c0190f74c4b91147cb93aa9`
+- `figures/contact_sheet_case2_1101.png` (diagnostic failure): `sha256: 9ef8481a4e0f3515f2d3b165c1f94bf19f782de08d00e857337c39c23f78e36e`
+- `figures/contact_sheet_1107_hd4.png` (full-seq DiT resolution): `sha256: 16ab11e317a4c85356975eabe6d8f8ead9237b71c40f2bcfac3bc10e39ef6b2c`
 
 ```sh
 sha256sum -c SHA256SUMS.txt
 # Once companion scripts are downloaded:
 python3 -B -m unittest -v test_manifold_math_1655.py   # 10/10 CPU checks (+1/n d>n LOOCV parity)
 python3 -B -m unittest -v test_llama405b_1791.py       # 7/7 CPU NumPy checks; 12/12 on PyTorch/GPU host
+python3 -B -m unittest -v test_diffusion_cartridge_1107.py  # 12/12 CPU dual-mode cartridge checks
 ```
 
 ---
 
 ## 6. References
 
+- **DiCALM** (2026). Block-Diffusion Adaptation for Autoregressive Language Models. `arXiv:2611.33919`.
 - **Forman, R.** (2003). Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature. *Discrete & Computational Geometry*, 29(3):323–374.
 - **Huh, M., Cheung, B., Wang, T., & Isola, P.** (2024). The Platonic Representation Hypothesis. `arXiv:2405.07987`.
 - **Kornblith, S., Norouzi, M., Lee, H., & Hinton, G.** (2019). Similarity of Neural Network Representations Revisited. *ICML 2019*, `arXiv:1905.00414`.
 - **Lysios Research** (2026). *Lexotomy: Mechanistic Laws, Row-Grafting, and Adversarial Limits of Vocab Surgery Across Embedding ($W_E$), Unembedding ($W_U$), and Mid-Layer MLP Weights*. `OBLITERATUS`, `https://github.com/elder-plinius/OBLITERATUS` (`paper/lexotomy/README.md`, `paper/lexotomy/paper.pdf`).
+- **Moonshot AI** (2025–2026). *Kimi-Linear-48B-A3B* (`moonshotai/Kimi-Linear-48B-A3B-{Base,Instruct}`), *Kimi-K2.5* (`moonshotai/Kimi-K2.5`), and *Kimi-K3* (`moonshotai/Kimi-K3`, rev `0352df43ab9ad7b90c37b473adbcdda2d4a7a66b`).
 - **Moschella, L., Maiorca, V., Fumero, M., Norelli, A., Locatello, F., & Rodolà, E.** (2023). Relative representations enable zero-shot latent space communication. *ICLR 2023*, `arXiv:2209.15430`.
 - **Poli, M., & Thomas, A. W.** (2026). Geometric imprinting in pretraining. *Radical Numerics* (Nov 26, 2026), `https://www.radicalnumerics.ai/blog/geometric-imprinting-pretraining`.
 - **Roy, O., & Vetterli, M.** (2007). The Effective Rank: A Measure of Effective Dimensionality. *15th European Signal Processing Conference (EUSIPCO 2007)*.
 - **Samal, A., Sreejith, R. P., Gu, J., Liu, S., Saucan, E., & Jost, J.** (2018). Comparative analysis of two discretizations of Ricci curvature for complex networks. *Scientific Reports*, 8:8650.
 - **Schönemann, P. H.** (1966). A generalized solution of the orthogonal Procrustes problem. *Psychometrika*, 31(1):1–10.
+- **summerAIO** (2026). *Diffusion-Inkling-2-mini* (Apache-2.0 unmerged `q_proj` LoRA + `future_taps` block-diffusion adaptation of `thinkingmachines/Inkling-2-Mini`), `https://huggingface.co/summerAIO/Diffusion-Inkling-2-mini` (rev `a9a1e968000bd85233aa2237b7423e5c0edba0cd`).

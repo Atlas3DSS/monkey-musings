@@ -5,18 +5,21 @@
 > **Author:** Atlas 3D  
 > **License:** CC0 1.0 Universal (papers, manuscripts, and documentation); Apache-2.0 (code, scripts, and verification harnesses)  
 >
-> All reported figures, equations, and SHA-256 verification manifests are staged in this pre-release repository for independent replication, third-party audit, and falsification (`pre_registered_predictions_ergo_1t.json`, `figures/`, and `SHA256SUMS.txt` ship in this release folder; full companion activation archives, pruned GGUF exports, and benchmark scripts are scheduled for synchronized release). The pre-registered out-of-distribution blind evaluation on `Amazon-FMR/Ergo` (`1.1T` logical parameters / `55B` active) has completed (`11/11` strict Paper-2 PASS; `21/29` series total) and is reported verbatim below.
+> All reported figures, equations, and SHA-256 verification manifests are staged in this pre-release repository for independent replication, third-party audit, and falsification (`pre_registered_predictions_ergo_1t.json`, `NULLS_AND_FALSIFICATIONS_LOG.md`, `figures/`, and `SHA256SUMS.txt` ship in this release folder; full companion activation archives, pruned GGUF exports, and benchmark scripts are scheduled for synchronized release). Audited out-of-distribution blind evaluations on `Amazon-FMR/Ergo` (`1.1T` logical / `55B` active, `11/11` strict Paper-2 PASS), `Moonshot AI` `Kimi-Linear-48B-A3B` (`E = 256`, public MIT HF checkpoint [`Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct`](https://huggingface.co/Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct) @ `d57b0bc3830e`), `Kimi-K2.5` (`E = 384`, `554.3 GiB` INT4-g32, Pass 4 `MICRO_EVAL_24` & shard export honestly deferred), and `Kimi-K3` (`93L`, `E = 896`, `k = 16`, `82,432` routed experts, `1,560.94 GB` MXFP4, `50%` CM KLD `0.06017` / `75%` `0.18923`, `-723.86 GB / -674.14 GiB` physical export proof deleted at teardown on HF private org quota), the `Qwen3.5-35B-A3B` linear shared-expert recovery negative result, and zero-shot composition with an unmerged `2.58 MiB` block-diffusion cartridge on physically `50%`-cleaved `Inkling L0..L11` are reported verbatim below.
 
 **Series:** Towards a Unified Representation Manifold (Paper 2 of 3)  
-**Date:** 2026-12-01  
+**Date:** 2026-12-02  
 **Referenced Companion Artifact Manifests (SHA-256 Verified):**
 - Pairwise Cleaving & Zone-2 Grafting (`stage1_results.json`, `stage2a_part1_results.json`)
 - All-24-Layer Physical Cleaving & `2,938.29 MiB` GGUF (`moe_cleave_24l_results.json`, `Inkling-2-Mini-Eorth85-All24L-IQ4_XS.gguf`, `VALIDATION_REPORT.md`)
 - 10-Family Open-MoE Census (`census_summary_10family.json`, `sha256: c1bede758672dc704c3dddc40cad35ce6aa0ff1a097323d3cb4fc78387d143a5`)
+- Blind Kimi Suite Stages 1–3 (`PRE_REGISTERED_PREDICTIONS_KIMI_1105.json`, `sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`; `results_kimi_linear_48b_instruct.json`, `kimi_linear_48b_base_vs_instruct_diff.json`, `results_kimi_k2_5.json`, `results_kimi_k3.json`, `expert_cleave_atlas.json` `sha256: 0ac00a65818cf86102945c70b9a08dc2386f963ee96cb24a5ffd371ef8d5734d`)
+- Linear Shared-Expert Recovery Null & Dual-Mode Composition (`results_cleave_graft_qwen35b_2120.json`, `PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json` `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`, `stage_a_report_1107.json`)
 
 **Paired Companions:**
 - Paper 1 — *Curved Multi-Chart Atlases Across Diverse Transformer Architectures* (`./paper1_curved_multichart_atlases.md`)
 - Paper 3 — *Woodbury Null-Space Grafting, Sink Deflation, and Steering Boundaries* (`./paper3_null_space_grafting.md`)
+- Permanent Nulls & Falsifications Log (`./NULLS_AND_FALSIFICATIONS_LOG.md`)
 
 ---
 
@@ -31,6 +34,7 @@ Five audited empirical findings establish the behavior and failure boundaries of
 3. **Granularity Split ($E \ge 32$ vs $E = 8$): Reversed polarity and generative exact-match depend on expert count.** Reversing domain polarity (`low_total_prose`) beats random and overlap on `7/8` new families (`32/32` all-MoE cells), flips Prose-vs-CM KLD selectivity on **`6/6`** fine/medium-grained MoEs (`E >= 32`, `47/48` cells), and preserves `100%` of intact `50%` Code+Math micro-eval exact-match on `5/6` (`Moonlight 12/12`, `Granite-4 12/12`, `gpt-oss-20b 12/12`, `Qwen3-30B 7/12`, `Qwen3.5-35B 7/12`; `OLMoE-Instruct 9/12` vs `0/12` overlap / `1/12` random). On coarse `E = 8, top_k = 2` MoEs (`Mixtral-8x7B`, `JetMoE-8B`), forward CM preservation beats overlap `3.97×–13.74×`, but reversed polarity fails at `50%` router masking (`rev_sel = 0.56`, `0.81`) and `50%` CM exact-match drops (`2/12`, `3/12`).
 4. **`E_orth` vs. unprojected domain energy `E_tot` is a narrow statistical tie (`H1c`: `8/8` census pass, `Jaccard = 0.939–1.000`).** Across all 24 layers of `Inkling` (`ΔCM_acc ∈ [-0.0017, +0.0021]`) and all `8/8` new MoE families (`50%` `e_orth/e_tot` KLD ratio `0.984–1.127`; `Jaccard = 1.000` on `7/8` at 50% all-layer router masking), rank-256 donor subtraction neither helps nor harms single-model retention; **domain-conditioned energy magnitude** provides the dominant pruning signal.
 5. **Falsification 4 — Uniform all-24L `85%` physical pruning achieves mobile RAM residency (`2,938.29 MiB` `IQ4_XS` GGUF, `3,823.7 MiB VmHWM`, `7.04 tok/s` Galaxy S24 Ultra CPU) but loops under zero-shot greedy decoding.** Deleting `109/128` experts per layer matches in-memory router masking to `kld_mean = 1.06e-11` (`top1 = 1.000000`) and runs `17.6×` faster than the `10.39 GB` baseline on Snapdragon 8 Gen 3 ARM64 CPU, yet zero-shot greedy generation enters identical repetition loops across x86_64 and ARM64 without recovery fine-tuning or zone-aware (`Ears`/`Mouth`-protected, `50%–70%`) pruning schedules.
+6. **Second blind frontier scaling (`E = 256 -> 384 -> 896`), linear shared-expert recovery ceiling, and unmerged block-diffusion composition.** Extending the granularity law across `14` audited MoE families (`E = 8..896`), blind `Kimi-Linear-48B-A3B` (`E = 256`, KDA+MoE) hits `50%` all-MoE `low_total_cm` CM KLD **`0.07915`** (`12/12` CM micro-eval, `14.52×` vs overlap, `20.41×` selectivity; public MIT HF checkpoint `Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct` @ `d57b0bc3830e` removes `43.89 GiB` with `0.0` real-shard `L13` parity; Base→Instruct expert-rank invariance `Spearman r = 0.957–0.995` CM / `0.972–0.996` Prose), blind `Kimi-K2.5` (`E = 384`, `554.3 GiB` INT4-g32) hits **`0.10746`** (`26.93×` vs overlap, `12.62×` vs random, `1.86×` vs frequency, `8/8` polarity sign-flips; Pass 4 `MICRO_EVAL_24` OOM and physical shard export honestly deferred), and blind `Kimi-K3` (`93L`, `E = 896`, `k = 16`, `82,432` routed experts, `1,560.94 GB` MXFP4) reaches **`0.06017`** at `50%` (`-0.26 pp` CM acc, `54.12×` vs overlap, `9.48×` vs random, `23.67×` selectivity; `-723.86 GB / -674.14 GiB` physical export proof deleted at teardown on HF private org storage limit) and **`0.18923`** even at **`75%`** (`E = 224`, `-1.69 pp` CM acc, `7.39×` vs random, `15.04×` selectivity, projected `-1.086 TB / -0.988 TiB`), with `median CM-vs-Prose r = 0.0067` alongside `mean = 0.2027` (`L12 #160` super-expert). Conversely, attempting to recover cleaved Prose loss on `Qwen3.5-35B-A3B` via zero-extra-parameter linear shared-expert null-space grafting or Wiener scalar folding yields a **`NULL`** (`-0.88%` max Prose KLD recovery, Wiener `+0.21%..+2.95%`, `12.93%` unconstrained linear SSE ceiling), whereas composing a `2.58 MiB` unmerged `r = 16` block-diffusion cartridge zero-shot onto physically `50%`-cleaved `Inkling L0..L11` improves bidirectional FIM NLL (`7.1442` vs `7.3700` random / `7.8809` causal) with `0.0` `ACTIVE=None` drift.
 
 All donor subspaces use train-only `MC32` / `MC8` atlases fitted on `anchors_1655.json` (`960/240` split), with `max_rel_err <= 3.63e-16` Pythagorean identity across all `3,072` experts of `Inkling-2-Mini` and exact `0.0` parity (`ctrl_diff=0.0`, `router0_diff=0.0`, `pad_isolation_exact=True`) across the 10-family census.
 
@@ -172,24 +176,112 @@ All-63L `mask_router 50%` removes `8,064 / 16,128` experts (`541.2B` routed para
 
 ---
 
+### 5.2 Second Blind Frontier Family: `Kimi-Linear-48B-A3B` (`E = 256`), `Kimi-K2.5` (`E = 384`), & `Kimi-K3` (`E = 896`)
+
+Under the locked blind protocol (`PRE_REGISTERED_PREDICTIONS_KIMI_1105.json`, `sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`), we tested whether the granularity law and output-energy dominance persist across KDA+MoE (`Kimi-Linear-48B-A3B`, `26` MoE layers × `256` experts = `6,656` experts), ultra-fine-grained INT4-g32 MuonClip MLA-MoE (`Kimi-K2.5`, `60` MoE layers × `384` experts = `23,040` experts, `554.3 GiB`), and extreme-granularity MXFP4 Attention-Residuals KDA+MLA (`Kimi-K3`, `92` MoE layers [`68` KDA + `24` MLA-NoPE] × `896` experts = **`82,432` routed experts**, `k = 16, n_shared = 2`, `1,560.94 GB`).
+
+*Bessel instrumentation disclosure:* In both Stage 1 and Stage 2, the online collector computes `orth_sq = (e_sq - par_sq).clamp_min(0)`, so the logged `pythagorean_max_rel_err_all_layers = 0.0` verifies zero Bessel overshoot (`par_sq <= e_sq`). Independent float64 verification directly on the sealed `expert_cleave_atlas.json` files confirms exact `E_tot = E_par + E_orth` conservation to `max_rel = 1.94e-16` across all `6,656` `Kimi-Linear-48B` experts (`U_atlas` `<= 2.62e-12`) and `max_rel = 1.68e-16` across all `23,040` `Kimi-K2.5` experts, with exact Gate-1 controller parity (`ctrl = 0.0`, `mr0 = 0.0`, `mt = 0.0`, `restore = 0.0`, `pad_isolation_exact = True`).
+
+**Stage 1 (`moonshotai/Kimi-Linear-48B-A3B-Instruct`, `E = 256, k = 8`, `26` MoE layers):**
+- **All-26L `mask_router 50%`:** `low_total_cm` CM KLD = **`0.07915`** (`low_orth_cm = 0.07864`), vs `low_freq_cm = 0.14338` (`1.81×`), `most_overlapping = 1.14892` (`14.52×`), and `random = 1.18172` (`14.93×`), with **`20.41×`** forward Prose/CM selectivity (`1.61568 / 0.07915`) and **`10.16×`** reversed CM/Prose selectivity (`low_total_prose = 0.21322` vs `overlap = 2.40790` [`11.29×`], `random = 1.62655` [`7.63×`]; `8/8` polarity sign-flips). All-26L `mask_router 25%` holds `low_total_cm = 0.01928` (`16.67×` vs overlap, `34.27×` vs random, `26.36×` selectivity); all-26L `zero_output 50%` holds `0.08223` (`15.42×` vs overlap, `19.38×` vs random).
+- **`MICRO_EVAL_24` (`0% -> 50%` all-26L `mr50`):** Intact `0%` scores `12/12` CM + `11/12` Prose; at `50%`, `low_total_cm` retains **`12/12`** CM + `7/12` Prose (`low_orth_cm`: **`12/12`** CM + `6/12` Prose; `low_freq_cm`: `12/12` CM + `8/12` Prose) vs `most_overlapping` **`2/12`** CM + `5/12` Prose, `random` `6/12` CM + `11/12` Prose, and reversed `low_total_prose` `9/12` CM + `10/12` Prose.
+- **RLHF expert-rank invariance (`Base -> Instruct`, `26/26` MoE layers):** Comparing `Kimi-Linear-48B-A3B-Base` (`3b171c17bfc4`) vs `Instruct` (`e1df551a4471`) across all `26` MoE layers yields per-layer `E_tot` Spearman rank correlation **`r = 0.957–0.995`** on Code+Math (`min = 0.95696` at `L21`) and **`0.972–0.996`** on Prose, confirming post-training preserves expert specialization order across KDA+MoE layers.
+- **Public MIT physical 50%-cleaved checkpoint:** Physically pruning `256 -> 128` experts per layer (`low_total_cm`, `9,984` expert tensors dropped, `10,509` kept) reduces shard size from `98,248,224,120 B` (`91.50 GiB`) to **`51,121,135,024 B` (`47.61 GiB`, `-43.89 GiB` / `-48.0%`)**, passes exact `L13` real-shard parity (`16/16` top-k exact set matches, `layer_fp32_residual_max_abs_diff = 0.0`), and ships publicly under MIT at [`Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct`](https://huggingface.co/Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct) (`commit d57b0bc3830e`).
+
+**Stage 2 (`moonshotai/Kimi-K2.5`, `E = 384, k = 8`, `60` MoE layers, `554.3 GiB` INT4-g32):**
+
+**Table 6. Blind `Kimi-K2.5` (`E = 384`, `23,040` routed experts) held-out cleaving across all 8 live evaluation cells (`8/8` polarity sign-flips).**
+
+| Scope | Frac | `low_total_cm` CM KLD | `low_freq_cm` (`×`) | `random` (`×`) | `most_overlapping` (`×`) | Polarity Sign-Flip |
+|---|---|---:|---:|---:|---:|---|
+| `layer30_zero_output` | 25% | `0.00605` | `0.00690` (`1.14×`) | `0.01657` (`2.74×`) | `0.00834` (`1.38×`) | `True` |
+| `layer30_zero_output` | 50% | `0.00718` | `0.00787` (`1.10×`) | `0.02319` (`3.23×`) | `0.01158` (`1.61×`) | `True` |
+| `layer30_mask_router` | 25% | `0.00616` | `0.00709` (`1.15×`) | `0.01830` (`2.97×`) | `0.00877` (`1.42×`) | `True` |
+| `layer30_mask_router` | 50% | `0.00760` | `0.00867` (`1.14×`) | `0.02701` (`3.55×`) | `0.01328` (`1.75×`) | `True` |
+| `all_moe_zero_output` | 25% | `0.02932` | `0.06176` (`2.11×`) | `1.24085` (`42.32×`) | `0.98433` (`33.57×`) | `True` |
+| `all_moe_zero_output` | 50% | `0.11763` | `0.23039` (`1.96×`) | `1.81718` (`15.45×`) | `4.59233` (`39.04×`) | `True` |
+| **`all_moe_mask_router`** | **25%** | **`0.02932`** | `0.05916` (`2.02×`) | `1.27806` (`43.59×`) | `1.12503` (`38.37×`) | **`True`** |
+| **`all_moe_mask_router`** | **50%** | **`0.10746`** | `0.20029` (`1.86×`) | `1.35625` (`12.62×`) | `2.89425` (`26.93×`) | **`True`** |
+
+*Deferred Stage-2 sub-gates disclosure:* Passes 0–3 completed cleanly (`expert_cleave_atlas.json` sealed at `sha256: 6ee9d3280043121b140f751e3a0dca54c09b2d6b17a8378656b16b6b0f69133a`), while Pass 4 `MICRO_EVAL_24` hit a `102 GB` CUDA OOM and the physical `50%` INT4-g32 Hugging Face shard export exited on a missing `top_k` argument before completion. Both Paper-2 sub-gates remain explicitly **`DEFERRED`** and no cleaved `Kimi-K2.5` weight shards are published.
+
+**Stage 3 (`moonshotai/Kimi-K3`, `rev: 0352df43ab9a`, `92` MoE layers, `E = 896, k = 16`, `82,432` routed experts, `1,560.94 GB` MXFP4):**
+
+All `82,432` routed experts were scored across `38,032,064` valid expert evaluations (`25,837` fit tokens × `k = 16` per layer; `expert_cleave_atlas.json` `sha256: 0ac00a65818cf86102945c70b9a08dc2386f963ee96cb24a5ffd371ef8d5734d`; independent FP64 Pythagorean `max_rel = 2.68e-16`). Across all `92` MoE layers, held-out Code+Math (`4,271` tokens) and Prose (`2,069` tokens) `mask_router` cleaving reaches sub-`0.07` KLD at `50%` and holds `< 0.19` KLD even at `75%`:
+
+**Table 7. Blind `Kimi-K3` (`E = 896 -> 448 / 224`, all `92` MoE layers `mask_router`, `8/8` CPU tests OK).**
+
+| Trajectory (`mask_router`, All `92` MoE Layers) | CM KLD | CM GT Acc (`Δ`) | Prose KLD | Prose GT Acc (`Δ`) | Selectivity / Advantage |
+|---|---:|---:|---:|---:|---|
+| `baseline_0pct` (`E = 896`) | `0.00000` | `65.68%` (`0.00 pp`) | `0.00000` | `81.01%` (`0.00 pp`) | CM NLL `1.65765`, Prose NLL `0.98146` |
+| **`50pct_low_total_cm` (`E = 448`)** | **`0.06017`** | **`65.42%`** (`-0.26 pp`) | **`1.42432`** | `51.09%` (`-29.92 pp`) | Pr/CM sel. **`23.67×`** |
+| `50pct_low_orth_cm` (`E = 448`) | `0.06087` | `65.35%` (`-0.33 pp`) | `1.42356` | `50.36%` (`-30.64 pp`) | Tracks `low_total_cm` (fixed `L46` basis*) |
+| `50pct_low_freq_cm` (`E = 448`) | `0.09771` | `64.90%` (`-0.77 pp`) | `1.68728` | `47.41%` (`-33.59 pp`) | `1.62×` worse than `low_total_cm` |
+| `50pct_random_101` (`E = 448`) | `0.57055` | `57.08%` (`-8.59 pp`) | `1.17311` | `54.18%` (`-26.82 pp`) | **`9.48×`** worse than `low_total_cm` |
+| `50pct_most_overlapping` (`E = 448`) | **`3.25633`** | `25.43%` (`-40.25 pp`) | `1.26753` | `54.86%` (`-26.15 pp`) | **`54.12×`** worse than `low_total_cm` |
+| `50pct_low_total_prose` (`E = 448`) | `1.31923` | `45.49%` (`-20.18 pp`) | **`0.16669`** | `77.38%` (`-3.62 pp`) | Reversed CM/Pr **`7.91×`**, `flip = True` |
+| **`75pct_low_total_cm` (`E = 224`)** | **`0.18923`** | **`63.99%`** (`-1.69 pp`) | **`2.84558`** | `32.91%` (`-48.09 pp`) | Pr/CM sel. **`15.04×`** |
+| `75pct_low_orth_cm` (`E = 224`) | `0.18976` | `64.04%` (`-1.64 pp`) | `2.83082` | `32.87%` (`-48.14 pp`) | Tracks `low_total_cm` (fixed `L46` basis*) |
+| `75pct_random_101` (`E = 224`) | `1.39847` | `44.63%` (`-21.05 pp`) | `2.25806` | `39.34%` (`-41.66 pp`) | **`7.39×`** worse than `low_total_cm` |
+| `75pct_low_total_prose` (`E = 224`) | `2.31713` | `34.39%` (`-31.28 pp`) | `0.69577` | `67.38%` (`-13.63 pp`) | Reversed CM/Pr **`3.33×`**, `flip = True` |
+
+*Audited Stage-3 mechanism & scope disclosures:*
+1. **Why `23.67×` / `15.04×` selectivity emerges at `E = 896`:** Per-layer CM-vs-Prose energy Pearson correlation has **`median r = 0.0067`** alongside **`mean r = 0.2027`** (Spearman `0.1277`; KDA mean `0.2216`, MLA-NoPE `0.1494`). Across `72/92` layers, Code+Math and Prose expert energies are nearly orthogonal, while `20/92` layers contain dominant shared-energy super-experts (notably `L12` Expert `#160` carrying `99.01%` CM / `99.80%` Prose energy, `r = 1.0000`, and `L26` Expert `#550` carrying `77.15%` CM / `74.55%` Prose, `r = 0.9991`).
+2. **Fixed Zone-2 `u_atlas_z2` scope (`*`):** Stage 3 reused `L46`'s 64-dim Prose PCA basis across all `92` layers (`E_par/E_tot = 4.70%` at `L46` vs `0.75%–0.98%` ~ random `64/7168 = 0.89%` elsewhere). Stage 3 therefore proves **`E_tot` cleaving at `E = 896`**, not depth-matched `E_orth` vs `E_tot` separation.
+3. **Pass 4 physical 50% export proof & decimal/binary byte accounting:** Physically pruning `text_config.num_experts: 896 -> 448` (`247,296` dropped MXFP4 expert tensors, `249,924` kept across `96` contiguous shards, `0` re-indexing mismatches) reduced total shard size from `1,560.94 GB` (`1.4197 TiB`) to `837.08 GB` (`0.7613 TiB`), saving **`-723.86 GB` / `-674.14 GiB`** (`0.658 TiB`), with `L46` real-shard parity verified exact `0.0` (`n_probe_tokens = 12`, random `torch.randn` inputs). Uploading the `837.08 GB` shards hit the Hugging Face organization private storage quota, so the physical `.safetensors` shards were deleted at GPU teardown (only the sealed `CLEAVED_CHECKPOINT_MANIFEST.json`, `config.json`, `LICENSE`, `model.safetensors.index.json`, and `SHA256SUMS.txt` proof are preserved; private HF repo contains `.gitattributes` only). Projected `75%` savings (not physically exported) are **`-1.086 TB` / `-0.988 TiB`**.
+4. **Stage-3 omissions & spend note:** Pass 3 ran the 11 `mask_router` trajectories above only (`1` random seed `101`; no `MICRO_EVAL_24`, no `zero_output`/`25%`/`70%`/Zone-2-only cleave arms; `0/9` Paper-3 Woodbury arms). Instance 2 (Pass 3 + Pass 4) recorded `$1.94`, whereas Instance 1 (~89 min download + Gate 0/1 + Pass 1/2 + Pass 3 OOM) had unlogged spend; Gate 0 passed `3/3` pre-registered factual prompts while extra prompt `"2 + 2 ="` predicted `' '`.
+
+---
+
+### 5.3 Linear Shared-Expert Recovery Ceiling (`Qwen3.5-35B-A3B`, `NULL`) & Dual-Mode Cartridge Composition (`Inkling L0..L11`, `H_D3 PASS`)
+
+**Negative result — zero-extra-parameter linear recovery on `50%`-cleaved `Qwen3.5-35B-A3B` (`NULL` / `NO-GO`):** Because `Qwen3.5-35B-A3B` (`40L`, `E = 256, k = 8`) retains an intact dense shared expert alongside `128/256` surviving routed experts (`50%` `low_orth_cm` cleave: CM KLD `0.04240`, Prose KLD `1.19172`), we tested whether closed-form Wiener scalar folding (`2a/2b/2c`) or CM-null-space linear shared-expert projection (`3b/3c/4a/4b`, zero extra runtime parameters folded directly into existing weights) can recover cleaved Prose KLD without hurting protected Code+Math:
+
+| Arm (`Qwen3.5-35B-A3B`, `50% low_orth_cm`) | Held-Out Prose KLD (Δ vs `0b`) | Held-Out CM KLD | Prose / CM GT Acc | `MICRO_EVAL_24` (CM / Pr) | Fit Prose SSE Red. | `max_q_prot_leak_fro` |
+|---|---:|---:|---:|---:|---:|---:|
+| `0a_base_e256` (intact `256/256`) | `0.00000` | `0.00000` | `0.5793` / `0.6091` | `7/12` / `11/12` | — | — |
+| `0b_cleaved_50pct_low_orth_cm` (`128/256`) | `1.19172` (`0.00%`) | `0.04240` | `0.4052` / `0.6098` | `7/12` / `6/12` | `0.00%` | `0.0` |
+| `2a_wiener_routed_beta` (`mean beta_r = 0.897`) | `1.19425` (`+0.21%`) | `0.04352` | `0.4061` / `0.6087` | `7/12` / `6/12` | `0.00%` | `0.0` |
+| `2b_wiener_joint_2scalar` | `1.19551` (`+0.32%`) | `0.04359` | `0.4066` / `0.6089` | `7/12` / `6/12` | `0.00%` | `0.0` |
+| `2c_wiener_joint_2scalar_prose` (`beta_r = 0.737`) | `1.22689` (`+2.95%`) | `0.07482` | `0.4024` / `0.6006` | `7/12` / `8/12` | `0.00%` | `0.0` |
+| `3a_naive_unprojected_graft_matched` | `1.18416` (`-0.63%`) | `0.05265` | `0.4108` / `0.6061` | `7/12` / `6/12` | **`12.93%`** | `5.63` |
+| **`3b_nullspace_graft_pure`** | **`1.18125` (`-0.88%`)** | `0.04802` | `0.4056` / `0.6069` | `7/12` / `6/12` | `7.36%` | **`7.764e-15`** |
+| `3c_nullspace_graft_cmreg` | `1.18590` (`-0.49%`) | `0.04831` | `0.4080` / `0.6080` | `7/12` / `6/12` | `9.21%` | **`1.0939e-14`** |
+| `4a_combined_wiener_plus_nullspace_pure` | `1.18363` (`-0.68%`) | `0.05024` | `0.4118` / `0.6082` | `7/12` / `6/12` | `6.96%` | `7.577e-15` |
+| `5_full40_direct_fold_verification` (`0` extra params) | `1.18393` (`-0.65%`) | `0.05028` | `0.4094` / `0.6069` | `7/12` / `7/12` | `6.96%` | `7.577e-15` |
+
+All null-space algebraic invariants hold (`max_q_prot_leak_fro = 7.764e-15` on `3b` and `1.0939e-14` on `3c`, strictly `<= 1.10e-14`; full 40-layer direct weight fold matches the router hook to `3.95e-05` CM KLD and `2.99e-04` Prose KLD with `0` extra parameters), yet the maximum held-out Prose KLD recovery is **`-0.88%`** (`1.19172 -> 1.18125`) and every Wiener scalar arm degrades Prose KLD (`+0.21%` to `+2.95%`). Mechanism: (1) even unconstrained unprojected linear Ridge (`3a`) captures only **`12.93%`** of the cleaved 128-expert nonlinear SwiGLU Prose residual SSE (`7.36%` after `P_CM_null`), proving a structural basis-capacity ceiling; (2) under `mask_router` renormalization, L2 Wiener shrinkage (`beta_r ~ 0.897`) attenuates surviving routed signal across 40 cascaded layers. Post-cleave recovery therefore requires nonlinear or token-conditional capacity rather than linear shared-expert folding.
+
+**Positive composition — unmerged `2.58 MiB` block-diffusion cartridge on physically `50%`-cleaved `Inkling L0..L11` (`H_D3 PASS`):** Conversely, `50%` bridge-energy expert deletion composes zero-shot with the unmerged `r = 16` BF16 `Delta_q_proj` + FP32 `future_taps` cartridge extracted from `summerAIO/Diffusion-Inkling-2-mini` (`PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json`, `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`, `2.58 MiB` `L0..L11` / `5.17 MiB` 24L). Evaluating masked-span fill-in-the-middle (FIM) NLL across `48` held-out test anchors (middle 25% masked; 24L masked forward required to score token-level NLL through `L12..L23` + `lm_head`, while physical `50%` amputation is verified directly on the 12-layer `L0..L11` core where BF16 expert weights drop `24.461 -> 12.231 GB` [`~5.05 GB` projected NVFP4 footprint from prior NVFP4 measurements] with `0.0` parity drift vs masked forward and `0.0` `ACTIVE=None` drift):
+- `uncleaved_bidir` (`128/128`, `ACTIVE=s-1`): **`7.06742`** NLL (`10.76%` top-1)
+- **`cleaved_50pct_be_bidir` (`64/128` bridge-energy, `ACTIVE=s-1`):** **`7.14422`** NLL (`10.24%` top-1; only `+0.0768` nats over uncleaved; `strict_start ACTIVE=s = 7.16859` / `9.92%`)
+- `cleaved_50pct_random_bidir` (`64/128` random, `ACTIVE=s-1`): `7.37000` NLL (`8.72%` top-1; bridge-energy wins by **`-0.2258` nats** / `+1.52 pp`)
+- `cleaved_50pct_be_causal` (`64/128` bridge-energy, `ACTIVE=None`): `7.88094` NLL (`7.40%` top-1; bidirectional cartridge wins by **`-0.7367` nats** / `+2.84 pp`)
+
+---
+
 ## 6. Independent Reproduction Protocol & Scope Boundaries
 
 ```sh
 sha256sum -c SHA256SUMS.txt
 # Once companion scripts & archives are downloaded:
 python3 -B -m unittest -v test_manifold_math_1655.py   # Pythagorean & Woodbury invariants (10/10 OK)
+python3 -B -m unittest -v test_diffusion_cartridge_1107.py  # Dual-mode cartridge & cleave parity (12/12 OK)
 ```
 
-**Scope Boundaries:** (1) Uniform all-layer `85%` cleaving on `Inkling` demonstrates physical mobile compression (`2,938.29 MiB` RAM-resident, `7.04 tok/s`), not zero-shot greedy coherence; (2) Under rank-256 `U_atlas`, `E_orth` and `E_tot` tie (`Jaccard = 0.939–1.000`), leaving active donor substitution at higher rank or online mixing open; (3) Cross-family generality across 10 open MoE architectures is established across all 64 new census cells.
+**Scope Boundaries:** (1) Uniform all-layer `85%` cleaving on `Inkling` demonstrates physical mobile compression (`2,938.29 MiB` RAM-resident, `7.04 tok/s`), not zero-shot greedy coherence; (2) Under rank-256 `U_atlas`, `E_orth` and `E_tot` tie (`Jaccard = 0.939–1.000`), and `Kimi-K3` reused a fixed `L46` rank-64 basis across all `92` layers (proving `E_tot` cleaving at `E = 896`, not depth-matched `E_orth` separation); (3) Cross-family generality now spans `14` audited open MoE architectures (`E = 8..896`), with `Kimi-K2.5` Pass 4 `MICRO_EVAL_24` / shard export honestly `DEFERRED` and `Kimi-K3` omitting `MICRO_EVAL_24` / `zero_output` arms while deleting its verified `837.08 GB` (`-723.86 GB / -674.14 GiB`) 50% shards at teardown after hitting HF private storage limits; (4) Linear shared-expert null-space folding cannot recover cleaved nonlinear SwiGLU Prose residual (`-0.88%` ceiling), whereas unmerged dual-mode block-diffusion cartridges compose zero-shot onto `50%`-cleaved `L0..L11` (`H_D3 PASS`).
 
 ---
 
 ## 7. References
 
+- **DiCALM** (2026). Block-Diffusion Adaptation for Autoregressive Language Models. `arXiv:2611.33919`.
 - **Fang, J., Jiang, H., Wang, K., Ma, Y., Jie, S., Wang, X., He, X., & Chua, T.-S.** (2025). AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models. *ICLR 2025*, `arXiv:2410.02355`.
 - **Feng, J., Pu, Z., Hu, T., Li, D., Ai, X., & Wang, H.** (2025). OMoE: Diversifying Mixture of Low-Rank Adaptation by Orthogonal Finetuning. *ECAI 2025*, `arXiv:2501.10062`.
 - **Huang, R., Dong, F., Zhang, X., Cao, H., Huang, Z., Chen, A., et al.** (2026). SD-MoE: Spectral Decomposition for Effective Expert Specialization. `arXiv:2602.12556`.
 - **Li, D., Li, L., Zhu, Q., Gu, H., Liu, B., Han, S., & Guo, Y.** (2026). OMP-MoE: Efficient Expert Pruning for Mixture-of-Experts LLMs via Orthogonal Matching Pursuit. `arXiv:2609.31631`.
 - **Liu, B., Ding, L., Shen, L., Peng, K., Cao, Y., Cheng, D., & Tao, D.** (2024). Diversifying the Mixture-of-Experts Representation for Language Models with Orthogonal Optimizer. *ECAI 2024*, `arXiv:2310.09762`.
 - **Lysios Research** (2026). *Lexotomy: Mechanistic Laws, Row-Grafting, and Adversarial Limits of Vocab Surgery Across Embedding ($W_E$), Unembedding ($W_U$), and Mid-Layer MLP Weights*. `OBLITERATUS`, `https://github.com/elder-plinius/OBLITERATUS` (`paper/lexotomy/README.md`, `paper/lexotomy/paper.pdf`).
+- **Moonshot AI** (2025–2026). *Kimi-Linear-48B-A3B* (`moonshotai/Kimi-Linear-48B-A3B-{Base,Instruct}`), *Kimi-K2.5* (`moonshotai/Kimi-K2.5`), and *Kimi-K3* (`moonshotai/Kimi-K3`, rev `0352df43ab9ad7b90c37b473adbcdda2d4a7a66b`).
+- **summerAIO** (2026). *Diffusion-Inkling-2-mini* (Apache-2.0 unmerged `q_proj` LoRA + `future_taps` block-diffusion adaptation of `thinkingmachines/Inkling-2-Mini`), `https://huggingface.co/summerAIO/Diffusion-Inkling-2-mini` (rev `a9a1e968000bd85233aa2237b7423e5c0edba0cd`).
 - **Yang, S., Shi, K., & Liu, W.** (2026). Orthogonal Model Merging. *ICML 2026*, `arXiv:2602.05943`.
