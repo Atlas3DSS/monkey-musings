@@ -14,8 +14,8 @@
 | Resource | Location / Status | Notes |
 |---|---|---|
 | **Public Papers Repository (`Monkey Musings`)** | [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings) | Pre-release manuscripts, `pre_registered_predictions_ergo_1t.json`, and `SHA256SUMS.txt` |
-| **Ergo 1.1T Cleave Atlas & Cartridges (HF)** | [`https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas`](https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas) | Live Apache-2.0 release: `expert_cleave_atlas.json`, `sink_woodbury_basis.npz`, `anchor_states_fp16.npz`, `anchor_grams.npz`, `platos_keys/`, audited JSONs, MXFP4 repacker & vLLM/SGLang audit |
-| **Additional Bridge Cartridges & Cleaved Weights** | Synchronized Hugging Face releases under `Atlas3D` | Full 10-family `platos_key_v1` pack & repacked `50%` cleaved `Ergo-1.1T` MXFP4 checkpoint staged for publication |
+| **Ergo 1.1T Cleave Atlas & Cartridges (HF)** | [`https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas`](https://huggingface.co/Atlas3D/ergo-1t-cleave-atlas) | Live Apache-2.0 release (`commit aebe0274534c`): `expert_cleave_atlas.json`, `sink_woodbury_basis.npz`, `anchor_states_fp16.npz`, `anchor_grams.npz`, `platos_keys/`, audited JSONs, MXFP4 repacker & vLLM/SGLang audit |
+| **Ergo 1.1T Cleaved 50% MXFP4 Checkpoint (HF)** | [`https://huggingface.co/Atlas3D/Ergo-1.1T-Cleaved-50pct-MXFP4`](https://huggingface.co/Atlas3D/Ergo-1.1T-Cleaved-50pct-MXFP4) | Live Amazon Ergo Open-Weights release (`commit d3095a9c2979`): `314.88 GiB` / `65` shards (`−268.12 GiB` / `541.2B` params removed, `num_experts: 256 -> 128`, `0.0` real-shard `L31` parity, drop-in vLLM/SGLang) |
 | **Atlas Website — ML Tab** | Pending final release assignment | Will mirror verified tables and Hugging Face bundle links after public audit |
 
 ---
