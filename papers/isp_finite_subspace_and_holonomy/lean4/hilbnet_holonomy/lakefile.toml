@@ -1,0 +1,6 @@
+name = "hilbnet_holonomy"
+version = "0.1.0"
+defaultTargets = ["HilbNetHolonomy"]
+
+[[lean_lib]]
+name = "HilbNetHolonomy"

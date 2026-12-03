@@ -1,0 +1,8 @@
+import HilbNetHolonomy
+
+#print axioms HilbNetHolonomy.flat_connection_iff_trivial_holonomy
+#print axioms HilbNetHolonomy.orthogonal_sheaf_dirichlet_energy_nonneg_and_harmonic_iff
+#print axioms HilbNetHolonomy.harmonic_section_fixed_by_cycle_holonomy
+#print axioms HilbNetHolonomy.orthogonal_transport_preserves_normSq
+#print axioms HilbNetHolonomy.householder_reflection_orthogonal_and_involutive
+#print axioms HilbNetHolonomy.concrete_householder_nontrivial_product
