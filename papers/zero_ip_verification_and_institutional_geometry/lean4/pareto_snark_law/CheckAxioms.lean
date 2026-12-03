@@ -1,0 +1,25 @@
+import ParetoSnarkLaw
+
+#print axioms ParetoSnarkLaw.nEff_at_one
+#print axioms ParetoSnarkLaw.nEff_rho_one
+#print axioms ParetoSnarkLaw.nEff_lt_inv_rho
+#print axioms ParetoSnarkLaw.nEff_le_inv_rho
+#print axioms ParetoSnarkLaw.nEff_marginal_closed_form
+#print axioms ParetoSnarkLaw.nEff_strict_mono
+#print axioms ParetoSnarkLaw.nEff_marginal_strict_decreasing
+#print axioms ParetoSnarkLaw.nEff_marginal_inv_quad_decay
+#print axioms ParetoSnarkLaw.coordCost_step
+#print axioms ParetoSnarkLaw.coordination_net_utility_finite_optimum
+#print axioms ParetoSnarkLaw.boundary_batch_proving_dominates_eager
+#print axioms ParetoSnarkLaw.monotonic_commit_or_keep_invariants
+#print axioms ParetoSnarkLaw.rat_bernoulli
+#print axioms ParetoSnarkLaw.sequential_counterfactual_dominates_correlated_parallel
+#print axioms ParetoSnarkLaw.dead_branch_strictly_shrinks_version_space
+#print axioms ParetoSnarkLaw.dead_branch_positive_info_ratio
+#print axioms ParetoSnarkLaw.iterated_halving_info_bits
+#print axioms ParetoSnarkLaw.dead_branch_zero_external_mutation
+#print axioms ParetoSnarkLaw.quadrant_11_strict_dominance
+#print axioms ParetoSnarkLaw.wall1_value_vs_invariant_mismatch_counterexample
+#print axioms ParetoSnarkLaw.wall2_lying_physical_oracle_counterexample
+#print axioms ParetoSnarkLaw.wall3_captured_spec_metalayer_counterexample
+#print axioms ParetoSnarkLaw.wall4_centralized_correlation_collapse_counterexample

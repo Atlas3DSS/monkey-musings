@@ -1,0 +1,6 @@
+name = "crisis_bargaining_pbe"
+version = "0.1.0"
+defaultTargets = ["CrisisBargainingPBE"]
+
+[[lean_lib]]
+name = "CrisisBargainingPBE"

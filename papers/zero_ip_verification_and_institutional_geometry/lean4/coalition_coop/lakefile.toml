@@ -1,0 +1,6 @@
+name = "coalition_coop"
+version = "0.1.0"
+defaultTargets = ["CoalitionCoop"]
+
+[[lean_lib]]
+name = "CoalitionCoop"

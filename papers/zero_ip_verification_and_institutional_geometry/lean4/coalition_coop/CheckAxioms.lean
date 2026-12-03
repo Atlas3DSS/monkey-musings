@@ -1,0 +1,25 @@
+import CoalitionCoop
+
+#print axioms CoalitionCoop.t1_nEff_lt_inv_rho
+#print axioms CoalitionCoop.t1_nEff_eq_one_at_rho_one
+#print axioms CoalitionCoop.t1_capture_ratio_exact
+#print axioms CoalitionCoop.t1_capture_threshold_iff
+#print axioms CoalitionCoop.t1_capture_threshold_exists
+#print axioms CoalitionCoop.t1_clone_dilution_strict_lt
+#print axioms CoalitionCoop.t1_clone_ceiling_strict_lt
+#print axioms CoalitionCoop.t1_concrete_six_vs_fifty_clones
+#print axioms CoalitionCoop.t1_bridge_strict_sandwich
+#print axioms CoalitionCoop.t2_spneHolds_iff_present_value
+#print axioms CoalitionCoop.t2_spne_iff_deltaStarConstG
+#print axioms CoalitionCoop.t2_zero_ip_strictly_expands_basin_constG
+#print axioms CoalitionCoop.t2_spne_iff_deltaStarSavedIp
+#print axioms CoalitionCoop.t2_zero_ip_strictly_expands_basin_savedIp
+#print axioms CoalitionCoop.t2_high_ip_cost_total_collapse
+#print axioms CoalitionCoop.t2_strict_basin_separation_witness
+#print axioms CoalitionCoop.t2_zk_receipt_lowers_threshold
+#print axioms CoalitionCoop.t3_read_only_zero_mutation
+#print axioms CoalitionCoop.t3_conformal_fpCount_le
+#print axioms CoalitionCoop.t3_conformal_fpr_bound
+#print axioms CoalitionCoop.t3_conformal_fpr_tight_general
+#print axioms CoalitionCoop.t3_conformal_fpr_tight_witness
+#print axioms CoalitionCoop.t3_byzantine_ensemble_conformal_safety
