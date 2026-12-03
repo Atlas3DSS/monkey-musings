@@ -11,7 +11,7 @@ Empirical study, five 300-DPI figures, programmatic digit-parity script, and sup
 
 ## Package Layout
 
-- [paper_isp_finite_subspace_and_holonomy.md](paper_isp_finite_subspace_and_holonomy.md) — Full technical note, result tables, honest failures/nulls, and limitations.
+- [paper_residual_norm_isolation_and_linear_bridges.md](paper_residual_norm_isolation_and_linear_bridges.md) — Full technical note, result tables, honest failures/nulls, and limitations.
 - [lean4/isp_strict_v3/](lean4/isp_strict_v3/) & [lean4/hilbnet_holonomy/](lean4/hilbnet_holonomy/) — Supporting standalone Lean `4.36.0` proof scripts for exact binary rounding, telescoping bounds, and orthogonal loop closure.
 - [figures/](figures/) — Five 300-DPI figures (`fig1`–`fig5`).
 - [verify_paper_numbers.py](verify_paper_numbers.py) — Programmatic digit-parity script checking all `288` reported metrics against sealed result JSONs.

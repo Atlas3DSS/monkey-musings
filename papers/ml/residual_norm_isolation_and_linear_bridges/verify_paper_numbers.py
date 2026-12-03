@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Automated programmatic digit-parity verifier for:
-  paper_isp_finite_subspace_and_holonomy.md
+  paper_residual_norm_isolation_and_linear_bridges.md
 
 Locates the sealed source JSONs via wildcard globs under --results-root (or explicit CLI flags)
 and verifies that every reported table cell and headline metric across Parts I, II, and III
@@ -250,7 +250,7 @@ def verify_all(paper_path: Path, results_root: Path) -> tuple[int, list[str]]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--paper", type=Path, default=Path(__file__).resolve().parent / "paper_isp_finite_subspace_and_holonomy.md")
+    ap.add_argument("--paper", type=Path, default=Path(__file__).resolve().parent / "paper_residual_norm_isolation_and_linear_bridges.md")
     ap.add_argument("--results-root", type=Path, required=True, help="Root directory containing the sealed source JSONs")
     args = ap.parse_args()
 

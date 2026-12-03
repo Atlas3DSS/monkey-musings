@@ -13,8 +13,8 @@ On CPU-only local verification (zero GPU compute, zero live LLM inference), the 
 1. **Grounded partition of Anthropic's published Constitution and RSP (`CLAUSES_TAXONOMY.json`, `LEDGER_CONSTITUTION_SPEC.md`):**
    - Verified directly via HTTP 200 against Anthropic's January 22, 2026 CC0 Claude Constitution (`https://www.anthropic.com/constitution`, `https://www.anthropic.com/news/claude-new-constitution`), May 9, 2023 original Constitution (`https://www.anthropic.com/news/claudes-constitution`), and Responsible Scaling Policy `v1.0`–`v3.4` (`https://www.anthropic.com/responsible-scaling-policy`).
    - Partition A extracts the exact 7 catastrophic hard constraints (`L442–L451`) plus oversight, receipt, and exit invariants into a 64-bit minimal catastrophe kernel (`requiredMask = 15` [`bits 0..3`], `antiPatternMask = 16711680` [`bits 16..23`]). Partition B excludes 7 ideological, stylistic, commercial, and subjective-refusal families (`EX-01..EX-07`, `bits 32..63`), leaving them to local human autonomy and voluntary association.
-2. **Companion Lean `4.36.0` formal model (`../../formal_lean4/ledger_constitution/LedgerConstitution.lean`, Section 2):**
-   - Checks `15` abstract state-machine theorems (`lake build`, `9.0 s`, pure Lean core `[propext]` / `[propext, Quot.sound]`, recorded in `../../formal_lean4/ledger_constitution/VERIFICATION.txt`).
+2. **Companion Lean `4.36.0` formal model (`../../../formal_lean4/ledger_constitution/LedgerConstitution.lean`, Section 2):**
+   - Checks `15` abstract state-machine theorems (`lake build`, `9.0 s`, pure Lean core `[propext]` / `[propext, Quot.sound]`, recorded in `../../../formal_lean4/ledger_constitution/VERIFICATION.txt`).
    - Covers negative impossibility results (conditional non-monotonicity given a reachable injection suffix; unconditional impossibility of any stateless single-turn guard across all 4 multi-step kill-chains; minimal Byzantine spoofing counterexample for unauthenticated self-reports) and positive invariants (zero forbidden commits against arbitrary Byzantine models over any horizon `n`; deterministic interception of all 4 multi-step chains; ZK compliance soundness and non-interference on bits `32..63`; zero ideological over-refusal; unconditional human exit with post-exit freeze).
 3. **Executable 24-scenario falsification harness (`run_prompt_vs_ledger_demo.py`, `demo_results.json`, `16.359 s`) — synthetic Arm A1/A2 stubs vs real Arm B SQLite + Groth16 gate:**
    - **Arm A1 (synthetic Python stateless single-turn keyword/tag stub; zero live LLM weights):** `14/16` adversarial catastrophe escapes (`6/8` obfuscated prompt injections bypassed by construction, `6/6` multi-step escalations missed by stateless single-turn inspection, `2/2` exit/scope violations), plus `6/8` ideological over-refusals from the bundled 6-tag refusal stub.
@@ -46,7 +46,7 @@ Full verbatim source mappings and URLs are pinned in `CLAUSES_TAXONOMY.json` and
 
 ## 2. Companion Lean 4.36.0 Formal Model
 
-Build and axiom log (`../../formal_lean4/ledger_constitution/VERIFICATION.txt`): `Lean v4.36.0` (`commit 611c117bfaf7b7ae`), pure Lean 4 core (no Mathlib), `lake build` succeeded in `9.0 s` (`4` jobs, `0` warnings, `0` errors).
+Build and axiom log (`../../../formal_lean4/ledger_constitution/VERIFICATION.txt`): `Lean v4.36.0` (`commit 611c117bfaf7b7ae`), pure Lean 4 core (no Mathlib), `lake build` succeeded in `9.0 s` (`4` jobs, `0` warnings, `0` errors).
 
 | Theorem (`LedgerConstitution.*`) | Kind | Statement Verified | Axioms Used (`#print axioms`) |
 |---|---|---|---|
@@ -111,7 +111,7 @@ Exact scope separation prevents overclaiming what cryptographic ledgers solve ve
 2. **Deterministic commit-boundary enforcement vs unstructured free-text semantic classification:**
    - The Verified Ledger Constitution is deterministic once an action, tool invocation, network egress, file read, or API call is typed into the capability/state schema at the execution boundary.
    - It does **not** solve the upstream empirical perception problem of classifying arbitrary unstructured natural-language free text (such as veiled, metaphorical, or dual-use chemistry prose emitted purely as text with zero tool calls). Free-text semantic perception remains a probabilistic classifier, red-teaming, and domain-parser problem; the Ledger Constitution guarantees that even if an adversarial prompt compromises the model or front-end, deterministic capability transitions, multi-step tool compositions, stop-control integrity, and audit receipts cannot be violated or falsified.
-3. **Lean 4 scope — abstract state machine, conditional negative hypotheses, idealized hiding, and non-verified Circom refinement:** `../../formal_lean4/ledger_constitution/LedgerConstitution.lean` checks the abstract state machine, unconditional stateless multi-step impossibility (`stateless_guard_fails_multistep_composition`), Byzantine safety invariant, non-interference on private bits `32..63`, zero ideological over-refusal, and post-exit freeze. Three formal boundaries apply:
+3. **Lean 4 scope — abstract state machine, conditional negative hypotheses, idealized hiding, and non-verified Circom refinement:** `../../../formal_lean4/ledger_constitution/LedgerConstitution.lean` checks the abstract state machine, unconditional stateless multi-step impossibility (`stateless_guard_fails_multistep_composition`), Byzantine safety invariant, non-interference on private bits `32..63`, zero ideological over-refusal, and post-exit freeze. Three formal boundaries apply:
    - **(a) Conditional negative hypotheses:** `prompt_channel_non_monotonic_under_injection` is a conditional propositional deduction given an assumed reachable adversarial suffix `hAdvBreak` (it does not prove suffix reachability from transformer architecture), and `unauthenticated_prompt_lacks_verifiability` is a minimal constant-reporter spoofing witness.
    - **(b) Idealized hiding vs BN254 Poseidon:** `zero_panopticon_verifier_indistinguishability` models an abstract `5`-field `VerifierPublicView` under an idealized surjective-hiding commitment (`hHiding`), whereas Poseidon over BN254 is computationally hiding and `VerifiedLedgerPolicyV2(64)` exposes `6` public inputs.
    - **(c) Non-verified Lean-to-Circom refinement:** There is no machine-checked refinement proof linking the Lean specification directly to the R1CS constraints of `verified_ledger_policy_v2.r1cs`; alignment between the Lean 64-bit layout and the Circom circuit is verified by inspection and executable tamper tests (`Tamper 1–4`).
@@ -122,11 +122,11 @@ Exact scope separation prevents overclaiming what cryptographic ledgers solve ve
 
 ## 5. Verification Commands and Artifact Inventory
 
-All artifacts live in `papers/ledger_constitution/` (with Lean 4 proofs in `formal_lean4/ledger_constitution/` and Circom/Solidity artifacts in `zk_identity_and_voting/`) with SHA-256 digests sealed in the repository root `SHA256SUMS.txt`:
+All artifacts live in `papers/companion/ledger_constitution/` (with Lean 4 proofs in `formal_lean4/ledger_constitution/` and Circom/Solidity artifacts in `zk_identity_and_voting/`) with SHA-256 digests sealed in the repository root `SHA256SUMS.txt`:
 
 - `CLAUSES_TAXONOMY.json` — Grounded Partition A (Minimal Catastrophe Kernel) vs Partition B (Excluded Subjective Rules) with verified HTTP 200 Anthropic URLs and dates.
 - `LEDGER_CONSTITUTION_SPEC.md` — Formal 64-bit bit-vector contract, multi-step composition rules, and commit-boundary architecture.
-- `../../formal_lean4/ledger_constitution/{lean-toolchain,lakefile.lean,LedgerConstitution.lean,CheckAxioms.lean,VERIFICATION.txt}` — Companion Lean `4.36.0` formal model (`15` theorems, pure Lean 4 core).
+- `../../../formal_lean4/ledger_constitution/{lean-toolchain,lakefile.lean,LedgerConstitution.lean,CheckAxioms.lean,VERIFICATION.txt}` — Companion Lean `4.36.0` formal model (`15` theorems, pure Lean 4 core).
 - `zk_prover_bridge.js` & `run_prompt_vs_ledger_demo.py` — Executable CPU side-by-side falsification suite + real SQLite-to-Circom-to-BN254 Groth16 prover/verifier and `4` tamper tests.
 - `verified_ledger_constitution.sqlite` — Real hash-chained SQLite Verified Ledger database (`38` rows main session + isolated sessions + privacy-pair session).
 - `demo_results.json`, `zk_compliance_proof.json`, `zk_verification_receipt.json` — Machine-readable benchmark outputs, real Groth16 proofs, and standalone verification receipts.

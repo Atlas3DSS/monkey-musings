@@ -40,9 +40,9 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | **Layer 1A: Hash-Chained Branch Rollup** | Merkle KV root + SHA-256 chain + CRC32C page check | **No** (local host integrity and compactness only) | `4.18–5.27 µs` verify; `0.591 µs` replay reject *(3-receipt test)* | Context bloat, silent parent mutation, cross-root replay, 1-bit parked KV corruption | [`formal_lean4/monkeysnarks_rollup/`](../formal_lean4/monkeysnarks_rollup/) | [`atlas-ingine/docs/evidence/05_monkeysnarks/`](https://github.com/Atlas3DSS/atlas-ingine/tree/main/docs/evidence/05_monkeysnarks) |
 | **Layer 1B: Blind-Eye Evaluation & Monotonic Rollback** | Frozen checkpoint `t*` + isolated slices + `killedProofIds` tombstone + `<= B`-token escalation | **No** (state noninterference and monotonic commit-or-keep) | Host state-machine transition + deterministic checker | Sibling contamination, stale proof resurrection, retry regression, unbounded retries | [`formal_lean4/verified_ledger_zk/`](../formal_lean4/verified_ledger_zk/) (`BlindEyes.lean`, `SnarkKill.lean`) | [`formal_lean4/verified_ledger_zk/VerifiedLedgerZK/SnarkKill.lean`](../formal_lean4/verified_ledger_zk/VerifiedLedgerZK/SnarkKill.lean) |
-| **Layer 2: External Groth16 Audit Bridge** | BN254 Groth16 over Circom `2.1.6` R1CS (`VerifiedLedgerPolicyV2(64)`) + Solidity `0.8.24` | **Yes** (hides raw ledger rows, prompts, traces, and `bits 32..63`) | Constant-size Groth16 proof (`zk_compliance_proof.json`) | Third-party compliance checks without exposing proprietary inputs or local rules | [`formal_lean4/ledger_constitution/`](../formal_lean4/ledger_constitution/) | [`papers/ledger_constitution/`](../papers/ledger_constitution/), [`zk_identity_and_voting/v2/`](../zk_identity_and_voting/v2/) |
+| **Layer 2: External Groth16 Audit Bridge** | BN254 Groth16 over Circom `2.1.6` R1CS (`VerifiedLedgerPolicyV2(64)`) + Solidity `0.8.24` | **Yes** (hides raw ledger rows, prompts, traces, and `bits 32..63`) | Constant-size Groth16 proof (`zk_compliance_proof.json`) | Third-party compliance checks without exposing proprietary inputs or local rules | [`formal_lean4/ledger_constitution/`](../formal_lean4/ledger_constitution/) | [`papers/companion/ledger_constitution/`](../papers/companion/ledger_constitution/), [`zk_identity_and_voting/v2/`](../zk_identity_and_voting/v2/) |
 
-*Terminology note:* The runtime branch isolation protocol here is separate from the offline C++20 adversarial parameter sweeps in `papers/effective_governance/` (`thucydides_trap_10b/`, `human_ecology_floor_10b/`, `deep_time_singleton_vs_fractal_10b/`), which are stress-test simulations rather than runtime branch verifiers.
+*Terminology note:* The runtime branch isolation protocol here is separate from the offline C++20 adversarial parameter sweeps in `papers/companion/effective_governance/` (`thucydides_trap_10b/`, `human_ecology_floor_10b/`, `deep_time_singleton_vs_fractal_10b/`), which are stress-test simulations rather than runtime branch verifiers.
 
 ---
 
@@ -77,7 +77,7 @@ Source: [`BlindEyes.lean`](../formal_lean4/verified_ledger_zk/VerifiedLedgerZK/B
 
 ## 4. SQLite Ledger to External Groth16 Bridge
 
-Source: [`papers/ledger_constitution/zk_prover_bridge.js`](../papers/ledger_constitution/zk_prover_bridge.js), [`LEDGER_CONSTITUTION_SPEC.md`](../papers/ledger_constitution/LEDGER_CONSTITUTION_SPEC.md), [`zk_identity_and_voting/v2/`](../zk_identity_and_voting/v2/).
+Source: [`papers/companion/ledger_constitution/zk_prover_bridge.js`](../papers/companion/ledger_constitution/zk_prover_bridge.js), [`LEDGER_CONSTITUTION_SPEC.md`](../papers/companion/ledger_constitution/LEDGER_CONSTITUTION_SPEC.md), [`zk_identity_and_voting/v2/`](../zk_identity_and_voting/v2/).
 
 1. **Append-only local ledger:** Each committed event appends a hash-chained row to SQLite (e.g., `verified_ledger_constitution.sqlite`, `38` rows) binding the action digest, Merkle roots, and invariant flags.
 2. **Deterministic 64-bit witness extraction:** `zk_prover_bridge.js` reads the SQLite file read-only and maps ledger state into three disjoint bit ranges:

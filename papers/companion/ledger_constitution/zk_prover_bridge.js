@@ -6,7 +6,7 @@
  * Author: Atlas 3D | License: Apache-2.0
  *
  * Uses the compiled VerifiedLedgerPolicyV2(64) circuit, proving key, and verification key
- * under VERIFIED_LEDGER_ETH_ROOT (default: ../../zk_identity_and_voting)/v2/build/
+ * under VERIFIED_LEDGER_ETH_ROOT (default: ../../../zk_identity_and_voting)/v2/build/
  * (snarkjs 0.7.6 + circomlibjs 0.1.7 Poseidon). ZERO mocks.
  *
  * Modes (argv[2]):
@@ -19,7 +19,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const ETH_ROOT = process.env.VERIFIED_LEDGER_ETH_ROOT || path.resolve(__dirname, "../../zk_identity_and_voting");
+const ETH_ROOT = process.env.VERIFIED_LEDGER_ETH_ROOT || path.resolve(__dirname, "../../../zk_identity_and_voting");
 const PORTABLE_BUILD_PREFIX = "zk_identity_and_voting/v2/build";
 const V2_BUILD = path.join(ETH_ROOT, "v2/build");
 const WASM_PATH = path.join(V2_BUILD, "verified_ledger_policy_v2_js/verified_ledger_policy_v2.wasm");
