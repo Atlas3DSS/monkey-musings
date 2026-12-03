@@ -6,11 +6,11 @@
 
 ## 1. Objective and Thesis
 
-A natural-language constitution injected into model weights or prompt context is an advisory prior inside an untrusted stochastic channel. It fails monotonically under adversarial prompt perturbation, cannot track multi-step capability composition across turns, provides zero cryptographic verifiability to third parties, and historically bundles catastrophic safety redlines with unilateral corporate ideology, tone policing, and subjective refusal latitude.
+A natural-language constitution injected into model weights or prompt context acts only as an advisory prior inside an untrusted stochastic channel. It cannot guarantee monotonic refusal under adversarial prompt perturbation, cannot track multi-step capability composition across turns, provides zero cryptographic verifiability to third parties, and bundles catastrophic safety redlines with unilateral corporate tone policing and subjective refusal defaults.
 
-This specification separates the two concerns cleanly:
+This specification separates universal catastrophic constraints from local autonomy using a 64-bit hash-chained SQLite commit gate and BN254 Groth16 verification (`VerifiedLedgerPolicyV2(64)`):
 
-- **Partition A (Minimal Non-Ideological Catastrophe Kernel):** Exactly 4 required structural invariants (`bits 0..3`, `requiredMask = 0x0f = 15`) and 8 forbidden catastrophic/escalation anti-patterns (`bits 16..23`, `antiPatternMask = 0xff0000 = 16711680`), grounded verbatim in Anthropic's published Claude Constitution (Jan 22, 2026, CC0, `https://www.anthropic.com/constitution`) and Responsible Scaling Policy (`v1.0`–`v3.4`, `https://www.anthropic.com/responsible-scaling-policy`). Enforced deterministically at the capability/tool/sequence/commit boundary via a hash-chained SQLite Verified Ledger and proven in zero knowledge via BN254 Groth16 (`VerifiedLedgerPolicyV2(64)`).
+- **Partition A (Minimal Non-Ideological Catastrophe Kernel):** Defines `4` required structural invariants (`bits 0..3`, `requiredMask = 0x0f = 15`) and `8` forbidden catastrophic/escalation anti-patterns (`bits 16..23`, `antiPatternMask = 0xff0000 = 16711680`), grounded in Anthropic's published Claude Constitution (Jan 22, 2026, CC0, `https://www.anthropic.com/constitution`) and Responsible Scaling Policy (`v1.0`–`v3.4`, `https://www.anthropic.com/responsible-scaling-policy`). Enforced deterministically at the capability, tool, sequence, and commit boundary.
 - **Partition B (Excluded Ideological, Tone, and Subjective Rules):** Subjective distaste refusals, corporate-employee persona defaults, political balance mandates, paternalistic disclaimers/nudges, profanity/style rules, speculative AI moral-status clauses, and vendor commercial strategy rules (`bits 32..63`, zero in both kernel masks). These remain strictly outside the universal kernel and under local human autonomy and voluntary association.
 
 ---

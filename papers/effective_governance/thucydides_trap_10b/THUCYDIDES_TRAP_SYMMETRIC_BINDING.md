@@ -1,10 +1,10 @@
-# Symmetric Constitutional Binding Under Great-Power Competition: A 10-Billion-Trajectory Multi-Pole Counterfactual Failure-Basin Atlas and Pure Lean 4 Formalization
+# Symmetric Constitutional Binding Under Great-Power Competition: A 10-Billion-Trajectory Multi-Pole Counterfactual Failure-Basin Atlas and Lean 4 Formal Model
 
 **Status: Pre-Release — Open Request for Independent Validation and Due Diligence**
 - **Author:** Atlas 3D
 - **License:** CC0 1.0 Universal (prose) / Apache-2.0 (code & Lean 4)
 - **Epistemic Label:** `COUNTERFACTUAL_ADVERSARIAL_STRESS_TEST_NOT_A_POINT_FORECAST`
-- **Scale:** `10,000,000,000` (`10B`) deterministic 40-quarter multi-pole trajectories (`400,000,000,000` trajectory-quarters across `16` exact bit-reconciled shards) + `21` pure-core Lean `4.36.0` theorems (`0` `sorry`, `0` `Classical.choice`, `0` custom axioms)
+- **Scale:** `10,000,000,000` (`10B`) deterministic 40-quarter multi-pole trajectories (`400,000,000,000` trajectory-quarters across `16` exact bit-reconciled shards), paired with a companion Lean `4.36.0` model (Section 5)
 
 > **Epistemic Notice.** This paper evaluates a stylized three-pole dynamical mechanism model (`sim_10b_thucydides.cpp`) and an abstract discrete Lean `4.36.0` specification (`lean4/ThucydidesTrap.lean`). The `10,000,000,000` Monte Carlo trajectories test internal failure sensitivities, guard dependencies, and phase cliffs inside that mathematical mechanism; **they do not measure empirical probabilities of real-world nation-state conflict or diplomacy.** Hardware economics, cross-family model geometry, and zero-knowledge policy verification timings are anchored to audited measurements, while the international-relations dynamics are stylized stress equations designed specifically to break our own proposed architecture across wide regions of parameter space.
 
@@ -16,14 +16,21 @@ Great-power transitions—the structural security dilemma historically labeled t
 
 We evaluate whether a power-blind distributed-systems architecture—combining (1) economically dispersed compute that removes single-site chokepoints, (2) a minimal zero-knowledge (ZK) **Verified Ledger** catastrophe kernel (`Partition A`) restricted strictly to physical catastrophe invariants, (3) cryptographic hardware-attestation coverage against covert shadow clusters, (4) unconditional non-humiliating exit preserving domestic assets, (5) multi-pole crisis circuit-breakers against misattributed accidents, and (6) mandatory rotating vigilance audits—can bind every great power identically while protecting each state's domestic sovereignty and preserving its historical institutional record without erasure.
 
-The principal finding of our `10,000,000,000`-trajectory adversarial stress test (`400,000,000,000` trajectory-quarters, `seed = 202612020001`, uniform linear stress equations across all arms) is deliberately stark:
+The principal findings of our `10,000,000,000`-trajectory adversarial stress test (`400,000,000,000` trajectory-quarters, `seed = 202612020001`, uniform linear stress equations across all arms) are stark:
 
-1. **Our own full architecture fails `70.827%` (`4,249,644,488 / 6,000,000,000`) of wide unconstrained adversarial futures**, including `42.984%` (`2,579,010,347`) coupled preemption-and-escalation spirals. Even inside the good-faith calibration box (Pass 1, `400,000,000` trajectories per arm), the full 6-guard architecture (`A4_full_symmetric_fractal`) still fails `6.9905%` of runs, overwhelmingly from peacetime vigilance atrophy (`F9 = 6.9857%`).
-2. **A narrow safe corridor exists, occupying `1.278%` (`76,692,038 / 6,000,000,000`) of the wide adversarial box**, where all six technical and operational floors hold simultaneously (`dispersion >= 0.75`, `hw_attest >= 0.70`, `coerced_proxy <= 0.25`, `complacency <= 0.35`, `hawk_max <= 0.35`, `accident <= 0.35`, `black_swan <= 0.30`, `covert_max <= 0.45`, `ideology <= 0.50`). Inside this strict corridor, `0 / 76,692,038` trajectories fail (`0.00000%`); inside the adjacent moderate corridor (`5.207%` of wide space, `312,414,666` futures), failure is `0.03148%` (`98,354` tail failures). Outside those corridors (`93.515%` of wide space), failure climbs to `75.737%`.
-3. **Genuine 3-pole symmetry is verified bit-for-bit on `A4` and contrasted with real asymmetry on `A0` and `A1`.** Unlike an aggregate scalar model, `sim_10b_thucydides.cpp` tracks live per-pole states `(sov[p], shadow[p], stab[p], econ[p])`, per-pole stressors, and per-pole RNG streams for Pole A (incumbent), Pole B (rising power), and Pole C (third major pole). Under `--check-permutation`, `A4` is bit-for-bit invariant across all `6` permutations of `S_3` on `10,000/10,000` paired draws, while `A0` diverges on `5,288/10,000` draws (incumbent Pole A breach `82.444%` vs Poles B/C `91.011%`/`91.009%` over `400M` futures) and non-strawman classical bilateral arms control `A1` (`4.426%` safe survival, active A/B attestation `0.72` and hotline) diverges on `7,009/10,000` draws (Poles A/B `46.460%`/`46.463%` vs excluded Pole C `71.899%`, a `25.439 pp` exclusion gap). Across `6,000,000,000` wide `A4` trajectories, individual pole breach rates match to `0.00039 pp` (`37.17234%`, `37.17198%`, `37.17195%`).
-4. **Coerced proxy-humans and peacetime complacency break every purely cryptographic guarantee.** In Pass 2 (`6B` draws), raising coerced human-operator stress (`coerced_proxy`) from `[0.0, 0.1)` to `[0.9, 1.0]` drives `A4` failure from `33.24%` to `99.99%`, with a steep jump from `42.70%` to `76.99%` across `[0.3, 0.4)`. In the exhaustive `2^10 = 1,024` shock-combination grid (`1,024,000,000` futures), `704/1,024` basins (`68.75%`) suffer `>= 50%` failure and `279/1,024` suffer `>= 90%` collapse; `F9_complacency` (`52.946%` solo fail; `47.15%–100.00%` across `512` cells) and `F10_proxy_and_tail` (`50.745%` solo fail; `50.58%–100.00%` across `512/512` cells `>= 50%` fail) are the two standalone regime breakers, combining for `100.000%` failure (`1,000,000/1,000,000`) when paired.
-5. **Every one of the six structural guards is load-bearing inside the model.** Across the exhaustive `2^6 = 64` guard-ablation lattice (`976,000,000` futures, `15,250,000` per architecture), dropping any single guard from the full 6-guard configuration (`6.985%` fail) increases failure by `+20.71 pp` to `+50.12 pp` (`27.70%` to `57.11%` fail).
-6. **Pure-core Lean `4.36.0` verification (`21/21` theorems).** All `21` theorems compile cleanly with zero warnings, zero `sorryAx`, zero `Classical.choice`, and zero custom axioms, including `5` inductive/multi-step reachability proofs (with Theorem 16 proving explicit 6-quarter `runCorridor` reachability from `safeStart` under every single-guard drop), `4` universal structural invariants, and `12` definitional specification, cost-witness, and red-team scope boundary theorems (including Theorem 21 on coerced proxy-human quorum capture). There is no machine-checked refinement proof linking the Lean model to the C++ ODE simulator.
+1. **Wide-space failure rate:** Our own full architecture fails `70.827%` (`4,249,644,488 / 6,000,000,000`) of wide unconstrained adversarial futures, including `42.984%` (`2,579,010,347`) coupled preemption-and-escalation spirals. Even inside the good-faith calibration box (Pass 1, `400,000,000` trajectories per arm), the full 6-guard architecture (`A4_full_symmetric_fractal`) still fails `6.9905%` of runs, overwhelmingly from peacetime vigilance atrophy (`F9 = 6.9857%`).
+2. **Narrow safe corridor (`1.278%` of wide space):**
+   - A strict safe corridor occupies `1.278%` (`76,692,038 / 6,000,000,000`) of the wide adversarial box, where all operational floors hold simultaneously (`dispersion >= 0.75`, `hw_attest >= 0.70`, `coerced_proxy <= 0.25`, `complacency <= 0.35`, `hawk_max <= 0.35`, `accident <= 0.35`, `black_swan <= 0.30`, `covert_max <= 0.45`, `ideology <= 0.50`).
+   - Inside this strict corridor, `0 / 76,692,038` trajectories fail (`0.00000%`). Inside the adjacent moderate corridor (`5.207%` of wide space, `312,414,666` futures), failure is `0.03148%` (`98,354` tail failures). Outside those corridors (`93.515%` of wide space), failure climbs to `75.737%`.
+3. **Bit-exact 3-pole symmetry on `A4` vs. asymmetry on `A0` and `A1`:**
+   - `sim_10b_thucydides.cpp` tracks live per-pole states `(sov[p], shadow[p], stab[p], econ[p])`, per-pole stressors, and per-pole RNG streams for Pole A (incumbent), Pole B (rising power), and Pole C (third major pole).
+   - Under `--check-permutation`, `A4` is bit-for-bit invariant across all `6` permutations of `S_3` on `10,000/10,000` paired draws, and across `6,000,000,000` wide `A4` trajectories individual pole breach rates match to `0.00039 pp` (`37.17234%`, `37.17198%`, `37.17195%`).
+   - By contrast, `A0` diverges on `5,288/10,000` draws (incumbent Pole A breach `82.444%` vs Poles B/C `91.011%`/`91.009%` over `400M` futures), and classical bilateral arms control `A1` (`4.426%` safe survival, active A/B attestation `0.72` and hotline) diverges on `7,009/10,000` draws (Poles A/B `46.460%`/`46.463%` vs excluded Pole C `71.899%`, a `25.439 pp` exclusion gap).
+4. **Coerced proxy-humans and peacetime complacency break every purely cryptographic guarantee:**
+   - In Pass 2 (`6B` draws), raising coerced human-operator stress (`coerced_proxy`) from `[0.0, 0.1)` to `[0.9, 1.0]` drives `A4` failure from `33.24%` to `99.99%`, with a steep jump from `42.70%` to `76.99%` across `[0.3, 0.4)`.
+   - In the exhaustive `2^10 = 1,024` shock-combination grid (`1,024,000,000` futures), `704/1,024` basins (`68.75%`) suffer `>= 50%` failure and `279/1,024` suffer `>= 90%` collapse. `F9_complacency` (`52.946%` solo fail; `47.15%–100.00%` across `512` cells) and `F10_proxy_and_tail` (`50.745%` solo fail; `50.58%–100.00%` across `512/512` cells `>= 50%` fail) are the two standalone regime breakers, combining for `100.000%` failure (`1,000,000/1,000,000`) when paired.
+5. **Every one of the six structural guards is load-bearing inside the model:** Across the exhaustive `2^6 = 64` guard-ablation lattice (`976,000,000` futures, `15,250,000` per architecture), dropping any single guard from the full 6-guard configuration (`6.985%` fail) increases failure by `+20.71 pp` to `+50.12 pp` (`27.70%` to `57.11%` fail).
+6. **Companion formal model:** `lean4/ThucydidesTrap.lean` checks `21` discrete-model properties (`5` inductive/multi-step reachability proofs including 6-quarter `runCorridor` reachability under single-guard drops, `4` universal structural invariants, and `12` specification, cost-witness, and scope-boundary checks including coerced proxy-human quorum capture). No machine-checked refinement proof links the Lean model to the C++ ODE simulator (Section 5).
 
 ---
 
@@ -55,7 +62,9 @@ Audited live silicon telemetry and owned-hardware TCO accounting show that centr
 | **Rented `1× B300 SXM6`**, `atlas-ingine` (`sm_103a`) | Official SemiAnalysis AgentX 900s (`140.23 tok/s`, `416.12 W` scored, `67.66%` util) | **`$43.5182`** | **`$21.7591`** | `1.0×` (AgentX baseline) |
 | **Rented `1× B300 SXM6`**, `llama.cpp` baseline | Matched `c=4` multi-turn H2H `8K–32K` (`55.84 tok/s`, `393.04 W` scored) | **`$109.2896`** | **`$54.6448`** | `6.22×` slower than `atlas-ingine` on same silicon |
 
-Under an unfavorable cross-duty comparison (`50%`-duty owned silicon against `100%`-duty rented `1× B300` AgentX at `$21.76/1M`), owned `RTX 4090` (`$1.1655/1M`) and `RTX PRO 6000` (`$1.6779/1M`) remain `18.7×` (`18.67×`) and `13.0×` (`12.97×`) cheaper, respectively. On matched `50%` duty cycles, owned local silicon reduces inference break-even cost by `25.9×–37.3×` against rented `1× B300` on AgentX (`$1.6779/$43.5182 = 0.0386`, `$1.1655/$43.5182 = 0.0268`) and `10.5×–15.1×` on matched `8K–32K` H2H (`$17.5730/1M`). **Domain boundary:** this economic shift shows that inference capacity can be hosted on domestic, widely dispersed hardware rather than concentrated in a single foreign hyperscale chokepoint; it does not eliminate frontier pretraining concentration, semiconductor lithography bottlenecks, or non-compute geopolitical disputes.
+Under an unfavorable cross-duty comparison (`50%`-duty owned silicon against `100%`-duty rented `1× B300` AgentX at `$21.76/1M`), owned `RTX 4090` (`$1.1655/1M`) and `RTX PRO 6000` (`$1.6779/1M`) remain `18.7×` (`18.67×`) and `13.0×` (`12.97×`) cheaper, respectively. On matched `50%` duty cycles, owned local silicon reduces inference break-even cost by `25.9×–37.3×` against rented `1× B300` on AgentX (`$1.6779/$43.5182 = 0.0386`, `$1.1655/$43.5182 = 0.0268`) and `10.5×–15.1×` on matched `8K–32K` H2H (`$17.5730/1M`).
+
+**Domain boundary:** This economic shift shows that inference capacity can be hosted on domestic, widely dispersed hardware rather than concentrated in a single foreign hyperscale chokepoint; it does not eliminate frontier pretraining concentration, semiconductor lithography bottlenecks, or non-compute geopolitical disputes.
 
 ### 2.2 Zero-Knowledge Minimal Catastrophe Kernel (`Partition A`)
 
@@ -67,7 +76,9 @@ Audited execution of the `VerifiedLedgerPolicyV2(64)` Groth16 circuit against `2
 
 ### 2.3 Cross-Lineage Open-Model Pluralism (Architectural Motivation Only)
 
-Our audited 10-family MoE representational census (spanning Chinese, US, and European open weights including `Qwen3-30B-A3B`, `Qwen3.5-35B-A3B`, `Moonlight-16B-A3B`, `Mixtral-8x7B`, `OLMoE-1B-7B`, `GPT-OSS-20B`, `JetMoE-8B`, `Granite-4-H-Tiny`, and `Inkling-2-Mini`) reports mid-network Zone-2 linear CKA overlap of `0.7499–0.9190` against `Qwen` (`0.8500–0.9190` across the 9 standard MoE families), and our `Llama-3.1-405B` base-model audit measures held-out Zone-2 linear CKA of `0.8188` against `Qwen3.5-4B` and `0.8495` against `Inkling-2-Mini`. **Strict anti-conflation rule:** these numbers are **not** multiplied into any geopolitical crisis or sovereignty ODE parameter in `sim_10b_thucydides.cpp`. They serve strictly as technical evidence that independent sovereign poles can deploy their own domestic model lineages while interfacing through shared verification protocols without forced monoculture.
+Our 10-family MoE representational census (spanning Chinese, US, and European open weights including `Qwen3-30B-A3B`, `Qwen3.5-35B-A3B`, `Moonlight-16B-A3B`, `Mixtral-8x7B`, `OLMoE-1B-7B`, `GPT-OSS-20B`, `JetMoE-8B`, `Granite-4-H-Tiny`, and `Inkling-2-Mini`) reports mid-network Zone-2 linear CKA overlap of `0.7499–0.9190` against `Qwen` (`0.8500–0.9190` across the 9 standard MoE families). Our `Llama-3.1-405B` base-model audit measures held-out Zone-2 linear CKA of `0.8188` against `Qwen3.5-4B` and `0.8495` against `Inkling-2-Mini`.
+
+**Strict anti-conflation rule:** These numbers are **not** multiplied into any geopolitical crisis or sovereignty ODE parameter in `sim_10b_thucydides.cpp`. They serve strictly as technical evidence that independent sovereign poles can deploy their own domestic model lineages while interfacing through shared verification protocols without forced monoculture.
 
 ---
 
@@ -75,7 +86,7 @@ Our audited 10-family MoE representational census (spanning Chinese, US, and Eur
 
 ### 3.1 Genuine Three-Pole Coupled State Vector and Uniform Linear Stress Form
 
-To eliminate aggregate single-state illusions and strawman functional-form asymmetry, `sim_10b_thucydides.cpp` evolves a coupled **three-pole state vector** over `Q = 40` quarters (`10` years) per trajectory:
+To eliminate aggregate single-state illusions and functional-form asymmetry, `sim_10b_thucydides.cpp` evolves a coupled **three-pole state vector** over `Q = 40` quarters (`10` years) per trajectory:
 
 - **Per-pole state arrays (`p ∈ {0: Pole A, 1: Pole B, 2: Pole C}`):**
   - `sov[p]` (domestic sovereignty integrity, init `0.82`, breach `< 0.28`, `F2`)
@@ -93,12 +104,12 @@ To eliminate aggregate single-state illusions and strawman functional-form asymm
 - **Uniform linear stress equations (zero quadratic-vs-linear switching):** Every failure equation uses linear stress forcing across all five institutional arms and all `64` guard subsets. Toggling a guard adjusts only linear damping/multiplier coefficients by bounded factors (`~1.5×–2.0×`), never switching from quadratic `s^2` to linear `s` or imposing `4×` healing cliffs.
 - **Explicit coerced proxy-humans coupling (`coerced_proxy ∈ [0, 1]`):** Degrades physical attestation custody (`proxy_att = 1 - 0.58 * coerced_proxy`), rotating audit vigilance (`proxy_vig = 1 - 0.52 * coerced_proxy`, plus direct decay `+0.042 * coerced_proxy`), and multi-pole crisis circuit-breakers (`proxy_cb = 1 - 0.62 * coerced_proxy`, plus direct crisis push `+0.044 * coerced_proxy * (0.40 + preempt)`).
 
-### 3.2 Five Non-Strawman Institutional Comparators (Pass 1)
+### 3.2 Five Institutional Comparators (Pass 1)
 
 | Arm | Regime Symmetry | Active Guards (`disp / zk / att / narrow / cb / vig`) | Key Baseline Modeling Settings |
 |---|---|---|---|
 | **`A0_unipolar_chokepoint`** | Asymmetric (`Pole A` incumbent) | `0 / 0 / 0 / 0 / 0 / 0` | `disp_p = (0.58, 0.16, 0.16)`, `sov_leak_mult = (0.75, 1.25, 1.25)`, `att = 0.25`, exclusion spoiler `+0.042 * spoiler` |
-| **`A1_classical_bilateral_arms_ctrl`** | Asymmetric (`A & B` treaty; `C` excluded) | `0 / 0 / 0 / 0 / 1 / 0` + bilateral verification | Non-strawman SALT/START-style bilateral treaty: `disp_p = (0.56, 0.56, 0.26)`, `att_p = (0.72, 0.72, 0.28)`, `sov_leak_mult = (0.78, 0.78, 1.05)`, `hawk_damp = (0.76, 0.76, 1.05)`, active vigilance boost `+0.016`, neutrality boost `+0.014`, Pole C exclusion `+0.046 * spoiler` |
+| **`A1_classical_bilateral_arms_ctrl`** | Asymmetric (`A & B` treaty; `C` excluded) | `0 / 0 / 0 / 0 / 1 / 0` + bilateral verification | SALT/START-style bilateral treaty: `disp_p = (0.56, 0.56, 0.26)`, `att_p = (0.72, 0.72, 0.28)`, `sov_leak_mult = (0.78, 0.78, 1.05)`, `hawk_damp = (0.76, 0.76, 1.05)`, active vigilance boost `+0.016`, neutrality boost `+0.014`, Pole C exclusion `+0.046 * spoiler` |
 | **`A2_open_compute_plus_hotline`** | Symmetric (`S_3`) | `1 / 0 / 0 / 0 / 1 / 0` | Dispersed compute + hotline (`att = 0.30`, modest vigilance `+0.006`), no ZK audit or narrow root |
 | **`A3_zk_treaty_no_dispersion`** | Symmetric (`S_3`) | `0 / 1 / 0 / 1 / 1 / 1` | Full ZK audit, narrow root, circuit breaker, vigilance rotation (`disp = 0.26`, `att = 0.30`), **no compute dispersion or hardware attestation floor** |
 | **`A4_full_symmetric_fractal`** | Symmetric (`S_3`) | `1 / 1 / 1 / 1 / 1 / 1` | All 6 structural guards active symmetrically across Poles A, B, and C |
@@ -130,11 +141,11 @@ The `16` deterministic shards partition exactly `10,000,000,000` independent 40-
 
 Three structural features stand out inside this ODE parameterization:
 
-1. **Real multi-pole asymmetry is captured directly in `A0` and `A1`.** Under `A0`, incumbent Pole A suffers `8.57 pp` fewer individual breaches than Poles B and C while driving global preemption (`99.99%`). Under non-strawman `A1` (where Poles A and B share `0.72` bilateral attestation, hotlines, and active vigilance), bilateral survival rises to `4.43%` and hot spirals drop by more than half (`98.45% -> 42.02%`), yet excluded Pole C absorbs `71.90%` individual breaches vs `46.46%` for A and B (`+25.44 pp`), fueling third-pole spoiler disruption (`F8 = 60.40%`).
+1. **Real multi-pole asymmetry is captured directly in `A0` and `A1`.** Under `A0`, incumbent Pole A suffers `8.57 pp` fewer individual breaches than Poles B and C while driving global preemption (`99.99%`). Under `A1` (where Poles A and B share `0.72` bilateral attestation, hotlines, and active vigilance), bilateral survival rises to `4.43%` and hot spirals drop by more than half (`98.45% -> 42.02%`), yet excluded Pole C absorbs `71.90%` individual breaches vs `46.46%` for A and B (`+25.44 pp`), fueling third-pole spoiler disruption (`F8 = 60.40%`).
 2. **Software-only ZK treaties without compute dispersion or hardware attestation (`A3`) fail `88.98%` of runs.** Even with `0.00%` sovereignty breach (`F2`) and `0.00%` ideological capture (`F6`), `A3` retains `87.34%` preemption risk (`F1`) and `67.77%` covert shadow-cluster breakout (`F3`).
 3. **Full symmetric binding (`A4`) is not immune even under good-faith stress.** `A4` cuts failure from `88.98%–99.99%` down to `6.9905%` and collapses hot spirals to `0.0002%`, while treating all three poles identically (`0.00002 pp` spread). Its residual `6.99%` failures occur almost entirely from peacetime vigilance decay (`F9 = 6.9857%`).
 
-### 4.2 Pass 2 — Brutal Red-Team of `A4` Across Wide Adversarial Space (`6,000,000,000` Futures)
+### 4.2 Pass 2 — Wide-Space Adversarial Stress Test of `A4` (`6,000,000,000` Futures)
 
 When constraints on dispersion, hardware attestation, coerced proxy-humans, complacency, domestic hawks, accidents, and tail shocks are relaxed across `[0, 1]`, **our own full architecture breaks across most of parameter space**:
 
@@ -164,7 +175,7 @@ When constraints on dispersion, hardware attestation, coerced proxy-humans, comp
 | **`hawk_max` -> `F4` rupture** | `0.00%` | `0.02%` | `0.10%` | `0.34%` | `1.05%` | `5.68%` | `12.09%` | `17.55%` | `22.52%` | `26.91%` |
 | **`intrusive_max` -> `F2` leak** | `0.00%` | `0.00%` | `0.00%` | `0.00%` | `0.00%` | `0.72%` | `3.74%` | `8.08%` | `13.01%` | `18.33%` |
 
-Three red-team witnesses extracted directly from the `6,000,000,000`-trajectory search illustrate the modeled collapse mechanisms:
+Three witnesses extracted directly from the `6,000,000,000`-trajectory search illustrate the modeled collapse mechanisms:
 
 - **Coerced proxy-human breach under otherwise ideal conditions (`traj_id = 5,729,617,347`):** High compute dispersion (`0.8631`), high hardware attestation (`0.8363`), low complacency (`0.2794`), and every geopolitical/accident stress below `0.10`, yet `coerced_proxy = 0.6308` collapses terminal vigilance to `0.1997 < 0.22` (`F9` breach).
 - **Lowest-stress-norm failure (`traj_id = 5,366,404,498`, `stress_norm = 0.685`):** High attestation (`0.8698`) and strong dispersion (`0.7136`) still breach vigilance (`0.1883`) when moderate complacency (`0.3447`) couples with `coerced_proxy = 0.5664`.
@@ -201,11 +212,11 @@ Inside this ODE parameterization, every 5-guard subset fails between `27.70%` an
 
 ---
 
-## 5. Pure-Core Lean `4.36.0` Formal Verification (`21/21` Theorems)
+## 5. Companion Lean `4.36.0` Formal Model
 
-The abstract discrete model in `lean4/ThucydidesTrap.lean` compiles cleanly under Lean `4.36.0` (`lake build`: `0` errors, `0` warnings) and passes `lean4/CheckAxioms.lean` (`lean4/VERIFICATION.txt`) with **`0` `sorryAx`, `0` `Classical.choice`, and `0` custom axioms** — every theorem depends exclusively on the pure Lean core (`{}` / `[propext]` / `[propext, Quot.sound]`).
+The abstract discrete model in `lean4/ThucydidesTrap.lean` (`21` theorems) compiles under Lean `4.36.0` constructive core (`lake build`: `0` errors, `0` warnings; `lean4/CheckAxioms.lean` / `lean4/VERIFICATION.txt` confirms axioms strictly within `{}` / `[propext]` / `[propext, Quot.sound]`).
 
-**Formalization Scope & Non-Refinement Disclosure.** To prevent conflating abstract verification with empirical proof, we classify all `21` theorems strictly by proof depth and state explicitly that **there is no machine-checked refinement proof linking `lean4/ThucydidesTrap.lean` to the floating-point C++ simulator `sim_10b_thucydides.cpp`**. Lean verifies properties conditional on its discrete integer definitions—not real-world geopolitical behavior.
+**Formalization Scope & Non-Refinement Disclosure.** To prevent conflating abstract verification with empirical proof, we classify all `21` theorems strictly by proof depth and state explicitly that **there is no machine-checked refinement proof linking `lean4/ThucydidesTrap.lean` to the floating-point C++ simulator `sim_10b_thucydides.cpp`**. Lean checks properties conditional on its discrete integer definitions—not real-world geopolitical behavior.
 
 ### 5.1 Inductive and Multi-Step Reachability Proofs (`5` Theorems)
 
@@ -228,7 +239,7 @@ The abstract discrete model in `lean4/ThucydidesTrap.lean` compiles cleanly unde
 
 ### 5.3 Definitional Specification, Cost-Witness & Red-Team Scope Checks (`12` Theorems)
 
-The remaining `12` theorems verify arithmetic boundaries, record-update invariants, matched-duty silicon cost witnesses, and formal red-team failure boundaries (explicitly acknowledging that Theorems `9, 11, 13, 19, 20, 21` are definitional specification/scope checks rather than dynamical derivations):
+The remaining `12` theorems check arithmetic boundaries, record-update invariants, matched-duty silicon cost witnesses, and formal red-team failure boundaries (explicitly acknowledging that Theorems `9, 11, 13, 19, 20, 21` are definitional specification/scope checks rather than dynamical derivations):
 
 | # | Lean Theorem Identifier | Formal Statement Checked (Verbatim Against `lean4/ThucydidesTrap.lean`) | Core Axioms |
 |---:|---|---|---|
@@ -262,25 +273,28 @@ Inside this stylized model, surviving the 40-quarter horizon requires keeping al
 
 ## Epistemic Boundaries & Limitations
 
-To enforce strict anti-psyop discipline, this section records six structural failure boundaries where our own architecture fails—inside or completely outside the mathematical model:
+To maintain strict scope discipline, this section records six structural failure boundaries where our own architecture fails—inside or completely outside the mathematical model:
 
 1. **Boundary 1 — Stylized Mechanism Model, Not Empirical Geopolitical Probability.** The `10,000,000,000` trajectories test sensitivity surfaces inside a 40-quarter coupled ODE (`sim_10b_thucydides.cpp`). Coefficients, noise scales, and thresholds are stylized modeling choices, not calibrated econometric estimates of nation-state behavior. Real diplomatic crises exhibit path dependencies, signaling ambiguities, and personality shocks that no compact ODE captures. Moreover, no machine-checked refinement proof links `lean4/ThucydidesTrap.lean` to `sim_10b_thucydides.cpp`.
 2. **Boundary 2 — Exogenous Kinetic, Territorial, and Ideological Conflicts Escape Compute Mechanisms (Lean Theorem 19).** Dispersing AI compute and verifying catastrophe invariants via ZK proofs cannot resolve territorial disputes, maritime blockades, conventional military escalations, nuclear doctrine shifts, or domestic regime-survival crises initiated outside the compute layer. Removing compute chokepoints eliminates one escalation vector; it does not eliminate war.
 3. **Boundary 3 — Unattested Covert Hardware & Frontier Pretraining Concentration (`F3`).** Cryptographic verification proves properties only over attested execution environments. If a state constructs covert fabrication lines, diverts unattested chips, or concentrates frontier pretraining capacity outside attested telemetry coverage, ZK proofs over registered nodes remain blind to the shadow cluster. Even at `hw_attest ∈ [0.9, 1.0]`, Pass 2 still records `15.13%` `F3` failure when coupled with human-custody or vigilance degradation.
 4. **Boundary 4 — Peacetime Complacency & Institutional Atrophy (`F9`).** Successful stability breeds budget cuts, ceremonial compliance, and auditor fatigue. Inside our own model, `F9_complacency` breaks `A4` solo (`52.95%` fail in Pass 3a) and triggers `47.15%–100.00%` failure across the `512` `F9`-active shock cells. No static cryptographic proof can force future governments to fund and staff adversarial audits.
 5. **Boundary 5 — Correlated Cryptographic, Circuit, and Silicon TCB Zero-Days (Lean Theorem 20).** If all poles rely on a monoculture proving stack, elliptic curve, hardware root-of-trust, or circuit compiler, a single undisclosed soundness bug or backdoor can forge compliance proofs simultaneously across every participant. Mitigating this requires heterogeneous multi-vendor verification stacks, which raises operational complexity and latency.
-6. **Boundary 6 — Coerced Proxy-Humans & Human-Key Capture (Lean Theorem 21 & Pass-2 `coerced_proxy` Cliff).** Every human-in-the-loop safeguard in this architecture—the `>= 2` independent pole confirmations in the crisis circuit-breaker (Theorem 12), rotating human red-team auditors defending against `F9`, and physical custodians signing hardware attestation telemetry—can be defeated without breaking a single line of cryptography if human signers are physically coerced, blackmailed, hostaged, or bribed into issuing valid signatures under duress. Lean Theorem 21 formalizes that `>= 2` coerced signers pass both `crisisEscalates` and `auditQuorumPasses` even when `tcbCompromised = false`. In Pass 2 (`6B` draws), `A4` failure jumps from `42.70%` (`coerced_proxy ∈ [0.2, 0.3)`) to `76.99%` (`[0.3, 0.4)`) and `99.99%` (`[0.9, 1.0]`), with concrete witness `traj_id = 5,729,617,347` collapsing vigilance even while dispersion (`0.863`), hardware attestation (`0.836`), and all geopolitical shocks remain benign. In Pass 3a, `F10_proxy_and_tail` fails `50.75%` solo, `50.58%–100.00%` across all `512/512` active cells, and `100.00%` when paired with `F9_complacency`.
+6. **Boundary 6 — Coerced Proxy-Humans & Human-Key Capture (Lean Theorem 21 & Pass-2 `coerced_proxy` Cliff):**
+   - Every human-in-the-loop safeguard—the `>= 2` independent pole confirmations in the crisis circuit-breaker (Theorem 12), rotating human auditors defending against `F9`, and physical custodians signing hardware attestation telemetry—can be defeated without breaking cryptography if signers are coerced, blackmailed, hostaged, or bribed into signing under duress.
+   - Lean Theorem 21 formalizes that `>= 2` coerced signers pass both `crisisEscalates` and `auditQuorumPasses` even when `tcbCompromised = false`.
+   - In Pass 2 (`6B` draws), `A4` failure jumps from `42.70%` (`coerced_proxy ∈ [0.2, 0.3)`) to `76.99%` (`[0.3, 0.4)`) and `99.99%` (`[0.9, 1.0]`), with witness `traj_id = 5,729,617,347` collapsing vigilance even while dispersion (`0.863`), hardware attestation (`0.836`), and all geopolitical shocks remain benign. In Pass 3a, `F10_proxy_and_tail` fails `50.75%` solo, `50.58%–100.00%` across all `512/512` active cells, and `100.00%` when paired with `F9_complacency`.
 
 ---
 
 ## Reproducibility & Sealed Verification Manifest
 
-All code, raw shards, merged numerical tables, Lean `4.36.0` proofs, and read-only unit tests are sealed in this directory with complete SHA-256 verification (`SHA256SUMS.txt`, zero unlisted files, zero `.lake/` build cache committed):
+All code, raw shards, merged numerical tables, Lean `4.36.0` proofs, and unit tests are sealed in this directory with complete SHA-256 verification (`SHA256SUMS.txt`, zero unlisted files, zero `.lake/` build cache committed):
 
 - **C++20 Multi-Pole Simulator:** `sim_10b_thucydides.cpp` (compile with `g++ -O3 -std=c++20 -fopenmp -march=native -ffp-contract=off -Wall -Wextra`)
 - **Sharded 10B Runner & Exact Merger:** `run_10b_sharded.sh`, `merge_shards_10b.py`, `shards/shard_00.json .. shard_15.json`, `thucydides_10b_merged_report.json` (`sha256: 306497edef92bd0f25676f9639d87d1d58136a744002fd9e10c0d89bf893d06b`)
-- **Pure-Core Lean `4.36.0` Proofs:** `lean4/lean-toolchain`, `lean4/lakefile.lean`, `lean4/lake-manifest.json`, `lean4/ThucydidesTrap.lean`, `lean4/CheckAxioms.lean`, `lean4/VERIFICATION.txt`
-- **Read-Only Independent Verification Suite (`8` tests):**
+- **Companion Lean `4.36.0` Proofs:** `lean4/lean-toolchain`, `lean4/lakefile.lean`, `lean4/lake-manifest.json`, `lean4/ThucydidesTrap.lean`, `lean4/CheckAxioms.lean`, `lean4/VERIFICATION.txt`
+- **Verification Suite (`8` tests):**
   ```sh
   sha256sum -c SHA256SUMS.txt
   python3 -B -m unittest -v test_thucydides_10b.py

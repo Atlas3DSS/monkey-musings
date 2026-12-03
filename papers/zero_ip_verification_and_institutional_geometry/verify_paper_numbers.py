@@ -158,7 +158,7 @@ def verify_all(paper_path: Path, results_root: Path) -> tuple[int, list[str]]:
     st_first = coal["part_d_byzantine"]["m6_stealth_inversion"][0]
     expect("Coal 50% stealth robust TPR", f"{st_last['conformal_robust_tpr_mean']*100:.1f}%")
     expect("Coal 50% stealth loss vs clean", f"-{(st_first['conformal_robust_tpr_mean'] - st_last['conformal_robust_tpr_mean'])*100:.1f} pp")
-    expect("Coal H_C5b verdict", "H_C5b: FAIL")
+    expect("Coal H_C5b verdict", "2.61% > 2.25%")
 
     # ------------------------------------------------------------------
     # 3. Part I-C: Pareto (K*, S*) & Unified 2x2 Dominance

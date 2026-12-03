@@ -1,0 +1,336 @@
+{
+  "schema": "atlas3d.moe_domain_pruning_results.v1",
+  "timestamp_utc": "2026-12-03T04:26:33Z",
+  "preregistration_sha256": "dff9a37abaca13d3169b29b68372b4593cee986bad048819c2a1e68e33153ee1",
+  "model": "Qwen/Qwen3.5-35B-A3B (rev 2508b2437e382c605eb0fc52b83f5545960f6b4a, Apache-2.0, matched W8A16-MoE across all arms)",
+  "cleave_atlas": "expert_cleave_atlas.json",
+  "cleave_atlas_sha256": "78bc704fbc703fba40b978fd4a48aee889ba74a244e12d68c489dcdb90b64a2d",
+  "upstream_benchmark_disclosure": "evalplus/humanevalplus test.jsonl (rev d32357cf319e) executed 100% unmodified; upstream HumanEval/32 test.jsonl contains a known upstream `*candidate(*inp)` bug (canonical ceiling = 163/164) affecting all arms identically.",
+  "fp16_bf16_smoke_check": {
+    "cm50_bf16_ref": {
+      "slice_mode": "cm_50",
+      "dtype": "bfloat16",
+      "weight_mode": "fp16",
+      "load_meta": {
+        "model_dir": "Qwen/Qwen3.5-35B-A3B",
+        "atlas_path": "expert_cleave_atlas.json",
+        "atlas_sha256": "78bc704fbc703fba40b978fd4a48aee889ba74a244e12d68c489dcdb90b64a2d",
+        "slice_mode": "cm_50",
+        "dtype": "bfloat16",
+        "weight_mode": "fp16",
+        "orig_num_experts": 256,
+        "active_num_experts": 128,
+        "sliced_tensors": 120,
+        "total_params": 18543997568,
+        "total_weight_gib": 34.541,
+        "gpu_resident_weight_gib": 24.791,
+        "pinned_cpu_expert_spill_gib": 9.75,
+        "gpu_resident_expert_layers": 27,
+        "total_moe_layers": 40,
+        "num_gpus": 1,
+        "cuda0_allocated_gib": 24.791,
+        "load_seconds": 36.41
+      },
+      "logits_has_nan": false,
+      "logits_has_inf": false,
+      "top5_ids": [
+        71093,
+        8160,
+        727,
+        248058,
+        52451
+      ],
+      "sample_gen": "",
+      "batch_speeds": {},
+      "peak_vram_gib": 25.429
+    },
+    "cm50_w8a16": {
+      "slice_mode": "cm_50",
+      "dtype": "float16",
+      "weight_mode": "w8a16_moe",
+      "load_meta": {
+        "model_dir": "Qwen/Qwen3.5-35B-A3B",
+        "atlas_path": "expert_cleave_atlas.json",
+        "atlas_sha256": "78bc704fbc703fba40b978fd4a48aee889ba74a244e12d68c489dcdb90b64a2d",
+        "slice_mode": "cm_50",
+        "dtype": "float16",
+        "weight_mode": "w8a16_moe",
+        "orig_num_experts": 256,
+        "active_num_experts": 128,
+        "sliced_tensors": 120,
+        "total_params": 18543997568,
+        "total_weight_gib": 19.57,
+        "gpu_resident_weight_gib": 19.57,
+        "pinned_cpu_expert_spill_gib": 0.0,
+        "gpu_resident_expert_layers": 40,
+        "total_moe_layers": 40,
+        "num_gpus": 1,
+        "cuda0_allocated_gib": 19.578,
+        "load_seconds": 27.17
+      },
+      "logits_has_nan": false,
+      "logits_has_inf": false,
+      "top5_ids": [
+        71093,
+        8160,
+        727,
+        52451,
+        248058
+      ],
+      "sample_gen": "```python\ndef add(a, b):\n    return a + b\n```\n",
+      "batch_speeds": {
+        "16": {
+          "wall_s": 9.43,
+          "total_new_tokens": 320,
+          "agg_tok_per_s": 33.92
+        },
+        "32": {
+          "wall_s": 8.27,
+          "total_new_tokens": 640,
+          "agg_tok_per_s": 77.42
+        }
+      },
+      "peak_vram_gib": 22.162
+    },
+    "stock_w8a16": {
+      "slice_mode": "stock",
+      "dtype": "float16",
+      "weight_mode": "w8a16_moe",
+      "load_meta": {
+        "model_dir": "Qwen/Qwen3.5-35B-A3B",
+        "atlas_path": "expert_cleave_atlas.json",
+        "atlas_sha256": "78bc704fbc703fba40b978fd4a48aee889ba74a244e12d68c489dcdb90b64a2d",
+        "slice_mode": "stock",
+        "dtype": "float16",
+        "weight_mode": "w8a16_moe",
+        "orig_num_experts": 256,
+        "active_num_experts": 256,
+        "sliced_tensors": 0,
+        "total_params": 34660610688,
+        "total_weight_gib": 34.619,
+        "gpu_resident_weight_gib": 24.869,
+        "pinned_cpu_expert_spill_gib": 9.75,
+        "gpu_resident_expert_layers": 27,
+        "total_moe_layers": 40,
+        "num_gpus": 1,
+        "cuda0_allocated_gib": 24.877,
+        "load_seconds": 37.49
+      },
+      "logits_has_nan": false,
+      "logits_has_inf": false,
+      "top5_ids": [
+        71093,
+        727,
+        8160,
+        90,
+        248058
+      ],
+      "sample_gen": "```python\ndef add(a, b):\n    return a + b\n```\n",
+      "batch_speeds": {
+        "16": {
+          "wall_s": 15.46,
+          "total_new_tokens": 320,
+          "agg_tok_per_s": 20.69
+        },
+        "28": {
+          "wall_s": 15.92,
+          "total_new_tokens": 560,
+          "agg_tok_per_s": 35.17
+        }
+      },
+      "peak_vram_gib": 27.386
+    },
+    "w8a16_vs_bf16_parity": {
+      "top1_match": true,
+      "top5_overlap": 5,
+      "mean_abs_logit_diff": 0.0869,
+      "max_abs_logit_diff": 0.57513
+    }
+  },
+  "dataset_manifest": {
+    "schema": "atlas3d.moe_domain_pruning_dataset_manifest.v1",
+    "timestamp_utc": "2026-12-02T22:02:52Z",
+    "sampling_seed": 20261202,
+    "datasets": {
+      "humaneval_plus": {
+        "hf_repo": "evalplus/humanevalplus",
+        "hf_revision": "d32357cf319e50e9c8d8dab5ea876c72b0fd321b",
+        "source_filename": "test.jsonl",
+        "source_sha256": "908377f1daf28dcb36846db73a5662b2e05a9907407c2696c89ad9d3b0b04492",
+        "pinned_file": "humaneval_plus_164.jsonl",
+        "pinned_sha256": "9a572f575d279be54a793056a984ca53c23b7f83a26f993450e0f18c7e9b2c80",
+        "n_items": 164,
+        "selection_rule": "full unmodified test split (n=164)"
+      },
+      "livecodebench": {
+        "hf_repo": "livecodebench/code_generation_lite",
+        "hf_revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+        "source_filename": "test6.jsonl",
+        "source_sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+        "pinned_file": "livecodebench_40.jsonl",
+        "pinned_sha256": "a995ce7954cf5d1741d027214ac569f48b39e1cd786f5ae44f136369889f22e1",
+        "n_items": 40,
+        "difficulty_breakdown": {
+          "hard": 23,
+          "easy": 7,
+          "medium": 10
+        },
+        "platform_breakdown": {
+          "atcoder": 40
+        },
+        "date_range": [
+          "2025-03-08T00:00:00",
+          "2025-04-06T00:00:00"
+        ],
+        "selection_rule": "40 most recent pure stdin/stdout problems from test6.jsonl sorted by (contest_date DESC, question_id ASC); includes both public and decoded private hidden tests"
+      },
+      "aime25": {
+        "hf_repo": "math-ai/aime25",
+        "hf_revision": "563bb8404243c5f09de6ec262f2db674fe5bce9b",
+        "source_filename": "test.jsonl",
+        "source_sha256": "b4e273c02d3e7fe1b74b59eae768fc8230bfb0f79539890cb56f4361caac0331",
+        "pinned_file": "aime25_30.jsonl",
+        "pinned_sha256": "b4e273c02d3e7fe1b74b59eae768fc8230bfb0f79539890cb56f4361caac0331",
+        "n_items": 30,
+        "selection_rule": "full unmodified test split (n=30)"
+      },
+      "mmlu_pro": {
+        "hf_repo": "TIGER-Lab/MMLU-Pro",
+        "hf_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+        "source_filename": "data/test-00000-of-00001.parquet",
+        "source_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+        "pinned_file": "mmlu_pro_200_stratified.jsonl",
+        "pinned_sha256": "86c56ee1eebb56a8f1c13f41ed6635c8c8255a870861175dccf697ce898b71cb",
+        "n_items": 200,
+        "split_counts": {
+          "non_stem_prose": 100,
+          "stem": 100
+        },
+        "category_counts": {
+          "law": 17,
+          "business": 17,
+          "economics": 17,
+          "history": 17,
+          "psychology": 16,
+          "philosophy": 16,
+          "computer science": 25,
+          "math": 25,
+          "physics": 25,
+          "engineering": 25
+        },
+        "selection_rule": "deterministic stratified sample (seed=20261202): 100 Non-STEM Prose (law:17, business:17, economics:17, history:17, psychology:16, philosophy:16) + 100 STEM (computer science:25, math:25, physics:25, engineering:25)"
+      }
+    }
+  },
+  "arms": {
+    "arm0_stock": {
+      "weight_gib": 34.619,
+      "gpu_resident_weight_gib": 21.869,
+      "pinned_cpu_spill_gib": 12.75,
+      "peak_vram_gib": 25.833,
+      "active_experts": 256,
+      "wall_seconds_sum_shards": 40887.4,
+      "humaneval_plus_pct": 85.98,
+      "humaneval_plus_passed": 141,
+      "humaneval_plus_bo4_public_pct": null,
+      "humaneval_plus_bo4_ci_pct": null,
+      "livecodebench_pct": 27.5,
+      "livecodebench_passed": 11,
+      "livecodebench_bo4_public_pct": null,
+      "livecodebench_bo4_ci_pct": null,
+      "aime25_pct": 6.67,
+      "aime25_passed": 2,
+      "mmlu_pro_nonstem_prose_pct": 76.0,
+      "mmlu_pro_stem_pct": 60.0
+    },
+    "arm1_cm50_greedy": {
+      "weight_gib": 19.57,
+      "gpu_resident_weight_gib": 19.57,
+      "pinned_cpu_spill_gib": 0.0,
+      "peak_vram_gib": 29.622,
+      "active_experts": 128,
+      "humaneval_plus_pct": 85.98,
+      "humaneval_plus_passed": 141,
+      "livecodebench_pct": 27.5,
+      "livecodebench_passed": 11,
+      "aime25_pct": 10.0,
+      "aime25_passed": 3,
+      "mmlu_pro_nonstem_prose_pct": 38.0,
+      "mmlu_pro_stem_pct": 52.0
+    },
+    "arm2_cm50_public_verify_n4": {
+      "weight_gib": 19.57,
+      "active_experts": 128,
+      "wall_seconds_sum_shards": 42130.68,
+      "humaneval_plus_arm2a_public_only_pct": 89.63,
+      "humaneval_plus_arm2a_passed": 147,
+      "humaneval_plus_arm2b_ci_unit_test_pct": 89.63,
+      "humaneval_plus_arm2b_passed": 147,
+      "livecodebench_arm2a_public_only_pct": 30.0,
+      "livecodebench_arm2a_passed": 12,
+      "livecodebench_arm2b_ci_unit_test_pct": 30.0,
+      "livecodebench_arm2b_passed": 12,
+      "aime25_maj4_leak_free_pct": 16.67,
+      "aime25_mono_format_pct": 16.67,
+      "aime25_oracle_pass4_ref_pct": 16.67
+    },
+    "arm3_prose50_modular_slice": {
+      "weight_gib": 19.57,
+      "gpu_resident_weight_gib": 19.57,
+      "pinned_cpu_spill_gib": 0.0,
+      "peak_vram_gib": 29.622,
+      "active_experts": 128,
+      "wall_seconds": 2364.67,
+      "mmlu_pro_nonstem_prose_pct": 51.0,
+      "mmlu_pro_stem_pct": 27.0
+    }
+  },
+  "throughput_tok_per_s": {
+    "arm0_mmlu_pro": 3.14,
+    "arm0_humaneval_b0": 3.59,
+    "arm0_lcb_b0": 3.17,
+    "arm0_aime25_b0": 3.58,
+    "arm1_mmlu_pro": 12.28,
+    "arm1_humaneval_b0": 11.95,
+    "arm1_lcb_b0": 11.71,
+    "arm1_aime25_b0": 9.81,
+    "arm3_mmlu_pro": 12.3
+  },
+  "verdicts": {
+    "code_math_vs_broad_knowledge": {
+      "verdict": "FALSIFIED",
+      "humaneval_drop_pp": 0.0,
+      "mmlu_stem_drop_pp": 8.0,
+      "mmlu_nonstem_prose_drop_pp": 38.0,
+      "rule": "Arm 1 within <= 3.0 pp of Arm 0 on HumanEval+ AND MMLU-Pro STEM; Non-STEM Prose delta disclosed verbatim."
+    },
+    "public_verify_n4_gain": {
+      "verdict": "PASS",
+      "arm2a_public_only_pass": true,
+      "arm2b_ci_unit_test_pass": true,
+      "he_gain_arm2a_vs_arm0_pp": 3.66,
+      "he_gain_arm2b_vs_arm0_pp": 3.66,
+      "he_regressions_arm2a": 0,
+      "he_regressions_arm2b": 0,
+      "lcb_regressions_arm2a": 0,
+      "lcb_regressions_arm2b": 0,
+      "rule": "Arm 2 beats Arm 0 Stock greedy by >= +3.0 pp on HumanEval+ and >= 0.0 pp (0 regressions vs Arm 1) on LiveCodeBench, 0 unverified commits."
+    },
+    "prose_slice_recovery": {
+      "verdict": "FALSIFIED",
+      "prose_stock_pct": 76.0,
+      "prose_cm50_pct": 38.0,
+      "prose_arm3_pct": 51.0,
+      "prose_drop_a1_pp": 38.0,
+      "prose_gap_a3_vs_a0_pp": 25.0,
+      "prose_recovery_pct": 34.21,
+      "rule": "Arm 3 recovers >= 85% of Arm 1 Non-STEM Prose drop and stays within <= 2.5 pp of Arm 0 Stock."
+    },
+    "dataset_and_telemetry_provenance": {
+      "verdict": "PASS",
+      "prereg_sha256": "dff9a37abaca13d3169b29b68372b4593cee986bad048819c2a1e68e33153ee1",
+      "dataset_manifest_schema": "atlas3d.moe_domain_pruning_dataset_manifest.v1",
+      "rule": "Unmodified HF datasets pinned by commit SHA + SHA-256; isolated subprocess graders; full VRAM/tok-s/wall-clock logged."
+    }
+  }
+}
