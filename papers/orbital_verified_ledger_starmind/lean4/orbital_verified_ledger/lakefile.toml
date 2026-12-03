@@ -1,0 +1,6 @@
+name = "orbital_verified_ledger"
+version = "0.1.0"
+defaultTargets = ["OrbitalVerifiedLedger"]
+
+[[lean_lib]]
+name = "OrbitalVerifiedLedger"

@@ -1,0 +1,58 @@
+import OrbitalVerifiedLedger
+
+/-! Axiom verification across ALL public theorems and top-level definitions of
+    `OrbitalVerifiedLedger`. Every declaration must depend strictly on subsets of
+    `{propext, Classical.choice, Quot.sound}` (zero custom axioms, zero reflection axioms). -/
+
+-- All 23 public theorems
+#print axioms OrbitalVerifiedLedger.rat_bernoulli_sub
+#print axioms OrbitalVerifiedLedger.rat_bernoulli_upper
+#print axioms OrbitalVerifiedLedger.t_sm1_vec3_lagrange_cauchy_schwarz
+#print axioms OrbitalVerifiedLedger.t_sm1_reverse_triangle_3d
+#print axioms OrbitalVerifiedLedger.t_sm1_blackout_invariant_lease_safety
+#print axioms OrbitalVerifiedLedger.t_sm1_total_permanent_blackout_corollary
+#print axioms OrbitalVerifiedLedger.t_sm1_monotonic_margin_slack
+#print axioms OrbitalVerifiedLedger.t_sm2_hash_chain_collision_extractor
+#print axioms OrbitalVerifiedLedger.t_sm2_crh_exact_tamper_evidence
+#print axioms OrbitalVerifiedLedger.t_sm2_seu_and_stale_epoch_lease_immunity
+#print axioms OrbitalVerifiedLedger.t_sm2_constructive_broken_hash_forgery
+#print axioms OrbitalVerifiedLedger.t_sm3_rho1_correlated_hallucination_zero_collisions
+#print axioms OrbitalVerifiedLedger.t_sm3_explicit_safety_liveness_tradeoff
+#print axioms OrbitalVerifiedLedger.t_sm3_unguarded_rho1_guarantees_collision
+#print axioms OrbitalVerifiedLedger.t_sm4_isl_bandwidth_compression_iff
+#print axioms OrbitalVerifiedLedger.t_sm4_radiator_watt_equivalence
+#print axioms OrbitalVerifiedLedger.t_sm4_thermal_breakeven_vs_tmr_iff
+#print axioms OrbitalVerifiedLedger.t_sm4_thermal_breakeven_vs_dense_iff
+#print axioms OrbitalVerifiedLedger.t_sm4_two_sided_seu_window_and_witness
+#print axioms OrbitalVerifiedLedger.t_sm4_reopen_compression_and_saturation_iff
+#print axioms OrbitalVerifiedLedger.t_sm5_ideal_crh_instance
+#print axioms OrbitalVerifiedLedger.t_sm5_wall2_concrete_collision_witness
+#print axioms OrbitalVerifiedLedger.t_sm5_wall2_sharp_threshold_general
+
+-- All top-level definitions
+#print axioms OrbitalVerifiedLedger.ratPow
+#print axioms OrbitalVerifiedLedger.vadd
+#print axioms OrbitalVerifiedLedger.vsub
+#print axioms OrbitalVerifiedLedger.dot3
+#print axioms OrbitalVerifiedLedger.normSq3
+#print axioms OrbitalVerifiedLedger.distSq3
+#print axioms OrbitalVerifiedLedger.leaseReference
+#print axioms OrbitalVerifiedLedger.leaseModeRef
+#print axioms OrbitalVerifiedLedger.DisjointLeaseSet
+#print axioms OrbitalVerifiedLedger.CollisionResistant2
+#print axioms OrbitalVerifiedLedger.chainTip
+#print axioms OrbitalVerifiedLedger.domainSeparatedTip
+#print axioms OrbitalVerifiedLedger.applyOrbitalReceipt
+#print axioms OrbitalVerifiedLedger.brokenHashStep
+#print axioms OrbitalVerifiedLedger.brokenHashFin
+#print axioms OrbitalVerifiedLedger.proposalClearsPeers
+#print axioms OrbitalVerifiedLedger.gatedReference
+#print axioms OrbitalVerifiedLedger.bwAllToAll
+#print axioms OrbitalVerifiedLedger.bwLedger
+#print axioms OrbitalVerifiedLedger.vtDense
+#print axioms OrbitalVerifiedLedger.vtTMR
+#print axioms OrbitalVerifiedLedger.vtSnarkKill
+#print axioms OrbitalVerifiedLedger.vtPerRadiatorM2
+#print axioms OrbitalVerifiedLedger.effectiveIslBytes
+#print axioms OrbitalVerifiedLedger.pReopenCeiling
+#print axioms OrbitalVerifiedLedger.pReopenSatWall
