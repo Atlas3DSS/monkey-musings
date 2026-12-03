@@ -4,6 +4,22 @@
 
 ---
 
+## Plain-English Overview: Proving Compliance Without Giving Away the Blueprint
+
+Rival nations, competing AI laboratories, and political institutions face a dilemma identified by Fearon (1995) and Spaniel (2019): checking treaty or safety compliance usually demands intrusive inspection, leaking proprietary secrets or strategic weaknesses (`c_ip`). When leakage hurts more than cooperation pays, honest actors refuse inspection and bargaining collapses.
+
+Zero-IP boundary verification separates compliance from secrecy. Instantiated for production on hash-based proofs (`STARKs`) and stateless hash signatures (`NIST FIPS 205 SLH-DSA`)—relying strictly on collision-resistant hashing rather than elliptic curves or lattices—an actor proves a safety rule holds without revealing weights or blueprints (`c_ip = 0`). Across `62` standalone Lean `4.36.0` theorems (`0` external dependencies, `0` custom axioms), zero-IP proofs restore peaceful separation (cutting breakdown from `1` to `1 - p`, `-40 pp` at stylized `p = 0.40`) and open a `100%` SPNE cooperation basin where raw weight sharing collapses to `0%`.
+
+Verification also hits an echo-chamber ceiling: adding voters, cantons, or AI monitors fails to add independence when they move in lockstep, capping effective voices at `1 / rho`. Three chronologically blind multi-century tests verify this geometry alongside every failure:
+
+- **Swissvotes (`719` referenda, `1848–2026`):** On unseen `2011–2024` votes, `26` cantons compress to `1.17` effective voices (`rho = 0.849`), predicting blind variance within `0.816×–0.982×` where naive independence errs `14.66×–16.82×` (`14/14` double-majority collisions follow an Urban–Rural sign law), while pre-vote forecasting stays weak (`AUROC = 0.614`).
+- **U.S. Congress (`22.78M` votes, `1789–2026`):** On unseen Congresses `114–119`, Ladha's law fits within-party variance to `0.78%` median error, the `119th` Senate compresses from `101` seats to `1.47` effective voices (`rho = 0.870`), and `N_eff` beats seat margins by `+15.5%` standardized MAE—while failing monotonicity (`VV1c`) in the 1980s Senate realignment and losing on `failed_vote_rate` (`+15.4%` worse MAE).
+- **V-Dem v16 (`202` countries, `1789–2025`):** Regimes need both public eyes (`x`) and enforceable brakes (`y`). Opaque vetoes (`61.5%` collapse) and powerless scrutiny (`44.4%`) fail fastest; only their interaction `x * y` (`-1.941`) protects Top-Right democracies (`16.7%` cross-section) and beats a matched-era 1D baseline (`+0.1075` AUROC). Yet `Q11` backsliding jumped `17×` to `10.4%`, failing `H_VD1` and leaving panel `H_VD2` null (`+0.0380`).
+
+Even free zero-IP proofs hit four proved Hard Walls: irreconcilable values (`W1`), lying sensors or covert sites (`W2`), shifting power (`49.3%` preventive-war grid) or force (`W3`), and correlated monoculture (`W4`), plus conformal variance (`H_C5b` failed at `2.61% > 2.25%`, requiring `n >= 1,000–2,000` samples), `H_B5` looped-bridge falsification, `10×` salience collapse (`10.0%`), and `-31.3 pp` Byzantine stealth loss. AI verification tools must stay human-owned: unowned agents externalize harm (`W1`), lack attachable liability (`W2–W3`), and clone correlated Sybils (`W4`).
+
+---
+
 ## Executive Summary & Master Scorecard
 
 Verification regimes in international security, frontier AI safety coalitions, and constitutional governance face a common structural barrier identified by Fearon (1995) and Spaniel (2019): intrusive inspection reveals proprietary capability or strategic vulnerability (`c_ip`), causing compliant actors to reject verification and collapsing bargaining into pooling breakdown. Simultaneously, institutional defenses built from `K` nominal monitors or voters saturate along the Ladha (1992) correlation ceiling `N_eff(K, rho) = K / (1 + (K - 1) * rho) <= 1 / rho`, while unverified single-actor vetoes trigger Heckler's-Veto liveness collapse.

@@ -4,6 +4,23 @@
 
 ---
 
+## Plain-English Overview: Air-Traffic Control in a 128-Byte Receipt
+
+*(Boundary — `ORBITAL_SIMULATION_NOT_FLIGHT_QUALIFIED_HARDWARE`: swarm, radiation, and laser results below come from CPU simulations anchored to public orbital catalogs and terrestrial GPU benchmarks, paired with `23` standalone Lean `4.36.0` theorems—not flight-qualified hardware.)*
+
+Low-Earth orbit (`500–1,002 km`) breaks terrestrial swarm rules. Satellites lose ground-gateway contact `94.78%–96.57%` of the time, wait `15 s` to re-aim cross-seam lasers, cross South Atlantic Anomaly proton storms, and reject heat through a finite radiator (`175 kW / 160 m²`). Broadcasting trajectories all-to-all (`O(N^2)` consensus) saturates links and braking, drains propellant, and collides in `100%` of calm and stressed runs.
+
+Air-traffic control in a `128`-byte `SHA-256` receipt eliminates all-to-all chatter. Each craft requests a pre-verified, non-overlapping space-time corridor lease backed by a safe-hold slot. Under `70%` radio blackout (`10 s` delay) or `64` planners hallucinating identically ($\rho = 1.0$), every craft finishes its cleared corridor or holds safely. Across `360` nominal-actuator 3D orbital episodes, Verified-Ledger leases logged `0/360` collisions (`min sep 3.16 m`), cut propellant $\Delta v$ by `10.4%–23.5%`, and compressed traffic `8,403×–21,504×` (`4,502×` NACK-charged; fixed-6-lane congestion pulls throughput to `79.0%` at `N = 64`).
+
+Receipt discipline maps compute and link limits:
+
+- **Radiation & radiator yield:** Because radiator heat rejection scales linearly with area, verified tasks per `kW·hr` and per `m²·hr` scale identically. Cleaved `50%` hot-core inference with `0.639 ms` rollback (`SNARK-Kill`) yields `>= 2.70×` more verified tasks than Stock (`2.70×–5.75×` at `T = 1,024`) and `>= 8.14×` over `3×` TMR across all `14` single-stream cells—while logging a `1.77×–1.93×` batch-matched null. Commit gates caught `10,000/10,000` (`100%`) KV and receipt flips, yet `50,000` normal-range `FP16` weight flips caused `0%` `NaN` traps and escaped into prose, proving hardware SECDED ECC plus `SHA-256` weight scrubbing stay mandatory (`18.78%` to `0.0115%` MC / `0.0113%` analytical, `1,633×` cut).
+- **Optical laser rollups:** Across `144` satellites (`6` shells), `200`-byte hash-chained receipts reached `100.00%` `6`-hop completion versus `2.50%` for `13.06 MB` raw KV (`65,004.3×` compression). Two limits apply: a sparse `72`-satellite CelesTrak subset honestly failed the `95%` gate at `92.00%`, and `3`-hop cold-KV reopens breach `95%` SLA at `0.86%/hop`.
+
+Cryptography stops at broken hardware (`Wall #2`): even with `100%` valid receipts, collisions start sharply once physical error exceeds margin (`1.00 m` IMU, `0.012 m/s²` thruster, `20.0 m` CDM; Lean proves $\delta_{\text{crit}} = \delta_{\text{margin}}$). For zero-IP global Space Traffic Management, hash-only `STARKs + SLH-DSA` receipts verify separation without leaking propulsion or AI weights, while ground radars and optical telescopes watching LEO narrow spoofing to tracking accuracy. Non-cooperative dead debris and deliberate kinetic anti-satellite (`ASAT`) weapons remain permanently outside cryptographic reach.
+
+---
+
 ## Executive Summary & Master Scorecard
 
 Proliferated low-Earth orbit (`LEO`, `500–1,002 km`) compute constellations face four coupled constraints that terrestrial data centers never encounter simultaneously: frequent inter-satellite radio blackouts (`94.78%–96.57%` ground-gateway offline fractions and `15 s` cross-seam laser pointing acquisition delays), South Atlantic Anomaly (`SAA`) proton fluxes `100×–1,000×` higher than the `400 km` ISS orbit, radiator-limited heat rejection (`175 kW` average payload across a `160 m²` deployable radiator), and operator reluctance to expose proprietary propulsion or model internals across commercial and sovereign boundaries.
