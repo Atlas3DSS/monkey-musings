@@ -42,7 +42,7 @@ SUITES=(
   sovereign_dc_econ_proof
   off_manifold_compact
   fractal_transition
-  monkeysnarks_rollup
+  hash_chained_rollup
   verified_ledger_security
   omni_wallet_formal
   thucydides_trap

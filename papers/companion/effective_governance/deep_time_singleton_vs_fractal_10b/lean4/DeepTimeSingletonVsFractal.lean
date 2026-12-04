@@ -23,7 +23,7 @@
      - Partition-A bloat monoculture collapse (fractal_partition_a_bloat_collapses_to_monoculture)
      - Coerced proxy-human key extraction bypassing Partition A (fractal_coerced_proxy_humans_bypass)
      - Kinetic physical seizure overriding exit and ZK checks (fractal_kinetic_seizure_overrides_exit)
-  5. Six-Invariant Distributed-Systems Correspondence with MonkeysnarksRollup
+  5. Six-Invariant Distributed-Systems Correspondence with HashChainedRollup
      (strictly an abstract fault-tolerant systems analogy; no cross-repo Lean import or bisimulation).
 -/
 
@@ -414,7 +414,7 @@ theorem fractal_unconditional_exit_preserved_across_proposals
 
 -- ============================================================
 -- Section 5: Six-Invariant Distributed-Systems Correspondence
---            (abstract engineering analogy to MonkeysnarksRollup)
+--            (abstract engineering analogy to HashChainedRollup)
 -- ============================================================
 
 /-- Multi-lineage federation state vector `Nat → LineageState` capturing independent

@@ -1,11 +1,11 @@
 /-
-  MonkeysnarksRollup.Model 
+  HashChainedRollup.Model
 
   Exact executable host state machine mirroring `rollup_ledger.py` 1:1.
   Pure Lean 4 core (zero external dependencies, zero sorry, zero axioms).
 -/
 
-namespace MonkeysnarksRollup
+namespace HashChainedRollup
 
 structure StepSpec where
   stepId : String
@@ -375,4 +375,4 @@ def AuditComplete (s : LedgerState) : Prop :=
       s.coldStore.contains rc.receiptHash = true ∧
       s.coldStore.contains rc.diagnosticsHash = true)
 
-end MonkeysnarksRollup
+end HashChainedRollup

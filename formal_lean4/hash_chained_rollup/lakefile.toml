@@ -1,0 +1,10 @@
+name = "hash_chained_rollup"
+version = "0.1.0"
+defaultTargets = ["HashChainedRollup", "rollup-replay"]
+
+[[lean_lib]]
+name = "HashChainedRollup"
+
+[[lean_exe]]
+name = "rollup-replay"
+root = "TraceReplay"

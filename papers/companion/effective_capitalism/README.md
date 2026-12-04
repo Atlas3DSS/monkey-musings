@@ -14,7 +14,8 @@ Debt-financed AI neoclouds face fixed borrowing and colocation obligations while
   - **Neocloud Scissors vs. Three-Scope US County Panel (`50` State Tax Bases / `3,127` Counties):** Explicit separation of `MEASURED_SILICON`, `CALIBRATED_1XB300_MEASURED`, `HYBRID_1XB300_SCALED_MULTI_GPU`, and `PARAMETRIC_SCALING_BOUNDS_UNMEASURED` rows, plus all `8/8` verified adversarial failure regimes (`F1–F8`).
   - **Two-Way Non-Dictate Symmetry:** Formal protection against both capital coercion of local ballots or zoning and municipal expropriation of contracted investor yield.
   - **Texas ERCOT Grid Grounding (External Sources):** Primary-source comparison distinguishing historical `>= 75 MW` SHA-256 Bitcoin ASIC Large Flexible Loads from the August 2026 Luxor Energy + Bentaus live ERCOT 4CP GPU inference curtailment milestone (`~25%` draw in `< 500 ms`), grounded in Duke Nicholas Institute (`0.25%–1.0%` = `22–88 hrs/yr`), Princeton ORFEUS/Vatic, and Texas SB 6.
-  - **Owned-Card Duty Slack & NVMe Persistence:** Connects the ERCOT curtailment window to audited `50%`-duty owned-card break-even economics and `704/704` CRC32C NVMe KV-page persistence at `100M` tokens.
+  - **Owned-Card Duty Slack & NVMe Persistence:** Connects the ERCOT curtailment window to audited `50%`-duty owned-card break-even economics (updated to `atlas-ingine` `PR #127`, `23.41` tok/s / `$16.02/1M` at 50% on `Qwen3.8-27B`) and `704/704` CRC32C NVMe KV-page persistence at `100M` tokens.
+  - **Two-Sided EA/EC Steelman & Backlog Falsification Boundary (Section 6):** Logs empirical boundaries where Pure EC breaks (`INDUSTRY` `57.78%` `SUSPENDED` zombie-parking vs. `NIH` `13.16%`; `NIH` `45.63%` Phase-1 share & `58.46%` terminated results; matched ForecastBench `43`–`13`–`1` reversal; `vLLM` `64.12%` indexed triage vs. `50.76%` stale-bot culling) alongside where hybrid governance overhead loses to Pure EC.
 
 ## Companion Formal Proofs
 

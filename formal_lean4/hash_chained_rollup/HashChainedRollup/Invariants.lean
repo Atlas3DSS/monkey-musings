@@ -1,7 +1,7 @@
 /-
-  MonkeysnarksRollup.Invariants 
+  HashChainedRollup.Invariants
 
-  Machine-checked proofs of all 6 transactional Monkeysnarks roll-up invariants:
+  Machine-checked proofs of all 6 transactional hash-chained roll-up invariants:
     1. Gate Soundness (`gate_soundness`)
     2. Commit-or-Keep Monotonicity (`commit_or_keep_monotonicity`, `commit_or_keep_monotonicity_trace`)
     3. Counterfactual Non-Interference (`fork_preserves_head`, `verify_preserves_head_and_siblings`,
@@ -16,9 +16,9 @@
 
   Zero `sorry`, zero custom axioms.
 -/
-import MonkeysnarksRollup.Model
+import HashChainedRollup.Model
 
-namespace MonkeysnarksRollup
+namespace HashChainedRollup
 
 -- ---------------------------------------------------------------------------
 -- Auxiliary Lemmas
@@ -1043,4 +1043,4 @@ theorem beginStep_requires_committed_deps {s s' : LedgerState} {sid : String} {s
     exact hcond.1
   · cases hstep
 
-end MonkeysnarksRollup
+end HashChainedRollup

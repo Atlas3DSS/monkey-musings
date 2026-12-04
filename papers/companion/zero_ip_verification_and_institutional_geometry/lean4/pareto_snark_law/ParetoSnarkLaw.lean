@@ -1,5 +1,5 @@
 /-!
-# Pareto-Optimal `(K*, S*)` CounterfactualSNARK Allocation Law,
+# Pareto-Optimal `(K*, S*)` Verify-and-Retry Allocation Law,
 # Inverse-Correlation Ceiling, Dead-Branch Information Gain, and Unified 2x2 Phase Dominance
 
 Pure Lean 4.36.0 core formalization (zero external dependencies, zero unfinished holes, zero custom postulates),
@@ -15,7 +15,7 @@ Summary of proved results:
     * `coordination_net_utility_finite_optimum`: quadratic coordination cost `c * K*(K-1)/2` yields an
       explicit finite turning threshold `K_turn` beyond which net utility strictly decreases, and a
       constructive global interior maximum `K* ∈ [1, K_turn]` over all `K ≥ 1`.
-  - **(T2) Pareto-Optimal `(K*, S*)` CounterfactualSNARK + Groth16 Allocation Law:**
+  - **(T2) Pareto-Optimal `(K*, S*)` Verify-and-Retry + Groth16 Allocation Law:**
     * `boundary_batch_proving_dominates_eager`: `S = 0` on rolled-back internal steps + `S = 1` batched proof
       per irreversible boundary strictly dominates eager per-step proving with exact savings `(M - B) * c_zk > 0`
       and identical external boundary soundness.
@@ -679,7 +679,7 @@ theorem coordination_net_utility_finite_optimum {v c rho : Rat}
 
 end TheoremT1
 
-/-! ## 2. Theorem (T2): Pareto-Optimal `(K*, S*)` CounterfactualSNARK + Groth16 Allocation Law -/
+/-! ## 2. Theorem (T2): Pareto-Optimal `(K*, S*)` Verify-and-Retry + Groth16 Allocation Law -/
 
 section TheoremT2
 

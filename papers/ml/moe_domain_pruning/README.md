@@ -55,6 +55,22 @@ All arms use the exact same `Qwen/Qwen3.5-35B-A3B` checkpoint (`rev 2508b2437e38
 
 ---
 
+## Follow-Up Boundary Addendum: Adaptive 3-Floor Controller (`2026-12-03`)
+
+A follow-up evaluation on the exact same 50%-pruned `Qwen3.5-35B-A3B` checkpoint (`19.57 GiB` `W8A16-MoE`, `0.00 GiB` CPU spill, `1× V100-32GB`, `27.413 GiB` peak VRAM) replaced fixed token caps with truncation-aware escalation (`512 -> 1024 -> 1536` on `HumanEval+`; `768 -> 1536 -> 2048` on `LiveCodeBench`), correlation early-halting, and a ledger-trained conformal pre-filter (sealed protocol `sha256: c4c4dcc49487`).
+
+| Configuration (`50%` Pruned `35B-A3B`, `1× V100`) | `HumanEval+` (`n=164`) | `HE+` Mean Calls | `LiveCodeBench` (`n=40`) | `LCB` Mean Calls | `LCB` Unclosed-Fence Tombstones |
+|---|---:|---:|---:|---:|---:|
+| Greedy (`Attempt 0`, base cap) | `85.98%` (`141/164`) | `1.000` | `27.50%` (`11/40`) | `1.000` | — |
+| Fixed-Cap Verified Runtime (`512` / `768`) | `88.41%` (`145/164`) | `1.287` | `27.50%` (`11/40`) | `3.175` | `113/116` (`97.41%`) |
+| **Adaptive 3-Floor Verified Runtime** | **`92.68%`** (`152/164`) | `1.213` | **`37.50%`** (`15/40`) | `2.950` | **`96/101` (`95.05%`)** |
+
+- **Verified pass-rate gains (`0` hidden-test regressions):** Adaptive escalation lifted `HumanEval+` by `+11/-0` (`p = 0.000977`, exact two-sided McNemar) and `LiveCodeBench` by `+4/-0` (`p = 0.1250`), superseding the fixed-cap `89.63%` / `30.00%` baseline above.
+- **Honest `LiveCodeBench` cap-bound failure (`f2_lcb_pass = False`):** Despite the `+10.00 pp` lift, `96/101` (`95.05%`) remaining unresolved `LiveCodeBench` tombstones still hit the `2,048`-token ceiling before closing their code fence (failing the `< 50%` pre-registered truncation gate).
+- **Floor 3 conformal length-shift failure:** Calibrated on disjoint short `MBPP` receipts (`n_fit = 175`, `n_cal = 100`, `alpha = 0.05`, strict false-skip limit `9.31%`), the pre-filter passed `HumanEval+` (`5.10%` false-skip, `AUROC = 0.8524`) but **failed strict conformal exchangeability on `LiveCodeBench`** (`35.29%` = `6/17` valid `S=1` commits falsely skipped, `AUROC = 0.8494`) because escalated `1,536–2,048`-token solutions fell outside the short-function calibration distribution. `critic_only_commits = 0` stayed enforced across all operating points.
+
+---
+
 ## Larger-Scale Weight Exports (Same Pruning Method)
 
 Using the same zero-shot energy-based `50%` expert slicing, we also exported physically sliced weights for two larger open MoE models (verified bit-exact at the sliced MoE layer against unmodified shards):
