@@ -12,7 +12,7 @@ Upstream Attribution:
      arXiv:2605.06395) — Householder O(r) edge-transport parameterization
      (`transport_param_type="direct"`) and cellular sheaf Laplacian energy.
   2. Builds algebraically on the pure `CommRing`/`Field`/`OrderedField Rat`/`Vec`/`Mat`
-     formalization conventions of the companion `IspStrictV3.lean` library.
+     formalization conventions of the companion `ResidualIsolationBounds.lean` library.
 -/
 
 namespace HilbNetHolonomy

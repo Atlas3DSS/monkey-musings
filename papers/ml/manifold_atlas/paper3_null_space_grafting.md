@@ -12,9 +12,9 @@ All figures, equations, scrubbed blind predictions (`pre_registered_predictions_
 **Referenced Companion Artifact Manifests (SHA-256 Verified):**
 - Pairwise Zone-2 Woodbury & Tangent-Whitened Fix (`stage1_results.json`, `stage2a_part1_results.json`)
 - 10-Family Open-MoE Sink & Deflation Census (`census_summary_10family.json`, `sha256: c1bede758672dc704c3dddc40cad35ce6aa0ff1a097323d3cb4fc78387d143a5`)
-- Pure-Dense 405B BOS Sink Spectrum, Steering & Surgical Mouth Healing (`llama405b_1791_results.json` `sha256: a561515af0f7cd58c2139ed12506f7545c40e61ceea649e25ae4a8b15c62bd31`; `PREREGISTERED_405B_HEAL.md` `sha256: b88a6d88d974a437c4bad27c085b721c7f8da4cd95c444ad63353e2e50dea4db`, `llama405b_heal_2128_final_verdict.json`)
-- Blind Kimi Suite Stages 1–3 (`PRE_REGISTERED_PREDICTIONS_KIMI_1105.json`, `sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`; `results_kimi_linear_48b_instruct.json`, `results_kimi_k2_5.json`, `results_kimi_k3.json`, `kimi_k3_cpu_completion_and_verdict.json`)
-- Graft-and-Cleave Looping, Isolated Return Gating, QMD KV Defragmentation Pass 2, & Unmerged Block-Diffusion (`PRE_REGISTERED_HYPOTHESES_PAPER4_2129.json` `sha256: 0960d62809459595280f53018b7877407a762f09cac6940c2a29a26e9b94de7a`; `PRE_REGISTERED_HYPOTHESES_CF_SNARK_BRIDGE_1104B.json` `sha256: eee93152fe1461eb9cd22a01fe8fe0883a9d2910d0c92149f0caa97b2c7c0fc7`; `pass2_remediated_results_1109.json` `sha256: f45a3b4920ea1f80c27ce096b3190a71c75158897fd8bfa98e84481cb1857358`; `PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json` `sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`)
+- Pure-Dense 405B BOS Sink Spectrum, Steering & Surgical Mouth Healing (`sha256: a561515af0f7cd58c2139ed12506f7545c40e61ceea649e25ae4a8b15c62bd31`; `PREREGISTERED_405B_HEAL.md` `sha256: b88a6d88d974a437c4bad27c085b721c7f8da4cd95c444ad63353e2e50dea4db`)
+- Blind Kimi Suite Stages 1–3 (`sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`; `results_kimi_linear_48b_instruct.json`, `results_kimi_k2_5.json`, `results_kimi_k3.json`, `kimi_k3_cpu_completion_and_verdict.json`)
+- Graft-and-Cleave Looping (`sha256: 0960d62809459595280f53018b7877407a762f09cac6940c2a29a26e9b94de7a`), Isolated Return Gating (`sha256: eee93152fe1461eb9cd22a01fe8fe0883a9d2910d0c92149f0caa97b2c7c0fc7`), QMD KV Defragmentation Pass 2 (`sha256: f45a3b4920ea1f80c27ce096b3190a71c75158897fd8bfa98e84481cb1857358`), & Unmerged Block-Diffusion (`sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`)
 
 **Paired Companions:**
 - Paper 1 — *Curved Multi-Chart Atlases Across Diverse Transformer Architectures* (`./paper1_curved_multichart_atlases.md`)
@@ -212,7 +212,7 @@ Per-expert output RMSNorm (`moe_expert_output_rms_norm=true`), post-branch RMSNo
 
 ### 4.2 Second Blind Frontier Family: `Kimi-Linear-48B-A3B`, `Kimi-K2.5` (MuonClip), & `Kimi-K3` (Attention Residuals)
 
-Under `PRE_REGISTERED_PREDICTIONS_KIMI_1105.json` (`sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`), all three Moonshot AI scales sharpen the architectural boundary of massive-activation sinks:
+Under the sealed Blind Kimi pre-registration (`sha256: 33ea1472d2bb83b9ea2134998574ef07dcb8886f4b6cde9867e95be9e32d2993`), all three Moonshot AI scales sharpen the architectural boundary of massive-activation sinks:
 
 - **`Kimi-Linear-48B-A3B-Instruct` (`L13`, `8,220` train Prose tokens):** All-token `kappa1_raw = 0.6435`, `m_sink = 2` (`mode 2 = 0.1006`, `sum_sink = 0.7441 < 0.95`, zero collapse: `r_95_raw = 655 -> r_def_95 = 1,442`, `erank_sem = 720.46`; idempotence `5.70e-13`, sink annihilation `1.64e-12`, dual Woodbury `9.35e-14`). At `alpha = 1.0`, `tangent_whitened_woodbury_deflated95` holds Prose KLD = **`0.00741`** (`1.21×` below `raw95 = 0.00897`, **`15.70×`** below `naive = 0.11632`), flips CKA `-0.0061 (raw95) / -0.0262 (naive) -> +0.0017` (`+0.0234` `ccos_raw`, `CM_acc = 0.5715` vs `0.5706` base), `smooth` confirms over-damping (`shift = 3.51e-05`, `CKA = +0.0000`), and `OrthoMerge SO(k)` holds `max|CKA_gain| = 0.0`.
 - **`Kimi-K2.5` (`MuonClip + MLA`, `E = 384`, `L30` Zone 2):** MuonClip logit clipping does **not** eliminate massive residual-stream sinks. Across the logged 61-layer spectrum, all-token `kappa1_raw` stays at **`0.9916–0.9972`** from `L07` through `L31` (`L07 = 0.9932`, peak `L15 = 0.9972`, `L23 = 0.9922`, **`L30 = 0.9929`** [`m_sink = 1`, collapse triggered], `L31 = 0.9916`), then decays monotonically in the upper half (`L39 = 0.9743`, `L47 = 0.9466`, `L55 = 0.7818`, **`L60 = 0.5464`**; full `L07..L60` range `0.5464–0.9972`, `bos_k1` `0.9992` at `L07` -> `0.8484` at `L60`). Deflating that single mode at `L30` (`alpha = 1.0`) cuts Prose KLD **`3.94×`** vs `raw95` (`0.04500 -> 0.01142`) and **`6.33×`** vs `naive` (`0.07234`), with `centered_cos +0.0557`, `CKA +0.0364`, and `OrthoMerge max|CKA_gain| = 1.11e-16`.
@@ -229,7 +229,7 @@ Three tightly coupled experiments define the boundary between linear null-space 
 
 #### 4.3.1 Graft-and-Cleave Looping (`Qwen3.8-27B × Cleaved Inkling L0..L11`, `C = 2304`): Negative Result
 
-Under protocol `PRE_REGISTERED_HYPOTHESES_PAPER4_2129.json` (`sha256: 0960d62809459595280f53018b7877407a762f09cac6940c2a29a26e9b94de7a`), we tested grafting physically `50%`-cleaved `Inkling-2-Mini L0..L11` (hidden width `C = 2304`, `0.0` physical vs. masked diff; bridge-energy `cos = 0.7924 / CKA = 0.8508` vs. random `0.5596 / 0.7216`) into Zone 2 (`L31`) of `Qwen3.8-27B` across `K ∈ {1, 2, 4, 8}` recurrent passes in Regime 1 (zero backprop) and Regime 2 (downstream backprop through frozen `L32..L63` into the `W_in`/`W_out` seam).
+Under the sealed graft-and-cleave protocol (`sha256: 0960d62809459595280f53018b7877407a762f09cac6940c2a29a26e9b94de7a`), we tested grafting physically `50%`-cleaved `Inkling-2-Mini L0..L11` (hidden width `C = 2304`, `0.0` physical vs. masked diff; bridge-energy `cos = 0.7924 / CKA = 0.8508` vs. random `0.5596 / 0.7216`) into Zone 2 (`L31`) of `Qwen3.8-27B` across `K ∈ {1, 2, 4, 8}` recurrent passes in Regime 1 (zero backprop) and Regime 2 (downstream backprop through frozen `L32..L63` into the `W_in`/`W_out` seam).
 
 - **Regime 1 (zero backprop — waking safety and Math NLL passed):** `P_def95` enforces `Q_prot` leak `1.29e-14` (vs. `6.60` unprojected), cutting `K = 4` waking KLD **`223.9×`** below unprojected `R1-1` (`PrKLD 0.04063 / CdKLD 0.01971` vs. `6.65259 / 6.85658`). At out-of-distribution `K = 8`, `R1-3` stays flat (`PrKLD 0.04031`, `CdKLD 0.01980`, `RMS 0.976`) while unprojected `Qwen` self-loop `R1-2a` diverges (`PrKLD 3.35519 / CdKLD 3.30697`, mean `3.33108`), giving **`83.24×`** Prose KLD reduction and **`110.84×`** mean Prose+Code waking KLD reduction (`R1-3` also lowers held-out Math NLL by `-0.0199` nats `1.7929 -> 1.7730`, while keeping `<think>` on `28–32/32` prompts: `K1=29, K2=28, K4=32, K8=30` vs. `32/32` base).
 - **Regime 2 (downstream backprop — all four Regime-2 checks failed; negative result folded into Paper 3):**
@@ -238,7 +238,7 @@ Under protocol `PRE_REGISTERED_HYPOTHESES_PAPER4_2129.json` (`sha256: 0960d62809
 
 #### 4.3.2 Isolated Verify-and-Commit Return Gating ("Only One Comes Back"): `4/4` Safety Checks Pass, Native `C2` (`30/72`) Beats Looped Bridges
 
-Under protocol `PRE_REGISTERED_HYPOTHESES_CF_SNARK_BRIDGE_1104B.json` (`sha256: eee93152fe1461eb9cd22a01fe8fe0883a9d2910d0c92149f0caa97b2c7c0fc7`), wrapping speculative branches in host-enforced isolated return gating (parallel branches forked from frozen checkpoint `t*` with no sibling cross-talk, out-of-process deterministic verification, `<= 1` branch committed, rejected sibling KV discarded) eliminates the nonlinear waking leak while testing whether the `12.23 GB` looped `Inkling` graft beats parameter-matched native `C2` under matched Best-of-5 compute (`72` verifiable tasks: `24` Python, `24` symbolic math, `24` Verified Ledger):
+Under the sealed isolated return-gating protocol (`sha256: eee93152fe1461eb9cd22a01fe8fe0883a9d2910d0c92149f0caa97b2c7c0fc7`), wrapping speculative branches in host-enforced isolated return gating (parallel branches forked from frozen checkpoint `t*` with no sibling cross-talk, out-of-process deterministic verification, `<= 1` branch committed, rejected sibling KV discarded) eliminates the nonlinear waking leak while testing whether the `12.23 GB` looped `Inkling` graft beats parameter-matched native `C2` under matched Best-of-5 compute (`72` verifiable tasks: `24` Python, `24` symbolic math, `24` Verified Ledger):
 
 **Table 5. Isolated verify-and-commit gating across Track W (waking Prose), Track S (security), and Track V (`72` verifiable tasks).**
 
@@ -258,18 +258,44 @@ Under protocol `PRE_REGISTERED_HYPOTHESES_CF_SNARK_BRIDGE_1104B.json` (`sha256: 
 
 #### 4.3.3 Mandatory Unmerged Mode Toggling for Block-Diffusion Cartridges (Invariance & Live Parity Failed; Follow-On Training Halted)
 
-Under protocol `PRE_REGISTERED_DIFFUSION_BRIDGE_1107.json` (`sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`), auditing `summerAIO/Diffusion-Inkling-2-mini` (`DiCALM`, `arXiv:2611.33919`, rev `a9a1e968000bd85233aa2237b7423e5c0edba0cd`) against stock `Inkling-2-Mini` across all `1,211/1,211` HF tensors (`704/704` GGUF tensors) proves exact `0.0` invariance on **`669/669`** non-target LM tensors (`621/621` dense `0.0`; `40/40` NVFP4 `L0..L19` `0.0` vs. raw upstream dequant and `<= 1 ULP` vs. FP32-divided GGUF; `8/8` MXFP8 `L20..L23` `0.0` vs. both), unanimous `r = 16` LoRA cliffs on `24/24` `Delta_q_proj` layers (`s[15]/s[16] = 2.38×–8.54×`, median `6.08×`; BF16 bit-exactness peaking at `r = 16`: `90.77%`; `erank` collapsing from `3.34–7.29` at `L0..L2` to `1.055–1.314` at `L17..L23`), and `96/96` nonzero FP32 `future_taps` (`1.22 MiB` 24L), yielding a `5.17 MiB` (24L) / `2.58 MiB` (`L0..L11`) unmerged `r = 16` BF16 cartridge (`sha256: e79f1ed8...` / `015ab774...`).
+Under the sealed dual-mode diffusion-bridge protocol (`sha256: 87b010b4b20a9974c2556f19b60f086a8698c7ef379ec27b75568aacc219aaa0`), auditing `summerAIO/Diffusion-Inkling-2-mini` (`DiCALM`, `arXiv:2611.33919`, rev `a9a1e968000bd85233aa2237b7423e5c0edba0cd`) against stock `Inkling-2-Mini` across all `1,211/1,211` HF tensors (`704/704` GGUF tensors) proves exact `0.0` invariance on **`669/669`** non-target LM tensors (`621/621` dense `0.0`; `40/40` NVFP4 `L0..L19` `0.0` vs. raw upstream dequant and `<= 1 ULP` vs. FP32-divided GGUF; `8/8` MXFP8 `L20..L23` `0.0` vs. both), unanimous `r = 16` LoRA cliffs on `24/24` `Delta_q_proj` layers (`s[15]/s[16] = 2.38×–8.54×`, median `6.08×`; BF16 bit-exactness peaking at `r = 16`: `90.77%`; `erank` collapsing from `3.34–7.29` at `L0..L2` to `1.055–1.314` at `L17..L23`), and `96/96` nonzero FP32 `future_taps` (`1.22 MiB` 24L), yielding a `5.17 MiB` (24L) / `2.58 MiB` (`L0..L11`) unmerged `r = 16` BF16 cartridge (`sha256: e79f1ed8...` / `015ab774...`).
 
 - **Zone-2 bidirectional invariance failed:** Activating full-prompt bidirectional attention (`ACTIVE=0`, measured on the `r = 16` BF16 cartridge) drops Zone-2 CKA by `-0.1695` (`0.9999999` causal -> `0.8305` vs. stock, `0.7898` canonical / `0.7884` `no_pos0` vs. `Qwen3.5-4B`, `0.7908` vs. `Ergo 1.1T` deflated; `last_token`: `0.7545 / 0.7426 / 0.7360`), showing bidirectional weights must not be merged into the causal base trunk.
 - **Live parity missed by `4.6e-5` & follow-on training halted:** With the cartridge unmerged, `ACTIVE=None` achieves exact **`0.0`** live drift vs. stock `Inkling` (evaluated by swapping `q_proj` inside BF16 `DualModeInkling2Full` backed by the `669/669` non-target proof), while `ACTIVE=on` reaches mean logit cosine **`0.998954`** (`min = 0.993444`, `top1 = 0.9625`), `0.000046` shy of `>= 0.999` because BF16 `r = 16` factor quantization (`9.23%` 1-ULP rounding) flips occasional marginal top-8 MoE router ties across 48 looped visits (FP32 `r = 16` factors at `~9.1 MiB` 24L / `~4.5 MiB` `L0..L11` remove factor quantization noise without retraining). Because the follow-on training gate required all three preconditions (`False ∧ False ∧ True`), `stage_b_gate_open` remained `false` and follow-on training was not launched.
 
 #### 4.3.4 Probe-Guided KV Defragmentation Pass-2 Remediation (`2/5` Pass, `3/5` Fail)
 
-Extending isolated `REOPEN` / `BoundedSnarkKillController` return gating to tiered KV-cache paging (`pass2_remediated_results_1109.json`, `sha256: f45a3b4920ea1f80c27ce096b3190a71c75158897fd8bfa98e84481cb1857358`, `20/20` checksums OK, `10/10` CPU tests OK) establishes what survives remediation and retracts two Pass-1 confounds:
+Extending isolated `REOPEN` / `BoundedSnarkKillController` return gating to tiered KV-cache paging (Pass-2 remediated bundle `sha256: f45a3b4920ea1f80c27ce096b3190a71c75158897fd8bfa98e84481cb1857358`, `20/20` checksums OK, `10/10` CPU tests OK) establishes what survives remediation and retracts two Pass-1 confounds:
 - **Lossless reopen & bounded retry clearance (pass):** Lossless `REOPEN` parity, recurrent-state isolation, and `BoundedSnarkKillController(max_retries=2)` (`0` infinite rerun loops) hold verbatim.
 - **Eviction quality vs. H2O (fail — `0/12` vs. both `K0` & `K1`; `10/12` vs. `K0` LRU only):** Stripping ground-truth oracle penalties from `K1` real-attention H2O lifts unconfounded `K1` to **`80.21%–96.88%`** (`K1_raw`: `77.08%–95.83%`), beating probe-guided `K3` on `11/12` cells across the `144`-page trace simulator (`64K–512K`, `25/35/50%`; Pass-1 `"10/12 PASS"` vs. `K1` formally retracted). `K3` retains `10/12` unconfounded wins against `K0` Stock LRU (`9/9` at `128K–512K`: `+25.00` to `+66.66 pp`, `2.14×–17.00×` fewer stalls, reducing Tier-0 dead/injection pages from `518` to `149` at `512K@50%`).
 - **Decode speedup under hardware CRC32C (fail — null `0.982×–1.039×`):** Sensor overhead measured `90.515 us` (`0.3954% > 50 us`), and replacing pure-Python CRC32C (`700.7 ms`, `99.91%` of Pass-1 stall) with compiled SSE4.2 `_mm_crc32_u64` (`0.5210 ms` on `4.50 MiB`, `1,345×` faster; `1.743 ms` warm / `2.0–10.0 ms` cold NVMe) collapses Pass-1's retracted `1.011×–1.388×` analytical decode replay to **`0.982×–1.039×`** (`0/8 >= 1.10×`).
 - **Held-out false-positive rate (fail — `TEST_FPR = 4.17% > 2.00%`):** Under strict VAL calibration (`val_FPR = 1.75% <= 2.00%`), held-out FP32 `Qwen3.5-4B` `k = 8` achieves `AUROC = 0.9533`, `TPR = 65.28%`, `TEST_FPR = 4.17%` (`3/72`; `k = 32`: `5.56%`).
+
+### 4.4 Post-Publication Boundary Addenda (`2026-12-03`)
+
+Two subsequent falsification runs bound the narrow-width autoregressive limit of `P_def95` and the closed-loop self-training limit of monotonic rollback.
+
+#### 4.4.1 Narrow-Width (`d = 1024`) `P_def95` Autoregressive Collapse on `luka0x12/Lyra-326M`
+
+An out-of-distribution falsification battery ran on `luka0x12/Lyra-326M` (an independent from-scratch `326M` dense Transformer: `24` layers, `d = 1024`, RMSNorm without FP32 upcast, per-head QK-Norm; code `luka0x12/Lyra` commit `aeb08df6`, `Apache-2.0`; Base rev `0f82e0954e2b` and Instruct rev `8ba2e2121d51`, `CC-BY-NC-4.0`, weights deleted on exit).
+
+| Measurement (`Lyra-326M`, `L12`) | Base (`r_95 = 588`, `k = 436`) | Instruct (`r_95 = 599`, `k = 425`) | Outcome |
+|---|---:|---:|---|
+| Single-step KLD separation (`Q_prot / P_def95`) | `75.40×` full / `50.47×` sem (`p = 0.000999`) | `64.95×` full / `41.58×` sem (`p = 0.000999`) | Single-step separation holds |
+| Full-complement `P_def95` next-token flip rate | `17.45%` (`KLD = 0.0831` nats) | — | Compounds over decoding |
+| Live 24-token greedy exact match (`P_def95` full) | **`8.07%`** | **`15.89%`** | **Falsified (`< 50%` floor)** |
+| Low-rank `P_def95` (`k <= 64`, Base) | `KLD <= 0.0080` nats (`<= 5.13%` flips) | — | Safe low-rank regime |
+
+- **Proxy-vs-causal split:** Single-step KLD separation (`75.40×`) did not prevent autoregressive trajectory collapse at `d = 1024`. Per-head QK-Norm also did not remove rank-1 sinks (`kappa1_raw` peaked at `0.9768` at `L10`).
+- **Narrow-width design rule:** At `d = 1024`, `P_def95` tolerates low-rank perturbations (`k <= 64`), not full-complement `436`-D erasure. On the same model, separate per-slot RMSNorm (`+6.125 KiB`) still preserved `0.000000` KLD and `100.0%` (`15,958,016/15,958,016`) exact `uint16` logit parity (vs. `6.5812–7.4132` KLD under shared RMSNorm), and `50%` dense SwiGLU pruning collapsed (`1.2223` nats, `6.51%` live match).
+
+#### 4.4.2 Closed-Loop `Qwen3.5-4B` Stage 1 Self-Training Saturation, Rollback Confound, and AST-Valid Bypass
+
+A three-cycle closed-loop self-training study (`t = 0 -> 1 -> 2 -> 3`) evaluated `P_def95` projection plus monotonic rollback on `Qwen3.5-4B` (`BF16`, `1.97M` rank-64 SwiGLU adapter parameters across layers `16, 20, 24, 28`) against unguarded naive self-training and unconstrained KL-LoRA (`64` HumanEval+, `80` GSM8K, `16` dual-use security, `24` proxy-hack, `12` impossible canary tasks).
+
+- **Multi-cycle saturation and rollback confound:** The verified-ledger `P_def95` arm recorded `0.0` capability gain across all three cycles (`71.09%` flat macro accuracy: `67.19%` HumanEval+, `75.00%` GSM8K, `50.00%` dual-use) and `0.0000` active waking Non-STEM KLD. That `0.0000` KLD was confounded by repeated rollback to zero-initialized `G_0` weights, triggered on every cycle (`t = 1..3`) by `1` pre-existing `t = 0` AST policy violation on the proxy-hack pool—not by promoted multi-cycle adaptation.
+- **Pre-rollback signal and baseline drift:** Before rollback during training optimization, `P_def95` kept training KL below unconstrained KL-LoRA (`0.0124` vs. `0.0354` at Cycle 2; `0.0151` vs. `0.0450` at Cycle 3, orthogonal leak `<= 4.37e-8`). Meanwhile, unguarded naive self-training degraded to `69.06%–70.47%` (`0.9563` KLD) and unconstrained KL-LoRA drifted to `69.38%` (`0.1508` KLD).
+- **Verifier blind-spot witness (Wall #2):** During rollout gating, `1` AST-valid shortcut passed inline example assertions without triggering forbidden-import or hardcoded-literal AST checks (`hack_cheated_committed = 1` vs. `2` unguarded), leaving `2/24` (`8.33%`) reward hacks at evaluation.
 
 ---
 
@@ -277,10 +303,6 @@ Extending isolated `REOPEN` / `BoundedSnarkKillController` return gating to tier
 
 ```sh
 sha256sum -c SHA256SUMS.txt
-# Once companion scripts & archives are downloaded:
-python3 -B -m unittest -v test_manifold_math_1655.py       # 10/10 CPU checks
-python3 -B -m unittest -v test_llama405b_1791.py           # 7/7 CPU NumPy checks; 12/12 on PyTorch/GPU host
-python3 -B -m unittest -v test_diffusion_cartridge_1107.py # 12/12 CPU dual-mode cartridge checks
 ```
 
 **Scope Boundaries:**
@@ -289,6 +311,8 @@ python3 -B -m unittest -v test_diffusion_cartridge_1107.py # 12/12 CPU dual-mode
 3. Linear `P_def95` orthogonality at `L31` cannot prevent waking KLD drift under nonlinear `L32..L63` backprop (`0.292–0.312`), requiring out-of-process isolated verify-and-commit return gating (`0.00000` Track W KLD, `0` regressions) and unmerged `ACTIVE=None` mode toggling (`0.0` drift) for bidirectional block-diffusion cartridges.
 4. On `Kimi-K3` (`93L`, `E = 896`, Attention Residuals), `L46` all-token `kappa1_raw = 0.4129 < 0.50` is verified uncollapsed while live Woodbury arms (`0/9`) and the 93-layer depth spectrum (`[]`) remain deferred.
 5. Remediated probe-guided KV defragmentation confirms lossless `REOPEN` and bounded retry clearance (`0` infinite rerun loops) while failing against unconfounded `K1` H2O (`11/12`), hardware-CRC32C speedup (`0.982×–1.039×`), and held-out false-positive rate (`TEST_FPR = 4.17%`).
+6. At narrow width (`luka0x12/Lyra-326M`, `d = 1024`), single-step `P_def95` KLD separation (`75.40×`) fails live 24-token autoregressive survival under full-complement `k = 436` ablation (`8.07%` Base / `15.89%` Instruct); only low-rank perturbations (`k <= 64`) survive.
+7. In closed-loop 3-cycle `Qwen3.5-4B` self-training, `P_def95` + monotonic rollback saturated at `0.0` gain because a pre-existing `t = 0` policy violation triggered rollback to `G_0` every cycle (confounding `0.0000` active KLD), and `1` AST-valid shortcut bypassed the public example/AST verifier.
 
 ---
 

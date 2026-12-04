@@ -5,7 +5,7 @@
 # Lipschitz Composition
 
 Pure Lean 4.36.0 core formalization (zero Mathlib, zero unproven holes, zero custom axioms),
-verified by both `lake build` and `lake env leanchecker IspStrictV3`.
+verified by both `lake build` and `lake env leanchecker ResidualIsolationBounds`.
 
 Summary of proved results:
   1. **Constructive Binary Floating-Point Semantics (`fl_rne`)**:
@@ -44,7 +44,7 @@ Summary of proved results:
        `(‖h'_l‖ = α ‖h_l‖, τ'_l = τ_l / α)`.
 -/
 
-namespace IspStrictV3
+namespace ResidualIsolationBounds
 
 /-! ## 0. Non-Deprecated Conditional Rewrite Helpers -/
 
@@ -2133,4 +2133,4 @@ theorem heterogeneous_nonlinear_composition_bound_inf_rat {n : Nat}
       hetCompBound (K := Rat) K_lip tau G x L :=
   heterogeneous_nonlinear_composition_bound (K := Rat) (V := Vec Rat n) L F G K_lip tau x hK_nn hLip hStep
 
-end IspStrictV3
+end ResidualIsolationBounds

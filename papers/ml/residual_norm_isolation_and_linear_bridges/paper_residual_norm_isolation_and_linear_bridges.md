@@ -21,7 +21,7 @@ To keep terminology plain throughout this report:
 - **Ballast control (`ballast_2048`):** a baseline that pads the shared normalization vector with fixed channels to test whether shared denominators still distort text output when extra channels are present or zeroed (`mutex` mode).
 - **Middle-layer probes (`QMD`):** compact quadratic / linear concept classifiers evaluated on middle-layer (`Zone-2`) model representations.
 
-Supporting algebraic bounds—exact binary round-to-nearest-even (`fl_rne`), submultiplicative matrix telescoping, heterogeneous nonlinear Lipschitz composition, and flat orthogonal loop closure—are checked mechanically in standalone Lean `4.36.0` scripts under [`lean4/isp_strict_v3/`](lean4/isp_strict_v3/) and [`lean4/hilbnet_holonomy/`](lean4/hilbnet_holonomy/) (zero external dependencies; verified with `lake build` and `lake env leanchecker`).
+Supporting algebraic bounds—exact binary round-to-nearest-even (`fl_rne`), submultiplicative matrix telescoping, heterogeneous nonlinear Lipschitz composition, and flat orthogonal loop closure—are checked mechanically in standalone Lean `4.36.0` scripts under [`lean4/residual_isolation_bounds/`](lean4/residual_isolation_bounds/) and [`lean4/hilbnet_holonomy/`](lean4/hilbnet_holonomy/) (zero external dependencies; verified with `lake build` and `lake env leanchecker`).
 
 ---
 
@@ -58,7 +58,7 @@ We separate the clean `O(1)` cast probe from the multi-factor rotated sweep beca
 
 - **Full rotated $W_{\pm}$ sweep:** Mean slope in $u$ is `1.1267` ($S^{d+1}$ mean `BF16 / FP16 = 7.976×`). Because `FP16` encounters its `2^{-24}` subnormal floor inside intermediate factors `P_5/P_6`, the full sweep shifts by `2.1579×` at $\eta = 100.0$, and `FP32` crosses $\eta = 0.50$ inside its pre-absorption $O(u/\varepsilon_{\text{eff}})$ regime (`obs / pred = 0.0829`).
 
-The supporting script [`lean4/isp_strict_v3/IspStrictV3.lean`](lean4/isp_strict_v3/IspStrictV3.lean) formalizes exact normal-range binary round-to-nearest-even (`fl_rne` with unbounded exponent, distinct from empirical `FP16` subnormal underflow), showing `fl_rne 8 (1 + 1/1024) = 1` in `BF16` and `fl_rne 11 (1 + 1/8192) = 1` in `FP16`, along with operator telescoping ($\|P_B S^L P_A\| \le L\tau$) and heterogeneous nonlinear Lipschitz composition.
+The supporting script [`lean4/residual_isolation_bounds/ResidualIsolationBounds.lean`](lean4/residual_isolation_bounds/ResidualIsolationBounds.lean) formalizes exact normal-range binary round-to-nearest-even (`fl_rne` with unbounded exponent, distinct from empirical `FP16` subnormal underflow), showing `fl_rne 8 (1 + 1/1024) = 1` in `BF16` and `fl_rne 11 (1 + 1/8192) = 1` in `FP16`, along with operator telescoping ($\|P_B S^L P_A\| \le L\tau$) and heterogeneous nonlinear Lipschitz composition.
 
 ![Figure 1 — Strictly Contractive BF16 Collapse and Two-Variable Theta(u/eps^2) Scaling](./figures/fig1_contractive_bf16_collapse.png)
 
@@ -235,7 +235,7 @@ All supporting Lean checks and package manifests run on CPU in under one minute:
 sha256sum -c SHA256SUMS.txt
 
 # 2. Build and check both supporting Lean 4.36.0 libraries
-(cd lean4/isp_strict_v3 && lake clean && lake build && lake env leanchecker IspStrictV3 && lake env lean CheckAxioms.lean)
+(cd lean4/residual_isolation_bounds && lake clean && lake build && lake env leanchecker ResidualIsolationBounds && lake env lean CheckAxioms.lean)
 (cd lean4/hilbnet_holonomy && lake clean && lake build && lake env leanchecker HilbNetHolonomy && lake env lean CheckAxioms.lean)
 
 # 3. Verify all reported numbers against local sealed JSONs (when sibling results are present)

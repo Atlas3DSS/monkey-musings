@@ -1,0 +1,33 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/15] Built HashChainedRollup.Model (809ms)
+✔ [4/15] Built HashChainedRollup.Invariants (865ms)
+✔ [6/15] Built HashChainedRollup.Invariants:c.o (117ms)
+✔ [7/15] Built HashChainedRollup (226ms)
+✔ [10/15] Built HashChainedRollup:c.o (58ms)
+✔ [11/15] Built HashChainedRollup.Model:c.o (1.3s)
+✔ [12/15] Built TraceReplay (387ms)
+✔ [14/15] Built TraceReplay:c.o (425ms)
+✔ [15/15] Built «rollup-replay»:exe (776ms)
+Build completed successfully (15 jobs).
+--- AXIOM AUDIT (19 theorems) ---
+'HashChainedRollup.gate_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.commit_or_keep_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.commit_or_keep_monotonicity_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.fork_preserves_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.verify_preserves_head_and_siblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.rollup_preserves_other_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.projection_depends_only_on_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.projection_invariant_across_begin_fork_verify' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HashChainedRollup.projection_invariant_across_failed_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.cold_store_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.cold_store_monotone_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.audit_completeness_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.audit_completeness_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.audit_completeness_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.rollup_evicts_evaluated_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.step_decreases_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.trace_length_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.bounded_dag_termination_from_init' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HashChainedRollup.beginStep_requires_committed_deps' depends on axioms: [propext, Classical.choice, Quot.sound]

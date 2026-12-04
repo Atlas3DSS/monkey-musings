@@ -12,7 +12,7 @@ Empirical study, five 300-DPI figures, programmatic digit-parity script, and sup
 ## Package Layout
 
 - [paper_residual_norm_isolation_and_linear_bridges.md](paper_residual_norm_isolation_and_linear_bridges.md) — Full technical note, result tables, honest failures/nulls, and limitations.
-- [lean4/isp_strict_v3/](lean4/isp_strict_v3/) & [lean4/hilbnet_holonomy/](lean4/hilbnet_holonomy/) — Supporting standalone Lean `4.36.0` proof scripts for exact binary rounding, telescoping bounds, and orthogonal loop closure.
+- [lean4/residual_isolation_bounds/](lean4/residual_isolation_bounds/) & [lean4/hilbnet_holonomy/](lean4/hilbnet_holonomy/) — Supporting standalone Lean `4.36.0` proof scripts for exact binary rounding, telescoping bounds, and orthogonal loop closure.
 - [figures/](figures/) — Five 300-DPI figures (`fig1`–`fig5`).
 - [verify_paper_numbers.py](verify_paper_numbers.py) — Programmatic digit-parity script checking all `288` reported metrics against sealed result JSONs.
 - [SHA256SUMS.txt](SHA256SUMS.txt) — Integrity manifest for the package.
@@ -24,7 +24,7 @@ Empirical study, five 300-DPI figures, programmatic digit-parity script, and sup
 sha256sum -c SHA256SUMS.txt
 
 # 2. Build and check both supporting Lean 4.36.0 libraries
-(cd lean4/isp_strict_v3 && lake clean && lake build && lake env leanchecker IspStrictV3 && lake env lean CheckAxioms.lean)
+(cd lean4/residual_isolation_bounds && lake clean && lake build && lake env leanchecker ResidualIsolationBounds && lake env lean CheckAxioms.lean)
 (cd lean4/hilbnet_holonomy && lake clean && lake build && lake env leanchecker HilbNetHolonomy && lake env lean CheckAxioms.lean)
 
 # 3. Optional (when local sibling result JSONs are present): verify all 288 reported metrics

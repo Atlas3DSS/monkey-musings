@@ -3,15 +3,15 @@
 
   Reads an exported JSON trace produced by `lean4_trace_bridge.py` from any
   `rollup_ledger.py` run, validates `isValidAcyclicPlan`, replays every action through
-  the machine-checked `MonkeysnarksRollup.step` kernel, asserts exact parity with
+  the machine-checked `HashChainedRollup.step` kernel, asserts exact parity with
   Python's committed head & Merkle root, and rejects any malformed, non-monotonic,
   stale-root, or budget-violating trace.
 -/
 import Lean.Data.Json
-import MonkeysnarksRollup
+import HashChainedRollup
 
 open Lean
-open MonkeysnarksRollup
+open HashChainedRollup
 
 def getStr (j : Json) (k : String) : Except String String := do
   let v ← j.getObjVal? k

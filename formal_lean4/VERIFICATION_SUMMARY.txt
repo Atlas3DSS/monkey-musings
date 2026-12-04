@@ -7,7 +7,7 @@ Toolchain: leanprover/lean4:v4.36.0
 - **sovereign_dc_econ_proof**: 16 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **off_manifold_compact**: 13 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **fractal_transition**: 16 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
-- **monkeysnarks_rollup**: 19 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **hash_chained_rollup**: 19 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **verified_ledger_security**: 19 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **omni_wallet_formal**: 64 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **thucydides_trap**: 21 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)

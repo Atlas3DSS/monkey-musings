@@ -1,6 +1,0 @@
-name = "isp_strict_v3"
-version = "0.1.0"
-defaultTargets = ["IspStrictV3"]
-
-[[lean_lib]]
-name = "IspStrictV3"

@@ -38,7 +38,7 @@ flowchart LR
 
 | Layer | Primitive | Zero-Knowledge? | Measured Check Cost | Failure Modes Addressed | Supporting Proof Scripts | Artifact Pointer |
 |---|---|---|---|---|---|---|
-| **Layer 1A: Hash-Chained Branch Rollup** | Merkle KV root + SHA-256 chain + CRC32C page check | **No** (local host integrity and compactness only) | `4.18–5.27 µs` verify; `0.591 µs` replay reject *(3-receipt test)* | Context bloat, silent parent mutation, cross-root replay, 1-bit parked KV corruption | [`formal_lean4/monkeysnarks_rollup/`](../formal_lean4/monkeysnarks_rollup/) | [`atlas-ingine/docs/evidence/05_monkeysnarks/`](https://github.com/Atlas3DSS/atlas-ingine/tree/main/docs/evidence/05_monkeysnarks) |
+| **Layer 1A: Hash-Chained Branch Rollup** | Merkle KV root + SHA-256 chain + CRC32C page check | **No** (local host integrity and compactness only) | `4.18–5.27 µs` verify; `0.591 µs` replay reject *(3-receipt test)* | Context bloat, silent parent mutation, cross-root replay, 1-bit parked KV corruption | [`formal_lean4/hash_chained_rollup/`](../formal_lean4/hash_chained_rollup/) | [`atlas-ingine/docs/evidence/`](https://github.com/Atlas3DSS/atlas-ingine/tree/main/docs/evidence) |
 | **Layer 1B: Blind-Eye Evaluation & Monotonic Rollback** | Frozen checkpoint `t*` + isolated slices + `killedProofIds` tombstone + `<= B`-token escalation | **No** (state noninterference and monotonic commit-or-keep) | Host state-machine transition + deterministic checker | Sibling contamination, stale proof resurrection, retry regression, unbounded retries | [`formal_lean4/verified_ledger_zk/`](../formal_lean4/verified_ledger_zk/) (`BlindEyes.lean`, `SnarkKill.lean`) | [`formal_lean4/verified_ledger_zk/VerifiedLedgerZK/SnarkKill.lean`](../formal_lean4/verified_ledger_zk/VerifiedLedgerZK/SnarkKill.lean) |
 | **Layer 2: External Groth16 Audit Bridge** | BN254 Groth16 over Circom `2.1.6` R1CS (`VerifiedLedgerPolicyV2(64)`) + Solidity `0.8.24` | **Yes** (hides raw ledger rows, prompts, traces, and `bits 32..63`) | Constant-size Groth16 proof (`zk_compliance_proof.json`) | Third-party compliance checks without exposing proprietary inputs or local rules | [`formal_lean4/ledger_constitution/`](../formal_lean4/ledger_constitution/) | [`papers/companion/ledger_constitution/`](../papers/companion/ledger_constitution/), [`zk_identity_and_voting/v2/`](../zk_identity_and_voting/v2/) |
 
@@ -50,9 +50,9 @@ flowchart LR
 
 Supporting Lean `4.36.0` scripts under `formal_lean4/` check the abstract state-machine invariants below with standard core axioms and can be replayed via `./formal_lean4/verify_all_lean4.sh`.
 
-### A. Hash-Chained Branch Rollup (`MonkeysnarksRollup`)
+### A. Hash-Chained Branch Rollup (`HashChainedRollup`)
 
-Source: [`Model.lean`](../formal_lean4/monkeysnarks_rollup/MonkeysnarksRollup/Model.lean), [`Invariants.lean`](../formal_lean4/monkeysnarks_rollup/MonkeysnarksRollup/Invariants.lean), [`TraceReplay.lean`](../formal_lean4/monkeysnarks_rollup/TraceReplay.lean).
+Source: [`Model.lean`](../formal_lean4/hash_chained_rollup/HashChainedRollup/Model.lean), [`Invariants.lean`](../formal_lean4/hash_chained_rollup/HashChainedRollup/Invariants.lean), [`TraceReplay.lean`](../formal_lean4/hash_chained_rollup/TraceReplay.lean).
 
 - **State structures:** `StepSpec { stepId, dependsOn, requiredInvariants, maxRetries, maxBranches }` inside `PlanDAG`; `VerificationReceipt { stepId, branchId, parentRoot, codeHash, receiptHash, diagnosticsHash, passed, passedInvariants, scoreMicro }`; `CommittedArtifact`; `BranchOverlay`; and `LedgerState { plan, head, merkleRoot, budgets, activeBranches, coldStore }`.
 - **Transitions:**
@@ -90,9 +90,9 @@ Source: [`papers/companion/ledger_constitution/zk_prover_bridge.js`](../papers/c
 
 ## 5. Measured Mechanism Test and Boundaries
 
-### Runtime Mechanism Check (`atlas-ingine` `05_monkeysnarks`, `RTX 3090`, `Inkling-2-Mini`)
+### Runtime Mechanism Check (`atlas-ingine` Hash-Chained Rollup Evidence, `RTX 3090`, `Inkling-2-Mini`)
 
-Source: [`evidence_table.md`](https://github.com/Atlas3DSS/atlas-ingine/blob/main/docs/evidence/05_monkeysnarks/evidence_table.md). Scope: single synthetic 95-section archive (`5,451` tokens, `22` copy-on-write pages, `89.31 MB`, `1` coordinator and `3` subagents).
+Source: [`atlas-ingine/docs/evidence/`](https://github.com/Atlas3DSS/atlas-ingine/tree/main/docs/evidence). Scope: single synthetic 95-section archive (`5,451` tokens, `22` copy-on-write pages, `89.31 MB`, `1` coordinator and `3` subagents).
 
 - **Observed (Launch 3 of 3 after binary rebuild; Launches 1–2 exited `1` / `FAIL`):**
   - `14/14` exit checks passed on Launch 3 (`exit 0`).
@@ -104,6 +104,16 @@ Source: [`evidence_table.md`](https://github.com/Atlas3DSS/atlas-ingine/blob/mai
   - Rejection of an unprompted model-generated adversarial claim (the adversarial subagent refused the prompt in Launch 3).
   - Asymptotic scaling of verify latency (only `3` receipts of `60–119` tokens were timed).
   - Controlled `N = 16`-stream multi-arm context-rot curves separating host-ledger closure from note formatting and reopening (protocol frozen at `4dbd064ce55d`; runs pending).
+
+### Empirical Boundary Addendum: Weak Online Verifiers and Rollback Saturation (`2026-12-03`)
+
+Two subsequent empirical audits define where verify-and-retry rollups fail to shift the verified Pareto frontier:
+
+1. **Weak online verifiers collapse below single-pass Greedy (`GSM8K` vs. `HumanEval+`):** Replaying live SQLite verify-and-retry ledgers (sealed protocol `sha256: 10a42fca16c6`) splits sharply by online gate strength:
+   - **`HumanEval+` (`n = 164`, executable syntax + public docstring tests):** Lifts verified Pass@1 from `75.00%` (`123/164`) to **`79.27%`** (`130/164`, `+4.27 pp`) at **`1.311`** mean calls (`67.22%` fewer calls than flat `Bo4` at `4.000` calls, `81.10%`), staying on the Pareto frontier.
+   - **`GSM8K` (`n = 200`, format and local equation-arithmetic gate only):** Every wrong reasoning setup with internally consistent arithmetic cleared the online gate (`TP = 170, FP = 29, FN = 1, TN = 0`, online false-acceptance **`alpha_online = 100.0%`**), yielding **`+0.00 pp`** verified accuracy gain (`85.50%` = `171/200` vs. `85.50%` Greedy) at **`1.035`** mean calls—**strictly Pareto-dominated by Greedy**.
+   - **Live parser-defect false kills (`beta_online > 0`):** Three valid solutions were falsely tombstoned across all `4` attempts by verifier parser defects (`HumanEval/80`, `HumanEval/47`, `GSM8K/109`), giving measured false-kill rates of **`1.54%`** (`2/130`) on `HumanEval+` and **`0.59%`** (`1/171`) on `GSM8K`.
+2. **Closed-loop rollback saturation and AST-valid bypass (`Qwen3.5-4B` Stage 1):** Across `3` closed-loop self-training cycles (`t = 0..3`), `1` pre-existing `t = 0` AST policy violation triggered monotonic rollback to zero-initialized `G_0` weights every cycle (`0.0` macro gain, `71.09%` flat; `0.0000` active waking KLD confounded by rollback). Rollout logs also captured `1` AST-valid shortcut passing inline example assertions without triggering forbidden-import or hardcoded-literal AST checks (`2/24` = `8.33%` reward hacks), providing a live `Wall #2` witness.
 
 ### Security and Epistemic Limitations
 

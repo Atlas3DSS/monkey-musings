@@ -64,7 +64,7 @@ Headline owned-card rows below use **Dec 2026 live supply-shock pricing** (`$16,
 | `1× PRO 6000` (`$16,000`, `4 yr`) — **`SGLang 0.5.9`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | No | `12.35` | `421.72 W` (`434.85`) | `$5,948.60` | `$50.90 / $30.54 / $21.81` | `0.0293` |
 | `1× PRO 6000` (`$16,000`, `4 yr`) — **`vLLM 0.34.0`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `19.04` | `473.78 W` (`475.03`) | `$6,009.49` | `$33.36 / $20.01 / $14.30` | `0.0402` |
 | `1× PRO 6000` (`$16,000`, `4 yr`) — **`SGLang 0.5.23`** (900s)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `69.83` | `431.40 W` (`448.34`) | `$5,959.92` | `$9.02 / $5.41 / $3.87` | `0.1619` |
-| `1× PRO 6000` (`$16,000`, `4 yr`) — **`atlas-ingine`** (PR #124)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `13.72` | `329.30 W` (`348.83`) | `$5,840.52` | `$45.01 / $27.00 / $19.29` | `0.0417` |
+| `1× PRO 6000` (`$16,000`, `4 yr`) — **`atlas-ingine`** (PR #127)* | `MEASURED_SILICON` | `Qwen3.8-27B` | Yes | `23.41` | `390.31 W` (`—`) | `$5,911.87` | `$26.69 / $16.02 / $11.44` | `0.0600` |
 | `1× Tesla V100` (`$1,800`, `3 yr`) — **`atlas-ingine`**† | `HYBRID` | `Inkling-2-Mini` | Yes | `43.23`† | `220.00 W`† | `$1,176.70` | `$2.88 / $1.73 / $1.23` | `0.1965` |
 
 **Dec 2026 Supply-Shock & Turnkey CapEx Sensitivity (`atlas-ingine`, `Inkling-2-Mini`, exact same `4`-yr formula):**
@@ -79,7 +79,7 @@ Headline owned-card rows below use **Dec 2026 live supply-shock pricing** (`$16,
 | **`1× RTX 4090` — Dec 2026 NIB retail street (headline)** | **`$4,000`** | **`$1,765.84`** | **`$0.20`** | **`$2.14 / $1.29 / $0.92`** | **`54.5×` cheaper** |
 | `1× RTX 4090` — Full turnkey 4090 host | `$5,500` | `$2,260.84` | `$0.26` | `$2.74 / $1.65 / $1.18` | `42.6×` cheaper |
 
-*\*Cross-family baselines (`Qwen3.8-27B` dense vs `Inkling-2-Mini` sparse MoE). †Zero-egress V100 run measures `86.47 tok/s` decode and `13,256 MiB` VRAM with `0` logged power fields (`0.50×` prefill duty and `220 W` GPU draw are explicit hybrid estimates).*
+*\*Cross-family baselines (`Qwen3.8-27B` dense vs `Inkling-2-Mini` sparse MoE). The `PR #127` row (commit `403c5db`, merged as `419f888`, `64` valid AgentX requests, `390.31 W` scored mean; full-window watts not separately logged) supersedes the earlier `PR #124` measurement (`13.72` tok/s, `329.30 W`, `$27.00/1M` at 50%), beating `vLLM 0.34.0` (`$20.01/1M`) while still trailing `SGLang 0.5.23` (`$5.41/1M`). †Zero-egress V100 run measures `86.47 tok/s` decode and `13,256 MiB` VRAM with `0` logged power fields (`0.50×` prefill duty and `220 W` GPU draw are explicit hybrid estimates).*
 
 **Live `1× NVIDIA B300 SXM6 AC (sm_103a)` Cloud Calibration (`CALIBRATED_1XB300_MEASURED`, `$10.9847/hr` paid rate, `275,040 MiB` HBM3e):**
 - Official `900s` AgentX (`atlas-ingine@cf3313b3`, `c=4`, `max_ctx=589,824`, `rc=0`, `144/144` OK): `140.23 tok/s` agg (`400.18 tok/s/user` avg, `p99=644.5`, `TTFT p50=268.5 ms`), `416.12 W` scored mean (`67.66%` util, `~32.3%` idle), `93.57 GiB` peak VRAM → **`$21.76/1M`** at 100%-duty cloud rental.
@@ -151,7 +151,23 @@ A recurring objection to community-owned AI compute is grid strain during season
 
 ---
 
-## 6. Epistemic Boundaries & Limitations
+## 6. Post-Publication Boundary Addendum: Two-Sided EA/EC Steelman and Backlog Falsification (`2026-12-03`)
+
+Two subsequent empirical studies tested pure Effective Capitalism (EC), pure Effective Altruism / public funding (EA), and hybrid Verified-Ledger controls head-to-head across public registries (`ClinicalTrials.gov` v2, `ForecastBench`, `OSF` Replication Markets, `EvalPlus`, `ggml-org/llama.cpp`, and `vllm-project/vllm`) to establish exact boundaries where market incentives break and where hybrid governance overhead loses.
+
+| Public Archive & Test | Where Market / EC Leads | Verified Boundary Where Pure EC or Naive Pruning Breaks |
+|---|---|---|
+| **ClinicalTrials.gov v2** (`N = 4,792` status + `N = 12,000` Phase 1–3) | `INDUSTRY` prunes terminated trials on scientific grounds `2.5×–4.0×` more often (`22.82%` in `2k` / `26.38%` in `12k` vs. `5.72%` / `10.61%` `OTHER` and `6.15%` / `8.26%` `NIH`) | `INDUSTRY` posts the **worst `SUSPENDED` zombie-parking rate** (`57.78%` unverified `>= 3 yr`, `40.99%` `>= 5 yr`, `n = 405`) vs. `OTHER` (`46.66%`, `p = 0.001`) and **`NIH` (`13.16%`, `5/38`)**; `73.62%`–`77.18%` of `INDUSTRY` terminations are `OPS_CENSORED`. `NIH` leads Phase-1 exploratory share (`45.63%` vs. `36.92%` `INDUSTRY` / `28.61%` `OTHER`) and terminated `v = 1` results posting (`58.46%` vs. `45.07%` / `33.05%`). |
+| **ForecastBench** (`ALL N = 34,872`, matched `n = 57`) & **OSF** (`N = 103`) | Pooled Markets (`n = 1,538`, `Brier = 0.08574`) beat pooled Superforecasters (`0.11840`) and Public Crowds (`0.15449`), and beat academic surveys `70`–`33` on OSF `r2c73` | On exact question-matched `2024-07-21` long-horizon questions (`n = 57`), calibrated Superforecaster medians reverse the order and beat Prediction Markets **`43`–`13`–`1`** (`Brier = 0.08302` vs. `0.12861`, `diff = +0.04559`, `p = 0.01199`). |
+| **GitHub Trackers** (`llama.cpp` + `vLLM`, `N = 2,800` issues) | `llama.cpp` clean human closures finish faster (`45.29 h` vs. `332.37 h` median) | Linear backlog-clutter knees were **falsified** (`vLLM` `K_open` up to `2,141`, TTFR Spearman `rho = -0.068`, `p = 0.597`). Indexed triage (`vLLM`, `n = 1,360` closed) achieves **`64.12%`** clean human closure (`2.79%` reopen) vs. **`50.76%`** under aggressive stale-bot culling (`llama.cpp`, `n = 1,377`: `49.24%` bot `OPS_CENSORED`, `4.43%` reopen; `+13.36 pp`, `p = 0.001`). |
+| **EvalPlus Frontier** (`pass_plus >= 70%`, `214` evals) | Market competition pushes raw capability (`88.58%` vs. `81.34%` base pass) | Proprietary API models (`n = 21` evals) still exhibit higher weak-verifier leakage (`alpha_weak = 0.45668`) than open-weight models (`n = 27`, `0.26982`, `p = 0.001`); both leak roughly half of failing `MBPP+` tasks (`59.07%` vs. `48.97%`). |
+
+- **Hybrid governance overhead boundary:** Formal analysis (`Lean 4.36.0`, `12` theorems, zero `Classical.choice`) proves hybrid governance strictly reduces net welfare below Pure EC whenever overhead exceeds prevented externality damage (`c_gov > c_gov*`), and performs strictly worst of all three regimes when the gate is captured (`L_cap > 0`).
+- **Minimal Viable Overlap:** Only three shared invariants are formally necessary (`v = 1` failure tombstones, `OPS_CENSORED`-separated pruning, and `P_test > 0` external spot-checks with correlation tripwires); domain allocation choices outside those three invariants are strictly better left unconstrained.
+
+---
+
+## 7. Epistemic Boundaries & Limitations
 
 1. **Affordability screen vs. realized municipal demand:** The `50/50` state-average `<1%` DS / `<2%` all-in screen establishes affordability strictly under stated pooling, `6.5%` municipal rate, and civic-anchor budget assumptions. It does **not** prove any individual county has uncommitted tax headroom, municipal bond-issuance capacity, or realized productivity savings exceeding cost (tested in the companion 90-day field pilot protocol in [`../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md`](../effective_governance/FRACTAL_GOVERNANCE_AND_SOVEREIGN_COMPUTE.md)).
 2. **Per-row epistemic classes (`MEASURED` vs `HYBRID` vs `PARAMETRIC`):** `1× RTX 4090`, `1× PRO 6000`, and `1× B300` rows reflect direct scored-window hardware measurements; `8× B300` and `GB300` rows are hybrid multi-GPU scalings from `1× B300`; `8× B200` and high-batch (`225/275 tok/s/GPU`) rows are parametric sensitivity bounds, not measured 8-GPU benchmarks.
