@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "prospective_cross_substrate_falsification_20261205",
+  "prior": "ASSUME_FALSE",
+  "certifies_zero_unknowns": false,
+  "ethical_scope": {
+    "read_only_observation_only": true,
+    "price_or_trading_predictions": false,
+    "individual_address_or_user_accusations": false,
+    "output_granularity": "aggregate_behavioral_signatures_and_detector_false_positive_rates_only"
+  },
+  "ethereum_anchor": {
+    "network": "ethereum-mainnet",
+    "rpc_endpoint": "https://ethereum-rpc.publicnode.com",
+    "query_tag": "finalized",
+    "block_number": 26562845,
+    "block_hash": "0x02c2a34fe0ea0a2e0da6b2fefbbd718c1293c8ce5f949bdc57249f4d3c9a873d",
+    "block_timestamp_utc": "2026-12-05T08:41:59Z",
+    "block_timestamp_unix": 1796460119
+  },
+  "future_evaluation_windows": {
+    "ethereum_main_30d": {
+      "block_start": 26570045,
+      "block_end": 26786045,
+      "block_count": 216000,
+      "safety_buffer_blocks_after_anchor": 7200,
+      "prequential_days": 29,
+      "blocks_per_day_nominal": 7200
+    },
+    "ethereum_day30_mega_blind": {
+      "block_start": 26786046,
+      "block_end": 26836445,
+      "block_count": 50400,
+      "nominal_days": 7
+    },
+    "staggered_30_horizon_tracks": {
+      "horizons_days": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30],
+      "resolution_cadence": "one_track_per_day_for_30_days",
+      "per_track_eval_window_days": 1,
+      "per_track_eval_blocks_eth": 7200,
+      "final_block_track30_eval_end": 26793245,
+      "scaling_covariates": ["state_size_N", "active_nodes_Y", "activity_rate_Z_per_day", "effective_rank_K_eff"]
+    },
+    "wikipedia_protection_90d": {
+      "source": "English Wikipedia CC-BY-SA Action API (logevents: protect/protect + revisions)",
+      "start_utc": "2026-12-06T00:00:00Z",
+      "end_utc": "2027-03-06T00:00:00Z",
+      "start_unix": 1796515200,
+      "end_unix": 1804291200
+    },
+    "x_community_notes_30d": {
+      "source": "Official public X Community Notes daily TSV dumps (notes, ratings, noteStatusHistory)",
+      "start_utc": "2026-12-06T00:00:00Z",
+      "end_utc": "2027-01-05T00:00:00Z",
+      "start_millis": 1796515200000,
+      "end_millis": 1799107200000
+    },
+    "ethereum_ecosystem_dao_governance_60d": {
+      "source": "Public Snapshot / on-chain Governor logs (ENS, Arbitrum, Optimism, Aave, Uniswap)",
+      "start_utc": "2026-12-06T00:00:00Z",
+      "end_utc": "2027-02-04T00:00:00Z",
+      "start_unix": 1796515200,
+      "end_unix": 1801699200
+    }
+  },
+  "prior_audited_baseline_digests": {
+    "community_notes_and_wikipedia_natural_experiment": "1031e95ed20b8b9e3e7ca34f77704b5515c554402708dad77f6d13bd93189b11",
+    "detrended_bandpass_surrogate_calibration": "12eab53f993b50ff732f9496e32bfddbe2bee6c298ccc0d415e35a14de04659a",
+    "empirical_welch_effective_rank_orthogonality": "be44dcd91d288cc448a030d71ed14b06394b29b9fcaa2f6f4ad365e6fc1ed43a",
+    "governance_hostile_falsification_swissvotes_vdem_ccp": "da40f680927011f9ea0f37230e5891b7a7b63db8f0051bb194726673407bdefd"
+  }
+}
