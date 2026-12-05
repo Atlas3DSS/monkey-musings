@@ -1,7 +1,9 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [2/7] Built FractalTransition (3.0s)
-✔ [5/7] Built Witnesses (2.0s)
+✔ [2/7] Built FractalTransition (1.5s)
+✔ [5/7] Built Witnesses (515ms)
 Build completed successfully (7 jobs).
+leanchecker PASS: FractalTransition
+leanchecker PASS: Witnesses
 --- AXIOM AUDIT (16 theorems) ---
 'FractalTransition.lockinStepPre_ge' depends on axioms: [propext, Quot.sound]
 'FractalTransition.lockinAfterK_monotone' depends on axioms: [propext, Quot.sound]

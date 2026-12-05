@@ -1,0 +1,9 @@
+import HumanAiThreeZone1251
+
+open HumanAiThreeZone1251
+
+#print axioms cost_of_human_direct_iff
+#print axioms cost_of_no_human_iff
+#print axioms mutual_error_cutting_and_sycophancy_collapse
+#print axioms three_zone_partition_and_energy_cap
+#print axioms w_both_sides_three_zone_and_battery

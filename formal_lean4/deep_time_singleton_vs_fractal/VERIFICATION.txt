@@ -1,7 +1,8 @@
-=== lake build ===
-✔ [2/4] Built DeepTimeSingletonVsFractal (4.4s)
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built DeepTimeSingletonVsFractal (714ms)
 Build completed successfully (4 jobs).
-=== #print axioms ===
+leanchecker PASS: DeepTimeSingletonVsFractal
+--- AXIOM AUDIT (26 theorems) ---
 'DeepTimeSingletonVsFractal.singleton_monoculture_flattening' depends on axioms: [propext]
 'DeepTimeSingletonVsFractal.singleton_superlinear_oversight_unsustainable' does not depend on any axioms
 'DeepTimeSingletonVsFractal.singleton_drifted_is_absorbing' does not depend on any axioms

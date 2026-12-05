@@ -1,0 +1,7 @@
+name = "FalsieTruthieDuality"
+version = "1.0.0"
+defaultTargets = ["FalsieTruthieDuality"]
+
+[[lean_lib]]
+name = "FalsieTruthieDuality"
+roots = ["FalsieTruthieDuality"]

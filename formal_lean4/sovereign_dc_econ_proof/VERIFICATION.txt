@@ -1,6 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [2/4] Built SovereignDCEconProof (1.6s)
+✔ [2/4] Built SovereignDCEconProof (679ms)
 Build completed successfully (4 jobs).
+leanchecker PASS: SovereignDCEconProof
 --- AXIOM AUDIT (16 theorems) ---
 'SovereignDCEconProof.consensus_two_way_symmetry' does not depend on any axioms
 'SovereignDCEconProof.capital_cannot_coerce_provincialism_or_ballot' depends on axioms: [propext, Quot.sound]

@@ -1,3 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built ThucydidesTrap (2.2s)
+Build completed successfully (4 jobs).
+leanchecker PASS: ThucydidesTrap
+--- AXIOM AUDIT (21 theorems) ---
 'ThucydidesTrap.unipolar_chokepoint_first_strike_dominates' does not depend on any axioms
 'ThucydidesTrap.intrusive_inspection_forces_sovereignty_defection' depends on axioms: [propext, Quot.sound]
 'ThucydidesTrap.ideological_root_capture_fractures_treaty' does not depend on any axioms

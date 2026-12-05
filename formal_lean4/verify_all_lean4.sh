@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Author: Atlas 3D | License: Apache-2.0
-# Standalone clean-room verifier for all 11 Lean 4.36.0 formal suites in formal_lean4/.
+# Standalone clean-room verifier for all 16 Lean 4.36.0 formal suites in formal_lean4/.
 #
 # For every suite:
 #   1. Copies source files (excluding any .lake cache) into a fresh temp directory.
 #   2. Runs `lake build` and fails on any build error OR compiler warning.
-#   3. Runs `lake env lean CheckAxioms.lean` and audits every reported theorem:
+#   3. Runs `leanchecker` over every imported library module.
+#   4. Runs `lake env lean CheckAxioms.lean` and audits every reported theorem:
 #      - Rejects `sorryAx` and any non-core axiom.
 #      - Allows ONLY pure Lean 4 core axioms: propext, Classical.choice, Quot.sound (or none).
 #   4. Reports exact per-suite and total verified theorem counts (leaves 0 .lake/ caches behind).
@@ -48,6 +49,11 @@ SUITES=(
   thucydides_trap
   human_ecology_floor
   deep_time_singleton_vs_fractal
+  kinetic_proofreading_two_pole
+  human_ai_three_zone
+  negcut_crossover_tw1
+  falsie_truthie_gradient_duality
+  warlord_containment_mvg_mvd
 )
 
 TMP_ROOT="$(mktemp -d)"
@@ -94,6 +100,18 @@ for suite in "${SUITES[@]}"; do
     echo "ERROR: compiler warnings detected in $suite" >&2
     exit 1
   fi
+
+  CHECKER_LOG="$TMP_ROOT/${suite}_checker.log"
+  : > "$CHECKER_LOG"
+  while IFS= read -r mod; do
+    [[ -z "$mod" ]] && continue
+    if ! LEAN_PATH=".lake/build/lib/lean" leanchecker "$mod" >>"$CHECKER_LOG" 2>&1; then
+      cat "$CHECKER_LOG" >&2
+      echo "ERROR: leanchecker failed for $mod in $suite" >&2
+      exit 1
+    fi
+    echo "leanchecker PASS: $mod" >>"$CHECKER_LOG"
+  done < <(grep -E '^import[[:space:]]+' CheckAxioms.lean | awk '{print $2}')
 
   AXIOM_LOG="$TMP_ROOT/${suite}_axioms.log"
   if ! lake env lean CheckAxioms.lean >"$AXIOM_LOG" 2>&1; then
@@ -170,6 +188,7 @@ PY
     {
       echo "$LEAN_VER"
       grep -v '^info:' "$BUILD_LOG" || true
+      cat "$CHECKER_LOG"
       echo "--- AXIOM AUDIT ($SUITE_COUNT theorems) ---"
       cat "$AXIOM_LOG"
     } > "$src/VERIFICATION.txt"

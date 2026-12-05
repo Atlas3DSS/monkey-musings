@@ -1,0 +1,10 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built WarlordContainment (1.1s)
+Build completed successfully (4 jobs).
+leanchecker PASS: WarlordContainment
+--- AXIOM AUDIT (5 theorems) ---
+'WarlordContainment.warlord_win_iff_any_W1_to_W5' depends on axioms: [propext, Quot.sound]
+'WarlordContainment.verified_efficiency_collapses_q_star' depends on axioms: [propext, Quot.sound]
+'WarlordContainment.immune_containment_window_iff' depends on axioms: [propext, Quot.sound]
+'WarlordContainment.irreducible_catastrophe_and_coercion_limits' depends on axioms: [propext, Quot.sound]
+'WarlordContainment.w_rollout_window_and_limits' does not depend on any axioms

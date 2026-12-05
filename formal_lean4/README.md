@@ -4,7 +4,7 @@
 > **Author:** Atlas 3D  
 > **License:** Apache-2.0 (all `.lean`, `lakefile.*`, and `verify_all_lean4.sh` files); CC0 1.0 Universal (documentation).
 
-This directory contains eleven standalone Lean `4.36.0` verification suites covering the abstract state-machine, financial-accounting, cryptographic-protocol, and dynamical-system models referenced by the companion papers in this repository. Each suite compiles from scratch against Lean `4.36.0` core (`leanprover/lean4:v4.36.0`) with no external Mathlib dependencies. Every theorem is scoped strictly to its abstract Lean model and does not constitute a machine-checked refinement proof to Circom R1CS constraints, EVM bytecode, or C++/Python runtime code.
+This directory contains sixteen standalone Lean `4.36.0` verification suites covering the abstract state-machine, financial-accounting, cryptographic-protocol, and dynamical-system models referenced by the companion papers in this repository. Each suite compiles from scratch against Lean `4.36.0` core (`leanprover/lean4:v4.36.0`) with no external Mathlib dependencies. Every theorem is scoped strictly to its abstract Lean model and does not constitute a machine-checked refinement proof to Circom R1CS constraints, EVM bytecode, or C++/Python runtime code.
 
 ## One-Command Clean-Room Verification
 
@@ -12,7 +12,7 @@ This directory contains eleven standalone Lean `4.36.0` verification suites cove
 ./verify_all_lean4.sh
 ```
 
-`verify_all_lean4.sh` copies each suite (excluding any `.lake` cache) into an isolated temporary directory, runs `lake build`, rejects any compiler warning or error, runs `lake env lean CheckAxioms.lean`, and verifies every theorem's `#print axioms` output against Lean 4 core only (`propext`, `Classical.choice`, `Quot.sound`, or no axioms; zero `sorryAx` and zero custom axioms), leaving `0` `.lake/` directories behind.
+`verify_all_lean4.sh` copies each suite (excluding any `.lake` cache) into an isolated temporary directory, runs `lake build`, rejects any compiler warning or error, runs `leanchecker` over every imported module, runs `lake env lean CheckAxioms.lean`, and verifies every theorem's `#print axioms` output against Lean 4 core only (`propext`, `Classical.choice`, `Quot.sound`, or no axioms; zero `sorryAx` and zero custom axioms), leaving `0` `.lake/` directories behind.
 
 ## Suite Inventory (`VERIFICATION_SUMMARY.txt`)
 
@@ -29,7 +29,12 @@ This directory contains eleven standalone Lean `4.36.0` verification suites cove
 | **[`thucydides_trap/`](thucydides_trap/)** | `21` | Symmetric four-pole constitutional binding (`S_4` permutation invariance over `Pole`), 6-guard corridor reachability, single-guard-drop failure proofs, and exogenous-kinetic / correlated-TCB / coerced proxy-human scope boundaries (constructive core, no `Classical.choice`) |
 | **[`human_ecology_floor/`](human_ecology_floor/)** | `22` | `11` negative adversarial failure theorems (ZK zero-day, CSCA compromise, coerced proxy-human quorum, regulatory GPU ban, privacy-vs-liveness vise) and `11` conditional positive human-bandwidth anchoring invariants |
 | **[`deep_time_singleton_vs_fractal/`](deep_time_singleton_vs_fractal/)** | `26` | Deep-time singleton drift/oversight scaling, polycentric anarchy cascades, Partition A vs Partition B federated fractal invariants, and coerced-signer / kinetic-seizure scope boundaries (constructive core, no `Classical.choice`) |
-| **Total** | **`284`** | **11/11 suites pass clean-room `lake build` and axiom checks (`0` warnings, `0` errors)** |
+| **[`kinetic_proofreading_two_pole/`](kinetic_proofreading_two_pole/)** | `39` | Finite-depth orthogonal kinetic proofreading (`m*`), `1 / rho` correlated ceiling, `2x2` input-confidence veto + `Hold+Verify` dominance, negative-VOI context pollution vs. KV-snapshot isolation, and two-sided lamppost bracket (`39` primary audited declarations / `76` total public theorems including rational helpers; constructive core, no `Classical.choice`) |
+| **[`human_ai_three_zone/`](human_ai_three_zone/)** | `5` | Exact three-zone decision partition (`Human-Direct`, `Machine-Only`, `Co-Proofreading`), mutual error cutting vs. sycophancy collapse, and `1 / s_A` human battery cap (`ANALYTIC_EXACT_BOUND_AND_SWEEP_ONLY`, constructive core, no `Classical.choice`) |
+| **[`negcut_crossover_tw1/`](negcut_crossover_tw1/)** | `4` | Bidirectional negative-cut utility crossover, sub-linear `TW1` hub-degree bound, and self-referential loop collapse vs. drift contraction (constructive core, no `Classical.choice`) |
+| **[`falsie_truthie_gradient_duality/`](falsie_truthie_gradient_duality/)** | `5` | Three-statement gradient duality (`orthogonal` signal vs. `correlated` noise), discrete plateau-bisection failure-island miss barrier, and monotonic `commitOrKeep` ratchet dominance (constructive core, no `Classical.choice`) |
+| **[`warlord_containment_mvg_mvd/`](warlord_containment_mvg_mvd/)** | `5` | Five bypass channels (`W1`–`W5`), `q* -> 0` efficiency collapse under zero-defect verification, `[MVG, MAXVG] x [MVD, MAXVD]` containment window, and coercion/single-shot limits (`ANALYTIC_GAME_THEORETIC_ROLLOUT_MODEL_ONLY`, `sociological_guarantee = false`; constructive core, no `Classical.choice`) |
+| **Total** | **`342`** | **16/16 suites pass clean-room `lake build`, `leanchecker`, and axiom checks (`0` warnings, `0` errors)** |
 
 ## Epistemic Scope
 

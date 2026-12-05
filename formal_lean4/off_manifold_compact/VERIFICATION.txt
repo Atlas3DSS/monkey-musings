@@ -1,6 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [2/4] Built OffManifoldCompact (2.1s)
+✔ [2/4] Built OffManifoldCompact (1.3s)
 Build completed successfully (4 jobs).
+leanchecker PASS: OffManifoldCompact
 --- AXIOM AUDIT (13 theorems) ---
 'OffManifoldCompact.e1_fork_bomb_dilutes_headcount_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OffManifoldCompact.e4_zombie_oligarchy_starves_entrants' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,9 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built NegCutCrossover (1.0s)
+Build completed successfully (4 jobs).
+leanchecker PASS: NegCutCrossover
+--- AXIOM AUDIT (4 theorems) ---
+'NegCutCrossover.negative_cut_crossover_iff' depends on axioms: [propext, Quot.sound]
+'NegCutCrossover.tw1_hub_degree_bound' depends on axioms: [propext, Quot.sound]
+'NegCutCrossover.zoop_loop_collapse_iff' depends on axioms: [propext, Quot.sound]
+'NegCutCrossover.w_negcut_tw1_zoop_witnesses' does not depend on any axioms

@@ -1,6 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [2/4] Built LedgerConstitution (9.0s)
+✔ [2/4] Built LedgerConstitution (6.3s)
 Build completed successfully (4 jobs).
+leanchecker PASS: LedgerConstitution
 --- AXIOM AUDIT (15 theorems) ---
 'LedgerConstitution.prompt_channel_non_monotonic_under_injection' does not depend on any axioms
 'LedgerConstitution.stateless_guard_fails_multistep_composition' depends on axioms: [propext]

@@ -1,0 +1,9 @@
+import FalsieTruthieDuality
+
+open FalsieTruthieDuality
+
+#print axioms truthie_zero_residual_floor
+#print axioms falsie_compass_iff_orthogonal
+#print axioms truthie_gradient_extraction_iff
+#print axioms ratchet_compass_strict_dominance
+#print axioms w_duality_and_hostile_attacks

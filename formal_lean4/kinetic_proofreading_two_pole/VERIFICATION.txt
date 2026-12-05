@@ -1,0 +1,44 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/4] Built KineticProofreadingTwoPole1243 (5.0s)
+Build completed successfully (4 jobs).
+leanchecker PASS: KineticProofreadingTwoPole1243
+--- AXIOM AUDIT (39 theorems) ---
+'KineticProofreadingTwoPole1243.t_g1_neff_le_inv_rho' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_neff_lt_inv_rho_strict' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_neff_sat_at_one' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_neff_orthogonal_id' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_neff_strict_mono_m' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_neff_strict_anti_rho' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_geom_leak_strict_decay' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_stage_cost_strict_linear' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_marginal_loss_exact' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_marginal_strict_increasing' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_marginal_pos_from_bound' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_finite_mstar_exists' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g1_minimal_mstar_unique_strict_opt' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_answer_at_pout_one' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_input_veto_pure_iff' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_input_veto_mvq_iff' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_mvq_dominates_pure' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_dual_hold_abstain_dominates' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_dual_hold_abstain_zero_cost' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_dual_hold_verify_beats_ask_iff' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g2_dual_hold_verify_beats_answer_iff' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g3_voi_exact_factorization' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g3_negative_voi_iff' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g3_kv_snapshot_restores_nonneg_voi' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g3_kv_snapshot_strict_pos_voi' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g3_kv_snapshot_strictly_dominates_stacked' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_reff_strict_mono' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_reff_inv_rho_eqv_rcap' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_self_feedback_rcap_bound' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_external_breakout_exact' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_lamppost_bracket_narrowing' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.t_g4_lamppost_bracket_converse' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.w_g1_correlated_ceiling_vs_orthogonal' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.w_g1_mstar_both_sides' does not depend on any axioms
+'KineticProofreadingTwoPole1243.w_g2_input_veto_both_sides' does not depend on any axioms
+'KineticProofreadingTwoPole1243.w_g2_dual_hold_both_sides' does not depend on any axioms
+'KineticProofreadingTwoPole1243.w_g3_voi_both_sides_and_isolation' does not depend on any axioms
+'KineticProofreadingTwoPole1243.w_g4_breakout_both_sides' depends on axioms: [propext, Quot.sound]
+'KineticProofreadingTwoPole1243.w_g4_bracket_both_sides' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,7 @@
+name = "KineticProofreadingTwoPole1243"
+version = "1.0.0"
+defaultTargets = ["KineticProofreadingTwoPole1243"]
+
+[[lean_lib]]
+name = "KineticProofreadingTwoPole1243"
+roots = ["KineticProofreadingTwoPole1243"]

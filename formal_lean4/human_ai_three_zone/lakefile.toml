@@ -1,0 +1,7 @@
+name = "HumanAiThreeZone1251"
+version = "1.0.0"
+defaultTargets = ["HumanAiThreeZone1251"]
+
+[[lean_lib]]
+name = "HumanAiThreeZone1251"
+roots = ["HumanAiThreeZone1251"]

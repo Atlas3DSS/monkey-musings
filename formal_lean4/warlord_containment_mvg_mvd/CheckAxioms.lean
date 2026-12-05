@@ -1,0 +1,9 @@
+import WarlordContainment
+
+open WarlordContainment
+
+#print axioms warlord_win_iff_any_W1_to_W5
+#print axioms verified_efficiency_collapses_q_star
+#print axioms immune_containment_window_iff
+#print axioms irreducible_catastrophe_and_coercion_limits
+#print axioms w_rollout_window_and_limits

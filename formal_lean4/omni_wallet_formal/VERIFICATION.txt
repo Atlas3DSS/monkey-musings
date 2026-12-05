@@ -1,8 +1,11 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [2/10] Built ConcurrentCounterAddendum (576ms)
-✔ [5/10] Built OmniWalletFormal (837ms)
-✔ [8/10] Built OmniWalletFormal_v2 (1.2s)
+✔ [2/10] Built OmniWalletFormal (1.8s)
+✔ [5/10] Built ConcurrentCounterAddendum (1.9s)
+✔ [8/10] Built OmniWalletFormal_v2 (2.8s)
 Build completed successfully (10 jobs).
+leanchecker PASS: OmniWalletFormal
+leanchecker PASS: OmniWalletFormal_v2
+leanchecker PASS: ConcurrentCounterAddendum
 --- AXIOM AUDIT (64 theorems) ---
 'OmniWalletFormal.hw_counter_zero_leaf_reuse' depends on axioms: [propext, Quot.sound]
 'OmniWalletFormal.batch_zero_reuse_and_bounded_burn' depends on axioms: [propext, Quot.sound]

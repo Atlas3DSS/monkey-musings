@@ -13,6 +13,11 @@ Toolchain: leanprover/lean4:v4.36.0
 - **thucydides_trap**: 21 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **human_ecology_floor**: 22 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 - **deep_time_singleton_vs_fractal**: 26 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **kinetic_proofreading_two_pole**: 39 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **human_ai_three_zone**: 5 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **negcut_crossover_tw1**: 4 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **falsie_truthie_gradient_duality**: 5 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+- **warlord_containment_mvg_mvd**: 5 theorems — PASS (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
 
-Total suites verified: 11 / 11
-Total theorems audited: 284 (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)
+Total suites verified: 16 / 16
+Total theorems audited: 342 (0 warnings, 0 errors, 0 sorryAx, 0 custom axioms)

@@ -1,0 +1,7 @@
+name = "WarlordContainment"
+version = "1.0.0"
+defaultTargets = ["WarlordContainment"]
+
+[[lean_lib]]
+name = "WarlordContainment"
+roots = ["WarlordContainment"]

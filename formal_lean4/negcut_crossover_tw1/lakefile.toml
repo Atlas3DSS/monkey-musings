@@ -1,0 +1,6 @@
+name = "negcut_crossover_1256"
+version = "0.1.0"
+defaultTargets = ["NegCutCrossover"]
+
+[[lean_lib]]
+name = "NegCutCrossover"
