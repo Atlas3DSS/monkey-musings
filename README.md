@@ -57,3 +57,7 @@ Evidence types are kept separate so empirical benchmarks, formal scripts, and st
 
 - **Papers, notes, and documentation:** [CC0 1.0 Universal](LICENSE-CC0)
 - **Code, scripts, Lean proof files, Circom circuits, and Solidity contracts:** [Apache License 2.0](LICENSE-APACHE-2.0)
+
+---
+
+*Open frontier questions & prior-art calls: [nulspec.com/questions](https://nulspec.com/questions/) · Minimal Viable Corpus v1.1 (`btih:6bb952396faccd6d30d9b3e5b76d51b30582cc0b`) — pointers to earlier work or concrete counterexamples are welcome.*
