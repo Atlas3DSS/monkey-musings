@@ -3,7 +3,9 @@
 - **Series:** Representation Geometry, MoE Pruning, and Null-Space Steering (Paper 2 of 3)
 - **Repository:** [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings)
 - **Author:** Atlas 3D · **Date:** 2026-12-02
-- **License:** CC0 1.0 Universal (manuscripts and documentation); Apache-2.0 (scripts and verification harnesses)
+- **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../../../LICENSE); supersedes historical CC0 1.0 Universal / Apache-2.0 base notices)
+
+> **Archived Pre-Policy Historical Study (`>4B` Read-Only Quarantine):** All `> 4B` irreversible expert-deletion experiments (`7B` to `1.1T`) and cleaved exports documented below are archived pre-`<=4B`-cap read-only historical records. Current active interventions are strictly scoped to `<= 4B` checkpoints with bit-exact reversible `Toggle-OFF = 0.0` (`>= 27B` checkpoints frozen read-only; no active `> 4B` intervention).
 
 Sparse Mixture-of-Experts (MoE) language models pack dozens to hundreds of routed experts into every feed-forward layer, pushing weight footprints past single-GPU and mobile memory limits. We test permanent, training-free expert deletion across **14 open-weight MoE families** (`E = 8` to `896` experts per layer, `7B` to `1.1T` total parameters) by ranking experts on domain-conditioned output energy ($E_{\text{tot}}$) and its projection orthogonal to a donor representation atlas ($E_{\text{orth}}$). Deleting `50%` of routed experts preserves protected Code+Math distributions across fine-grained models (`E >= 32`, down to `0.0426–0.1075` KL divergence) and scales to `82,432` experts on `Kimi-K3` (`0.06017` at `50%`, `0.18923` at `75%`), while coarse `E = 8` models fail polarity reversal, uniform `85%` deletion loops under zero-shot greedy decoding, and linear shared-expert folding fails to recover cleaved Prose loss (`-0.88%` ceiling).
 

@@ -9,7 +9,8 @@ This series measures how closely independently trained language models align in 
 
 - **Repository:** [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings)
 - **Author:** Atlas 3D
-- **License:** CC0 1.0 Universal (manuscripts and documentation); Apache-2.0 (scripts and verification harnesses)
+- **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../../../LICENSE); supersedes historical CC0 1.0 Universal / Apache-2.0 base notices)
+- **Active-Intervention Policy Boundary (`<= 4B` Cap):** All `> 4B` irreversible MoE pruning (`7B–1.1T`) and `27B`/`405B` steering or weight-splicing records in this series are archived pre-policy read-only artifacts; current active model interventions are strictly scoped to `<= 4B` checkpoints with bit-exact reversible `Toggle-OFF = 0.0` (`>= 27B` checkpoints frozen read-only).
 
 All figures, equations, scrubbed pre-registration JSON (`pre_registered_predictions_ergo_1t.json`, `sha256: 28f9ed33bc8f8278438543450a9e6f39f566683eea3aed95279f0214572722ec`), the permanent [`NULLS_AND_FALSIFICATIONS_LOG.md`](./NULLS_AND_FALSIFICATIONS_LOG.md), figure assets (`figures/`, including three updated 2× Retina figures, both diagnostic 2-token failure contact sheets, and the full-sequence DiT contact sheet), and `SHA256SUMS.txt` ship in this pre-release folder for replication and falsification.
 

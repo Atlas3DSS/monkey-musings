@@ -1,5 +1,8 @@
 # Pruning Half the Experts in a 35B MoE: Procedural Code & Math Survive, Broad Knowledge Collapses
 
+> **Archived Pre-Policy Historical Study (`>4B` Read-Only Quarantine):** This study (`Qwen3.5-35B-A3B`) and the `Kimi-Linear-48B-A3B` / `Ergo-1.1T-A55B` exports listed below are archived, read-only pre-policy artifacts recorded prior to the Atlas `<= 4B` active-intervention cap (`>= 27B` checkpoints frozen read-only; active interventions strictly `<= 4B` with bit-exact reversible `Toggle-OFF = 0.0`). Permanent `50%` expert deletion is irreversible and non-compliant with current active-intervention policy; no active `> 4B` pruning or weight modification is performed.
+> **License:** Governed by root [`LICENSE`](../../../LICENSE) (`LicenseRef-MITNC-1.0`).
+
 Fine-grained Mixture-of-Experts (MoE) models pack hundreds of small routed experts into every layer. `Qwen3.5-35B-A3B` (`40` MoE layers, `256` routed experts per layer, `34.6 GiB` in 8-bit weights / 16-bit activations, `W8A16`) is too large for a single `32 GB` GPU and spills `12.75–13.50 GiB` of expert weights to host RAM on a Tesla V100.
 
 We tested what happens when you permanently delete **half of the routed experts (`256 → 128` per layer)** using only a zero-shot calibration pass—no fine-tuning—cutting total weights by `43.5%` (`34.6 GiB → 19.6 GiB`) so the entire model fits in `32 GB` VRAM.
@@ -55,9 +58,9 @@ All arms use the exact same `Qwen/Qwen3.5-35B-A3B` checkpoint (`rev 2508b2437e38
 
 ---
 
-## Larger-Scale Weight Exports (Same Pruning Method)
+## Larger-Scale Weight Exports (Archived Pre-Policy `>4B` Read-Only Artifacts)
 
-Using the same zero-shot energy-based `50%` expert slicing, we also exported physically sliced weights for two larger open MoE models (verified bit-exact at the sliced MoE layer against unmodified shards):
+Using the same historical zero-shot energy-based `50%` expert slicing (archived pre-`<=4B`-cap, irreversible, read-only; no active `>4B` intervention), we previously exported physically sliced weights for two larger open MoE models (verified bit-exact at the sliced MoE layer against unmodified shards):
 - **`Kimi-Linear-48B-A3B` (`256 → 128` experts, `-43.9 GiB`, `MIT`):** [Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct](https://huggingface.co/Atlas3D/Kimi-Linear-48B-A3B-Instruct-Cleaved-50pct)
 - **`Ergo-1.1T-A55B` (`256 → 128` experts, `-268.1 GiB`, `Amazon Ergo Open-Weights`):** [Atlas3D/Ergo-1.1T-Cleaved-50pct-MXFP4](https://huggingface.co/Atlas3D/Ergo-1.1T-Cleaved-50pct-MXFP4)
 

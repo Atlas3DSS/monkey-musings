@@ -2,7 +2,7 @@
 
 > **Status: Pre-Release — Open Request for Independent Validation and Due Diligence**  
 > **Author:** Atlas 3D  
-> **License:** Apache-2.0 (all `.lean`, `lakefile.*`, and `verify_all_lean4.sh` files); CC0 1.0 Universal (documentation).
+> **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../LICENSE); supersedes historical Apache-2.0 / CC0 1.0 Universal base notices).
 
 This directory contains sixteen standalone Lean `4.36.0` verification suites covering the abstract state-machine, financial-accounting, cryptographic-protocol, and dynamical-system models referenced by the companion papers in this repository. Each suite compiles from scratch against Lean `4.36.0` core (`leanprover/lean4:v4.36.0`) with no external Mathlib dependencies. Every theorem is scoped strictly to its abstract Lean model and does not constitute a machine-checked refinement proof to Circom R1CS constraints, EVM bytecode, or C++/Python runtime code.
 

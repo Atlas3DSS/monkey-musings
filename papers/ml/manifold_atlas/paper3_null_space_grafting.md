@@ -3,7 +3,9 @@
 - **Series:** Representation Geometry, MoE Pruning, and Null-Space Steering (Paper 3 of 3)
 - **Repository:** [`https://github.com/Atlas3DSS/monkey-musings`](https://github.com/Atlas3DSS/monkey-musings)
 - **Author:** Atlas 3D · **Date:** 2026-12-02
-- **License:** CC0 1.0 Universal (manuscripts and documentation); Apache-2.0 (scripts and verification harnesses)
+- **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../../../LICENSE); supersedes historical CC0 1.0 Universal / Apache-2.0 base notices)
+
+> **Archived Pre-Policy Historical Study (`>4B` Read-Only Quarantine):** All `> 4B` activation-steering, residual-grafting, and weight-splicing measurements reported in this manuscript (including `8B–48B` MoE grafting, `Qwen3.8-27B` backprop experiments, and `Llama-3.1-405B-FP8` steering and Zone-3 weight splicing) are **archived pre-policy historical records** documented prior to the Atlas `<= 4B` active-intervention cap. Under current policy, active model weight/activation interventions are scoped strictly to `<= 4B` checkpoints with bit-exact reversible `Toggle-OFF = 0.0`, while `>= 27B` checkpoints remain frozen read-only (no active `> 4B` intervention).
 
 Injecting cross-architecture donor geometry or behavioral updates directly into a frozen language model's residual stream risks corrupting preserved prose distributions. We evaluate Woodbury null-space projectors across `14` MoE families and pure-dense `Llama-3.1-405B-FP8`, testing where spectral sink deflation enables low-divergence steering (`Prose KLD < 0.05`) and where linear residual editing breaks. Deflating dominant activation-sink eigenmodes rescues null-space grafting across `11` sink-bearing MoEs (`9.0×–30.88×` lower Prose KLD), whereas neither linear steering nor `63`-layer weight splicing recovers `405B` RLHF turn termination (`eos = 0.0`), nonlinear downstream backprop leaks waking KLD (`0.292–0.312`) despite exact single-layer orthogonality, and deterministic isolated return gating is required to guarantee zero waking drift (`0.00000` KLD).
 

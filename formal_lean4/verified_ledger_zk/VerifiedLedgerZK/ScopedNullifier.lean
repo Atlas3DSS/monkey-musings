@@ -74,7 +74,7 @@ def registerScopedAttestation
             nullifierHash := nullifierHash
             ledgerCommitment := ledgerCommitment } :: reg.attestations }
 
-/-- The empty registry trivially satisfies `RegistryInvariant`. -/
+/-- The empty registry satisfies `RegistryInvariant` vacuously. -/
 theorem empty_registry_invariant
     {Wallet ScopeId NullifierHash Commitment : Type} :
     RegistryInvariant (ScopeRegistry.empty : ScopeRegistry Wallet ScopeId NullifierHash Commitment) := by

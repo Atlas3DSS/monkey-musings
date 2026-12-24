@@ -2,7 +2,7 @@
 
 > **Status: Pre-Release — Open Request for Independent Validation and Due Diligence**  
 > **Author:** Atlas 3D  
-> **License:** CC0 1.0 Universal (text & documentation); Apache-2.0 (companion Lean 4 proofs & code).
+> **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../../../LICENSE); supersedes historical CC0 1.0 Universal / Apache-2.0 base notices).
 
 ---
 

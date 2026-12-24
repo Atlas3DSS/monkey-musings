@@ -2,7 +2,7 @@
 
 > **Status: Pre-Release (`Atlas3DSS/monkey-musings`)**  
 > **Authors:** Atlas 3D (replication and cross-architecture extension of `areu01or00` (`inkling-image-shield`, `qwen-tts-neuron-mapping`) and Suman Sigdel (*Image Space Steering*, Nov 2026))  
-> **License:** CC0 1.0 Universal (manuscript and documentation); Apache-2.0 (companion verification scripts)  
+> **License:** `LicenseRef-MITNC-1.0` (see root [`LICENSE`](../../../LICENSE); supersedes historical CC0 1.0 Universal / Apache-2.0 base notices)  
 > **Paired Companions:** [Manifold Atlas Papers 1–3](../manifold_atlas/README.md) · [Permanent Nulls & Falsifications Log](../manifold_atlas/NULLS_AND_FALSIFICATIONS_LOG.md)
 
 ---
