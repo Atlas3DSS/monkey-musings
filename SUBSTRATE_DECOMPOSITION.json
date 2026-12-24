@@ -1,0 +1,246 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "certifies_zero_unknowns": false,
+  "repo": "monkey-musings",
+  "t1_commit_sha": "0f16732d1287ed3c67eb842503d07be69c2fa699",
+  "status": "ALREADY_MINIMAL_ATOMIC",
+  "already_minimal_atomic_evidence": {
+    "reason": "Multi-paper formal proof, ZK circuit, C++20 sweep, and empirical notes vault already decomposed to its lowest valid substrates: 16 Lean 4.36.0 suites + 9 paper-local Lean suites (T0), Circom 2.1.6 Groth16 + Solidity 0.8.24 verifiers (T0/T2), SQLite SHA-256 hash-chained ledger (T0/T2), three C++20 10B simulation kernels (T2), and pure-stdlib / pure-NumPy paper verifiers and quickstart (T2). Zero active T3 neural training/inference code exists in the repo (<=4B active policy, Toggle-OFF=0.0). The single 5-line AST duplicate (find_single across two standalone paper verifiers) is intentionally retained to keep each paper package self-contained and preserve all 11 subdirectory SHA256SUMS.txt manifests untouched.",
+    "crap_scan_fail_count": 0,
+    "crap_scan_warn_count": 0,
+    "files_scanned": 249,
+    "subdirectory_sha256sums_verified": 11,
+    "root_sha256sums_verified": true,
+    "native_offline_tests_verified": {
+      "papers/ml/neuron_microscope/test_microscope_quickstart.py": "6/6 PASS (1.574s)",
+      "papers/companion/effective_governance/human_ecology_floor_10b/verify_human_ecology_10b.py": "4/4 PASS (0.041s)",
+      "papers/companion/effective_governance/deep_time_singleton_vs_fractal_10b/test_deep_time_10b.py": "2/2 PASS, 1 skipped (1.771s)"
+    },
+    "unrun_external_toolchain_suites": [
+      "formal_lean4/verify_all_lean4.sh (lean/lake not installed on host)",
+      "zk_identity_and_voting/{v1,v2} forge test (foundry/forge not installed on host)",
+      "papers/companion/effective_governance/thucydides_trap_10b/test_thucydides_10b.py test_01 (requires sibling external empirical results dir not bundled inside repo; 7/8 other tests pass)"
+    ]
+  },
+  "measurement_host": {
+    "cpu": "AMD Ryzen 9 5900XT 16-Core Processor",
+    "runtime": "CPython 3.12 + NumPy (CPU-only, 0 GPU)"
+  },
+  "summary": {
+    "tier_distribution": {
+      "T0_VL_EXACT": [
+        "formal_lean4/* (16 Lean 4.36.0 suites, 342 theorems)",
+        "papers/**/lean4/* (9 paper-local Lean 4 suites)",
+        "zk_identity_and_voting/{v1,v2}/circuits/*.circom",
+        "zk_identity_and_voting/{v1,v2}/contracts/Groth16Verifier*.sol",
+        "papers/companion/ledger_constitution/run_prompt_vs_ledger_demo.py::compute_entry_hash",
+        "papers/companion/ledger_constitution/run_prompt_vs_ledger_demo.py::evaluate_catastrophe_bits",
+        "papers/companion/ledger_constitution/run_prompt_vs_ledger_demo.py::VerifiedLedgerSQLite",
+        "papers/companion/orbital_verified_ledger_starmind/verify_paper_numbers.py",
+        "papers/companion/zero_ip_verification_and_institutional_geometry/verify_paper_numbers.py",
+        "papers/ml/residual_norm_isolation_and_linear_bridges/verify_paper_numbers.py",
+        "prospective_predictions/2026-12-05_cross_substrate_triad/* (Bitcoin/Ethereum block-anchored SHA-256 predictions)",
+        "SHA256SUMS.txt (root + 11 subdirectory manifests)"
+      ],
+      "T1_NGRAM_LUT": [],
+      "T2_LOW_LEVEL_KERNEL": [
+        "papers/companion/effective_governance/deep_time_singleton_vs_fractal_10b/sim_10b_deep_time.cpp",
+        "papers/companion/effective_governance/human_ecology_floor_10b/sim_10b_human_ecology.cpp",
+        "papers/companion/effective_governance/thucydides_trap_10b/sim_10b_thucydides.cpp",
+        "papers/companion/effective_governance/deep_time_singleton_vs_fractal_10b/{merge_and_verify_10b.py,test_deep_time_10b.py}",
+        "papers/companion/effective_governance/human_ecology_floor_10b/verify_human_ecology_10b.py",
+        "papers/companion/effective_governance/thucydides_trap_10b/{merge_shards_10b.py,test_thucydides_10b.py}",
+        "papers/companion/ledger_constitution/{run_prompt_vs_ledger_demo.py,zk_prover_bridge.js}",
+        "zk_identity_and_voting/{v1,v2}/contracts/*.sol (state machine & anchor contracts)",
+        "zk_identity_and_voting/{v1,v2}/scripts/generate_proofs*.js",
+        "papers/ml/neuron_microscope/{microscope_quickstart.py,test_microscope_quickstart.py,generate_figures.py}",
+        "papers/ml/moe_domain_pruning/make_figure.py",
+        "papers/ml/native_neuron_transplant/generate_figures.py"
+      ],
+      "T3_MINIMAL_NEURAL_RESIDUAL": []
+    },
+    "neural_residual_toggle_off_parity": "0.0 (zero executable T3 neural models in repository; archived >4B pruning records are read-only documentation/JSON metadata only; active policy strictly <=4B with Toggle-OFF=0.0)"
+  },
+  "modules": [
+    {
+      "module": "formal_lean4/ (16 suites) & papers/**/lean4/ (9 suites)",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "All Lean 4.36.0 theorems and CheckAxioms.lean harnesses",
+          "tier": "T0_VL_EXACT",
+          "cost": "Compile-time kernel proof checking, 0 VRAM, 0 neural FLOPs",
+          "kill_predicate": "Any sorryAx, non-core axiom, warning, or leanchecker failure."
+        }
+      ]
+    },
+    {
+      "module": "zk_identity_and_voting/{v1,v2}/",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "verified_ledger_policy*.circom, Groth16Verifier*.sol, VerifiedLedgerConsensus*.sol, FreeAssociationGroup.sol, generate_proofs*.js",
+          "tier": "T0_VL_EXACT",
+          "cost": "Constant-size BN254 Groth16 pairing verification + Solidity 0.8.24 state invariants",
+          "kill_predicate": "Any Foundry test failure across v1 (14 tests) or v2 (21 tests)."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/effective_governance/deep_time_singleton_vs_fractal_10b/",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {
+          "name": "sim_10b_deep_time.cpp",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Native C++20 deterministic sharded sweep",
+          "kill_predicate": "1-thread vs 4-thread bit invariance mismatch."
+        },
+        {
+          "name": "merge_and_verify_10b.py::_finalize_bucket, merge_shards, main",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Pure Python stdlib shard merger",
+          "kill_predicate": "Shard total futures conservation mismatch."
+        },
+        {
+          "name": "test_deep_time_10b.py::DeepTime10BTests.*",
+          "tier": "T0_VL_EXACT",
+          "cost": "Deterministic C++ bit-invariance and bundle verifier",
+          "kill_predicate": "Any unittest assertion failure."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/effective_governance/human_ecology_floor_10b/",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {
+          "name": "sim_10b_human_ecology.cpp",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Native C++20 FP32 trajectory sweep",
+          "kill_predicate": "Witness replay divergence from FP32 C++ kernel."
+        },
+        {
+          "name": "verify_human_ecology_10b.py::f32, clampf32, replay_trajectory_f32, TestHumanEcologyBundle.*",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Pure Python stdlib IEEE-754 FP32 witness replay and conservation check (4/4 PASS in 0.041s)",
+          "kill_predicate": "Any FP32 witness replay or conservation mismatch."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/effective_governance/thucydides_trap_10b/",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {
+          "name": "sim_10b_thucydides.cpp",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Native C++20 deterministic 10B sweep",
+          "kill_predicate": "Permutation or 1T vs 4T vs 4-shard bit mismatch."
+        },
+        {
+          "name": "merge_shards_10b.py::pick_best, exact_quantile_from_bins, merge_hist, merge_phase, mask_label, merge_shards",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Pure Python stdlib histogram and quantile merger",
+          "kill_predicate": "Shard reconciliation or histogram conservation mismatch."
+        },
+        {
+          "name": "test_thucydides_10b.py::sha256_file, load_merger, TestThucydides10BAtlas.*",
+          "tier": "T0_VL_EXACT",
+          "cost": "Bundle invariance, Lean log, and SHA-256 verifier",
+          "kill_predicate": "Any invariance or SHA256SUMS mismatch."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/ledger_constitution/",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "run_prompt_vs_ledger_demo.py::compute_entry_hash, evaluate_catastrophe_bits, VerifiedLedgerSQLite.*",
+          "tier": "T0_VL_EXACT",
+          "cost": "Pure stdlib SQLite + SHA-256 append-only hash-chained ledger (0 VRAM, 0 external deps)",
+          "kill_predicate": "Any forbidden catastrophe bit admitted by VerifiedLedgerSQLite."
+        },
+        {
+          "name": "run_prompt_vs_ledger_demo.py::TurnAction, Scenario, run_arm_a_stateless_prompt_guard, extract_witness_from_sqlite, call_zk_bridge, build_scenarios, main; zk_prover_bridge.js",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Pure stdlib harness + Node snarkjs Groth16 bridge",
+          "kill_predicate": "SQLite witness fails Groth16 verification."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/orbital_verified_ledger_starmind/verify_paper_numbers.py",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "find_single, verify_all, main",
+          "tier": "T0_VL_EXACT",
+          "cost": "Pure stdlib digit-parity verifier against sealed stage JSONs",
+          "kill_predicate": "Any reported markdown number diverges from sealed JSON artifact."
+        }
+      ]
+    },
+    {
+      "module": "papers/companion/zero_ip_verification_and_institutional_geometry/verify_paper_numbers.py",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "find_single, key_starting, key_matching, mann_whitney_auroc, brier_score, count_lean_check_axioms, verify_all, main",
+          "tier": "T0_VL_EXACT",
+          "cost": "Pure stdlib digit-parity and exact Mann-Whitney/Brier verifier",
+          "kill_predicate": "Any reported number diverges from sealed holdout JSON."
+        }
+      ]
+    },
+    {
+      "module": "papers/ml/residual_norm_isolation_and_linear_bridges/verify_paper_numbers.py",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "find_single_json, fmt_sci, verify_all, main",
+          "tier": "T0_VL_EXACT",
+          "cost": "Pure stdlib digit-parity verifier",
+          "kill_predicate": "Any reported paper number diverges from sealed JSON."
+        }
+      ]
+    },
+    {
+      "module": "papers/ml/neuron_microscope/microscope_quickstart.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {
+          "name": "silu_np, rmsnorm_np, fit_platos_key_ridge, CompiledSwiGLUMicroscope.{bytes_per_neuron,score_activations,aggregate_signal}, compile_swiglu_microscope, route_to_deterministic_verifier, spearman_r, run_synthetic_demo, main",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Pure NumPy closed-form SVD/Ridge + 8 KB FP16 read-only sensor (0 GPU, 0 PyTorch, 0 gradients; 6/6 tests PASS in 1.574s)",
+          "kill_predicate": "Any failure in test_microscope_quickstart.py (FP16 sizing, Ridge recovery, OOD drop, or deterministic routing)."
+        }
+      ]
+    },
+    {
+      "module": "papers/ml/neuron_microscope/test_microscope_quickstart.py",
+      "tier": "T0_VL_EXACT",
+      "functions": [
+        {
+          "name": "TestMicroscopeQuickstart.* (6 tests)",
+          "tier": "T0_VL_EXACT",
+          "cost": "Deterministic offline synthetic quickstart test suite",
+          "kill_predicate": "Any unittest assertion failure."
+        }
+      ]
+    },
+    {
+      "module": "papers/ml/{moe_domain_pruning/make_figure.py,native_neuron_transplant/generate_figures.py,neuron_microscope/generate_figures.py}",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "functions": [
+        {
+          "name": "make_fig1, make_fig2, _resolve_results_root, load_verified_sources, main (and top-level figure script)",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "cost": "Offline matplotlib/numpy figure reproduction scripts from sealed JSONs",
+          "kill_predicate": "Plot data diverges from sealed JSON inputs."
+        }
+      ]
+    }
+  ]
+}
